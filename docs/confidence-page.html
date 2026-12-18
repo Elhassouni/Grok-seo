@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>SEO Quick Check — See why Google isn't showing your site</title>
+<meta name="description" content="Paste one link. Get a score out of 100, 26 plain-English checks and 7 free fixes. Free, no sign-up, no email, no card." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFF6E9; --paper2:#FFEED6; --card:#FFFDF8; --ink:#2B1B12; --ink2:#6B4F3A;
+    --coral:#E4572E; --coral-d:#C2431F; --teal:#0E7C6B; --teal-bg:#DDF2EC;
+    --mustard:#F2B705; --mustard-bg:#FFF0C2; --pink:#F7C8B8; --line:#EBD9BE;
+    --good:#1E9E5A; --warn:#E8930C; --bad:#D64541; --shadow:0 10px 30px rgba(90,50,10,.14);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#1E140E; --paper2:#2A1C12; --card:#2C1E14; --ink:#FFF1DE; --ink2:#D8BFA4;
+      --coral:#FF7A4D; --coral-d:#FF9A73; --teal:#3EC9B0; --teal-bg:#123B34;
+      --mustard:#FFC93C; --mustard-bg:#3D2E07; --pink:#5A3324; --line:#4A3421;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Public Sans",system-ui,sans-serif; font-size:17px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:var(--teal)}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .hand{font-family:"Caveat",cursive;font-weight:700}
+
+  /* video-style progress scrubber */
+  .scrub{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--line)}
+  .scrub-in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+  .scrub .brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:18px;white-space:nowrap}
+  .scrub .brand span{color:var(--coral)}
+  .track{flex:1;height:8px;border-radius:99px;background:var(--paper2);border:1.5px solid var(--line);overflow:hidden}
+  .track i{display:block;height:100%;width:0;background:var(--coral);border-radius:99px;transition:width .15s linear}
+  .clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;color:var(--ink2);white-space:nowrap}
+  .scrub .cta-mini{background:var(--coral);color:#fff;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:99px;font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;min-height:40px}
+  .scrub .cta-mini:hover{background:var(--coral-d)}
+  @media(max-width:560px){ .scrub .brand{font-size:16px} .clock{display:none} }
+
+  /* scene labels like video chapters */
+  .scene{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:14px;color:var(--ink2);margin-bottom:14px}
+  .scene b{background:var(--ink);color:var(--paper);padding:3px 10px;border-radius:99px;font-variant-numeric:tabular-nums;font-size:13px}
+  section{padding:64px 0}
+  .lede{font-size:19px;color:var(--ink2);max-width:640px;margin-top:14px}
+
+  /* HERO */
+  .hero{padding:52px 0 70px;background:
+    radial-gradient(560px 320px at 88% -40px,var(--mustard-bg),transparent 70%),
+    radial-gradient(520px 340px at -80px 30%,var(--teal-bg),transparent 70%)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:34px}}
+  .hero h1{font-size:clamp(38px,6.2vw,62px);font-weight:800}
+  .hero h1 .u{position:relative;white-space:nowrap}
+  .hero h1 .u svg{position:absolute;left:0;right:0;bottom:-8px;width:100%;height:12px}
+  .hero .sub{font-size:20px;color:var(--ink2);margin:20px 0 26px;max-width:560px}
+  .hero .sub strong{color:var(--ink)}
+  .urlbar{display:flex;gap:10px;background:var(--card);border:2.5px solid var(--ink);border-radius:16px;padding:8px;box-shadow:5px 5px 0 var(--ink);max-width:580px}
+  .urlbar input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;padding:8px 10px;outline:none;min-height:44px}
+  .urlbar input::placeholder{color:var(--ink2)}
+  .urlbar button{background:var(--coral);color:#fff;border:0;border-radius:11px;font-weight:800;padding:10px 20px;font-size:16px;white-space:nowrap}
+  .urlbar button:hover{background:var(--coral-d)}
+  @media(max-width:520px){.urlbar{flex-direction:column}.urlbar button{width:100%}}
+  .trust-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+  .chip{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:7px 14px;font-weight:700;font-size:15px}
+  .chip svg{flex:none}
+  .hero-note{margin-top:16px;color:var(--ink2);font-size:15px}
+  .play-row{display:flex;align-items:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+  .play-btn{display:inline-flex;align-items:center;gap:11px;background:var(--ink);color:var(--paper);border:0;border-radius:99px;padding:12px 22px 12px 14px;font-weight:800;font-size:16px}
+  .play-btn .disc{width:34px;height:34px;border-radius:50%;background:var(--mustard);display:grid;place-items:center;flex:none}
+  .play-row .hand{font-size:22px;color:var(--coral);transform:rotate(-2deg)}
+
+  /* sample audit card */
+  .audit{background:var(--card);border:2.5px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);padding:24px;position:relative}
+  .audit .sticker{position:absolute;top:-16px;right:18px;background:var(--mustard);color:#2B1B12;font-weight:800;font-size:14px;padding:6px 14px;border-radius:99px;border:2px solid #2B1B12;transform:rotate(3deg)}
+  .audit-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+  .audit-head .site{font-weight:800;font-size:19px}
+  .audit-head .site small{display:block;font-weight:600;color:var(--ink2);font-size:14px}
+  .grade{background:var(--mustard-bg);border:2px solid var(--mustard);border-radius:12px;padding:6px 13px;font-weight:800;text-align:center;line-height:1.15}
+  .grade small{display:block;font-size:11px;letter-spacing:.06em;color:var(--ink2)}
+  .score-row{display:flex;align-items:center;gap:22px;margin:20px 0 6px;flex-wrap:wrap}
+  .ring{position:relative;width:148px;height:148px;flex:none}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+  .ring .num b{font-family:"Bricolage Grotesque",sans-serif;font-size:46px;line-height:1}
+  .ring .num span{color:var(--ink2);font-weight:700;font-size:14px}
+  .score-words{flex:1;min-width:200px}
+  .score-words h3{font-size:23px;margin-bottom:7px}
+  .score-words p{color:var(--ink2);font-size:16px}
+  .mini-checks{margin-top:16px;display:grid;gap:9px}
+  .mini{display:flex;gap:11px;align-items:flex-start;background:var(--paper);border:1.5px solid var(--line);border-radius:13px;padding:11px 14px;font-size:15.5px}
+  .mini b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;margin-top:1px}
+  .mini .ok{background:var(--good)} .mini .fix{background:var(--warn)} .mini .bad{background:var(--bad)}
+  .mini span{color:var(--ink2)} .mini strong{color:var(--ink)}
+
+  /* numbers strip */
+  .nums{background:var(--ink);color:var(--paper);padding:34px 0}
+  .nums-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;text-align:center}
+  @media(max-width:700px){.nums-grid{grid-template-columns:repeat(2,1fr)}}
+  .nums b{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(34px,5vw,48px);display:block;line-height:1;color:var(--mustard)}
+  .nums span{font-size:15px;opacity:.85;font-weight:600}
+
+  h2.big{font-size:clamp(30px,4.6vw,44px);font-weight:800;max-width:760px}
+
+  /* tabs: breakdown */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 18px}
+  .tab{border:2.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:99px;padding:10px 19px;font-weight:800;font-size:16px}
+  .tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .panel{background:var(--card);border:2.5px solid var(--ink);border-radius:var(--radius);box-shadow:6px 6px 0 var(--ink);padding:28px}
+  .panel h3{font-size:25px;margin-bottom:9px}
+  .panel>p{color:var(--ink2);max-width:700px}
+  .check-list{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}
+  @media(max-width:700px){.check-list{grid-template-columns:1fr}}
+  .check-item{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:15px 17px}
+  .check-item strong{display:block;margin-bottom:3px}
+  .check-item span{color:var(--ink2);font-size:15.5px}
+  .panel .why{margin-top:20px;background:var(--teal-bg);border-radius:14px;padding:15px 18px;font-size:16px}
+  .breakdown{margin-top:28px;background:var(--card);border:2.5px solid var(--ink);border-radius:var(--radius);box-shadow:6px 6px 0 var(--ink);padding:22px}
+  .breakdown h3{font-size:21px;margin-bottom:6px}
+  .breakdown>p{color:var(--ink2);font-size:15.5px}
+  .segbar{display:flex;height:44px;border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin:16px 0 14px}
+  .segbar div{display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;min-width:0}
+  .seg1{background:var(--coral);color:#fff}.seg2{background:var(--teal);color:#fff}
+  .seg3{background:var(--mustard);color:#2B1B12}.seg4{background:var(--pink);color:var(--ink)}
+  .seglabels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-size:14.5px}
+  @media(max-width:700px){.seglabels{grid-template-columns:1fr 1fr}}
+  .seglabels b{display:block;font-size:15.5px}
+  .seglabels span{color:var(--ink2)}
+  .panel-meta{display:inline-block;background:var(--mustard-bg);border:2px solid var(--mustard);border-radius:99px;padding:4px 13px;font-weight:800;font-size:14.5px;margin-bottom:12px}
+  .check-item{position:relative;padding-left:52px}
+  .check-num{position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:800;font-size:13.5px}
+  .fixes-label{display:inline-block;background:var(--ink);color:var(--paper);font-weight:800;border-radius:99px;padding:6px 16px;font-size:15px;margin-top:26px}
+  .more-fixes{margin-top:22px;background:var(--card);border:2.5px solid var(--ink);border-radius:var(--radius);padding:24px;box-shadow:6px 6px 0 var(--ink)}
+  .more-fixes h3{font-size:22px;margin-bottom:6px}
+  .more-fixes>p{color:var(--ink2);font-size:15.5px;margin-bottom:14px}
+  .more-fixes ol{margin:0;padding:0;list-style:none;display:grid;gap:11px;counter-reset:fix 2}
+  .more-fixes li{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:1.5px solid var(--line);border-radius:13px;padding:13px 16px;font-size:15.5px}
+  .more-fixes li b{flex:none;background:var(--teal);color:#fff;border-radius:99px;padding:2px 11px;font-size:13.5px;margin-top:1px;white-space:nowrap}
+  .more-fixes li span{color:var(--ink2)} .more-fixes li strong{color:var(--ink)}
+  .panel .why strong{color:var(--teal)}
+
+  /* fixes interactive */
+  .fixes{background:var(--paper2)}
+  .fix-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+  @media(max-width:760px){.fix-grid{grid-template-columns:1fr}}
+  .fix-card{background:var(--card);border:2.5px solid var(--ink);border-radius:var(--radius);padding:24px;box-shadow:6px 6px 0 var(--ink)}
+  .fix-card.done{border-color:var(--teal);box-shadow:6px 6px 0 var(--teal)}
+  .fix-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+  .points{background:var(--teal-bg);color:var(--teal);font-weight:800;border-radius:99px;padding:5px 13px;font-size:15px;white-space:nowrap}
+  .fix-card h3{font-size:22px}
+  .fix-card .what{color:var(--ink2);margin:9px 0 14px}
+  .before-after{display:grid;gap:9px;font-size:15.5px}
+  .ba{border-radius:12px;padding:11px 14px;border:1.5px solid var(--line)}
+  .ba small{display:block;font-weight:800;font-size:12px;letter-spacing:.05em;margin-bottom:2px}
+  .ba.before{background:var(--paper)} .ba.before small{color:var(--bad)}
+  .ba.after{background:var(--teal-bg);border-color:transparent} .ba.after small{color:var(--teal)}
+  .fix-btn{margin-top:17px;width:100%;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:13px;font-weight:800;font-size:16px;padding:12px}
+  .fix-card.done .fix-btn{background:var(--teal);border-color:var(--teal);color:#fff}
+  .score-journey{margin-top:26px;background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:24px 26px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .score-journey .big-num{font-family:"Bricolage Grotesque",sans-serif;font-size:56px;font-weight:800;line-height:1;color:var(--mustard);font-variant-numeric:tabular-nums}
+  .score-journey p{flex:1;min-width:230px;opacity:.92}
+  .score-journey .bar{flex-basis:100%;height:12px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+  .score-journey .bar i{display:block;height:100%;background:var(--mustard);border-radius:99px;transition:width .6s ease}
+
+  /* google preview */
+  .preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;margin-top:8px}
+  @media(max-width:860px){.preview-grid{grid-template-columns:1fr}}
+  .serp{background:var(--card);border:2.5px solid var(--ink);border-radius:var(--radius);box-shadow:6px 6px 0 var(--ink);padding:24px}
+  .serp .gbar{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:99px;padding:9px 16px;color:var(--ink2);font-size:15px;margin-bottom:20px;background:var(--paper)}
+  .serp .result .url{font-size:14px;color:var(--ink2)}
+  .serp .result .title{color:#1a0dab;font-size:21px;line-height:1.25;margin:3px 0 4px;font-weight:500}
+  @media(prefers-color-scheme:dark){.serp .result .title{color:#8ab4f8}}
+  .serp .result .desc{color:var(--ink2);font-size:15.5px}
+  .serp-toggle{display:flex;gap:10px;margin-top:18px}
+  .serp-toggle button{flex:1;border:2.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:12px;font-weight:800;padding:11px}
+  .serp-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .serp-note{margin-top:14px;font-size:15.5px;color:var(--ink2)}
+  .serp-note strong{color:var(--ink)}
+
+  /* trust */
+  .trust{background:var(--teal-bg)}
+  .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+  @media(max-width:900px){.trust-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.trust-grid{grid-template-columns:1fr}}
+  .trust-card{background:var(--card);border-radius:var(--radius);padding:24px;border:2px solid transparent}
+  .trust-card .icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px}
+  .trust-card h3{font-size:20px;margin-bottom:7px}
+  .trust-card p{color:var(--ink2);font-size:16px}
+
+  /* 7 day plan */
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:11px;margin-top:30px}
+  @media(max-width:900px){.week{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:560px){.week{grid-template-columns:repeat(2,1fr)}}
+  .day{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 14px}
+  .day b{font-family:"Caveat",cursive;font-size:23px;color:var(--coral);display:block;line-height:1}
+  .day strong{display:block;margin:7px 0 4px;font-size:15.5px}
+  .day span{color:var(--ink2);font-size:14px;line-height:1.45;display:block}
+  .day.rest{background:var(--mustard-bg);border-color:var(--mustard)}
+
+  /* faq */
+  .faq{max-width:780px;margin-top:28px;display:grid;gap:12px}
+  details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:4px 20px}
+  details[open]{border-color:var(--ink)}
+  summary{font-weight:800;font-size:17.5px;padding:15px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:44px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:"Bricolage Grotesque",sans-serif;font-size:26px;color:var(--coral);flex:none}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--ink2);padding:0 0 18px;max-width:660px}
+
+  /* final */
+  .final{text-align:center;background:
+    radial-gradient(620px 340px at 50% -60px,var(--mustard-bg),transparent 70%)}
+  .final h2{font-size:clamp(34px,5.6vw,54px);font-weight:800;max-width:780px;margin:0 auto}
+  .final .lede{margin:16px auto 0}
+  .final .urlbar{margin:30px auto 0;text-align:left}
+  .final .trust-chips{justify-content:center}
+  .quiet{margin-top:34px;color:var(--ink2);font-size:15.5px;max-width:620px;margin-left:auto;margin-right:auto}
+  footer{border-top:2px solid var(--line);padding:26px 0 40px;color:var(--ink2);font-size:15px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{font-weight:700}
+
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:var(--ink);color:var(--paper);font-weight:700;padding:14px 22px;border-radius:14px;box-shadow:var(--shadow);z-index:80;transition:transform .35s ease;max-width:min(92vw,480px);text-align:center;font-size:15.5px}
+  .toast.show{transform:translate(-50%,0)}
+
+  /* Sections are always visible — no scroll-triggered hiding. */
+  .reveal{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="scrub" aria-hidden="false">
+  <div class="scrub-in">
+    <div class="brand">SEO <span>Quick Check</span></div>
+    <div class="track" aria-hidden="true"><i id="scrubFill"></i></div>
+    <div class="clock" id="clock">0:00 / 0:37</div>
+    <a class="cta-mini" href="https://muse.ai/s/seo-quick-check-kxv6xnxhxcxyxbx0ae/oOul-rjMex9Dc2Tq0WqKLzhXh2irZDUtUu9X-dPLSv4" target="_blank" rel="noopener">Check my site — free</a>
+  </div>
+</div>
+
+<!-- SCENE 1 · THE HOOK -->
+<header class="hero" data-scene="0">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="scene"><b>0:00</b> The problem every new site has</div>
+      <h1>Your website is live.<br>Can Google <span class="u">actually find it?<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 60 3, 140 3, 197 8" fill="none" stroke="#E4572E" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+      <p class="sub">Most new websites are invisible for simple, fixable reasons. Paste <strong>one link</strong> and SEO Quick Check reads your page, scores it out of 100, and explains — in plain English — exactly what to fix first.</p>
+      <form class="urlbar" data-check-form>
+        <input type="url" inputmode="url" placeholder="yourwebsite.com" aria-label="Your website link" autocomplete="url">
+        <button type="submit">Check my site →</button>
+      </form>
+      <div class="trust-chips">
+        <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#1E9E5A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>100% free</span>
+        <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#1E9E5A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>No sign-up</span>
+        <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#1E9E5A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>No email</span>
+        <span class="chip"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#1E9E5A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>No card</span>
+      </div>
+      <p class="hero-note">Works on any website — yours, or a competitor's. We never ask for keywords, a description, or your location. The page itself tells us.</p>
+      <div class="play-row">
+        <button class="play-btn" id="playBtn" type="button">
+          <span class="disc"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="#2B1B12"/></svg></span>
+          <span id="playLabel">Watch how it works</span>
+        </button>
+        <span class="hand">37 seconds, that's the whole tour ↓</span>
+      </div>
+    </div>
+
+    <!-- SCENE 2 · THE SCORE -->
+    <div class="audit" id="sampleCard" aria-label="Sample audit for Sunrise Bakery">
+      <div class="sticker">Sample audit</div>
+      <div class="audit-head">
+        <div class="site">Sunrise Bakery<small>sunrisebakery.example · checked just now</small></div>
+        <div class="grade"><small>GRADE</small>C</div>
+      </div>
+      <div class="score-row">
+        <div class="ring">
+          <svg width="148" height="148" viewBox="0 0 148 148" aria-hidden="true">
+            <circle cx="74" cy="74" r="63" fill="none" stroke="var(--paper2)" stroke-width="15"/>
+            <circle id="ringArc" cx="74" cy="74" r="63" fill="none" stroke="#E8930C" stroke-width="15" stroke-linecap="round" stroke-dasharray="395.8" stroke-dashoffset="395.8"/>
+          </svg>
+          <div class="num"><b id="ringNum">0</b><span>out of 100</span></div>
+        </div>
+        <div class="score-words">
+          <h3>Not bad. Not findable — yet.</h3>
+          <p>A score of 60 means the site works, but Google is missing the clues it needs to show it to customers. The good news: the biggest problems are usually the easiest to fix.</p>
+        </div>
+      </div>
+      <div class="mini-checks">
+        <div class="mini"><b class="ok">✓</b><div><strong>Site loads and opens on phones.</strong> <span>Visitors who find you can actually use it.</span></div></div>
+        <div class="mini"><b class="fix">!</b><div><strong>Page title doesn't say where you are.</strong> <span>Google can't match you to “bakery near me” searches.</span></div></div>
+        <div class="mini"><b class="bad">✕</b><div><strong>No description for Google to show.</strong> <span>Your search result looks empty next to competitors.</span></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="nums">
+  <div class="wrap nums-grid">
+    <div><b>26</b><span>checks on every page</span></div>
+    <div><b>7</b><span>fixes, all free</span></div>
+    <div><b>1</b><span>link — that's all we ask</span></div>
+    <div><b>0</b><span>sign-ups, emails or cards</span></div>
+  </div>
+</div>
+
+<!-- SCENE 3 · THE BREAKDOWN -->
+<section data-scene="12">
+  <div class="wrap reveal">
+    <div class="scene"><b>0:12</b> What we actually check</div>
+    <h2 class="big">Not one mystery number. Four questions, answered clearly.</h2>
+    <p class="lede">Your score is built from 26 checks, grouped into the four areas below — 12 + 4 + 5 + 5 = 26. Tap each area and count them yourself: every single check is listed, nothing hidden.</p>
+
+    <div class="breakdown" aria-label="How the score is worked out: 53 plus 14 plus 18 plus 15 equals 100">
+      <h3>How your score is worked out</h3>
+      <p>Each area can earn this share of the 100 points. Added together, in the open: <strong>53 + 14 + 18 + 15 = 100</strong>.</p>
+      <div class="segbar" aria-hidden="true">
+        <div class="seg1" style="width:53%">53</div><div class="seg2" style="width:14%">14</div><div class="seg3" style="width:18%">18</div><div class="seg4" style="width:15%">15</div>
+      </div>
+      <div class="seglabels">
+        <div><b>53 points · 12 checks</b><span>What Google reads on your page</span></div>
+        <div><b>14 points · 4 checks</b><span>How quick and easy your site is to use</span></div>
+        <div><b>18 points · 5 checks</b><span>What your pages say about your business</span></div>
+        <div><b>15 points · 5 checks</b><span>Links and trust</span></div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="What the tool checks">
+      <button class="tab" role="tab" aria-selected="true" data-tab="0" type="button">What Google reads · 12 checks</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="1" type="button">Quick &amp; easy to use · 4 checks</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="2" type="button">About your business · 5 checks</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="3" type="button">Links &amp; trust · 5 checks</button>
+    </div>
+    <div class="panel" id="tabPanel" role="tabpanel"></div>
+  </div>
+</section>
+
+<!-- SCENE 4 · THE FIXES -->
+<section class="fixes" data-scene="20">
+  <div class="wrap reveal">
+    <div class="scene"><b>0:20</b> Every problem comes with the fix</div>
+    <h2 class="big">We don't just point at problems. We write the fix for you.</h2>
+    <p class="lede">Each failed check shows what we found, why it matters, and copy-ready text you can paste in — plus how many points it wins back. Here are all 7 fixes from the sample audit: the 2 biggest in full first, then fixes 3–7. Try the top two — mark them done and watch the score move.</p>
+    <span class="fixes-label">The 2 biggest fixes, shown in full</span>
+
+    <div class="fix-grid">
+      <article class="fix-card" data-points="6">
+        <div class="fix-top"><h3>Fix 1 · Say what you do, and where</h3><span class="points">+6 points</span></div>
+        <p class="what">Your page title is the first thing Google reads — and the headline customers see in search results. Right now it doesn't mention your city, so local searches skip you.</p>
+        <div class="before-after">
+          <div class="ba before"><small>BEFORE</small>Sunrise Bakery — Home</div>
+          <div class="ba after"><small>PASTE THIS INSTEAD</small>Sunrise Bakery Austin — Fresh Bread &amp; Birthday Cakes, Baked Daily</div>
+        </div>
+        <button class="fix-btn" type="button" aria-pressed="false">Mark this fix done</button>
+      </article>
+
+      <article class="fix-card" data-points="8">
+        <div class="fix-top"><h3>Fix 2 · Give Google a description to show</h3><span class="points">+8 points</span></div>
+        <p class="what">Without a description, Google invents one from random page text — or shows nothing. A clear sentence is your free advert under your name in every search result.</p>
+        <div class="before-after">
+          <div class="ba before"><small>BEFORE</small><em>(nothing — Google guesses)</em></div>
+          <div class="ba after"><small>PASTE THIS INSTEAD</small>Fresh sourdough, pastries and custom birthday cakes in Austin. Order by 2pm for next-morning pickup.</div>
+        </div>
+        <button class="fix-btn" type="button" aria-pressed="false">Mark this fix done</button>
+      </article>
+    </div>
+
+    <div class="score-journey" aria-live="polite">
+      <div class="big-num"><span id="journeyNum">60</span><span style="font-size:26px;opacity:.7">/100</span></div>
+      <p id="journeyText">That's the sample site today. Two fixes — about ten minutes of copy-pasting — and it climbs. Fixes 3–7 from the same sample are listed right below.</p>
+      <div class="bar"><i id="journeyBar" style="width:60%"></i></div>
+    </div>
+
+    <div class="more-fixes">
+      <h3>Fixes 3–7 in this sample audit</h3>
+      <p>Same sample, same order the tool ranks them — biggest wins first. In your audit, each of these comes with the same plain-English steps and copy-ready text as fixes 1 and 2, and every one is free.</p>
+      <ol>
+        <li><b>Fix 3</b><div><strong>Say your city on the page.</strong> <span>“Austin” never appears in the visible text, so “bakery near me” searches match competitors who say where they are.</span></div></li>
+        <li><b>Fix 4</b><div><strong>Add enough words to answer customers.</strong> <span>The page is short — it doesn't yet answer the questions people ask before they order, like prices, flavours and how far ahead to book.</span></div></li>
+        <li><b>Fix 5</b><div><strong>Claim your Google Business Profile.</strong> <span>The map listing often matters more than the website for local searches. This one wins no score points — we can't see your profile from one link — but it's free and it counts where customers look.</span></div></li>
+        <li><b>Fix 6</b><div><strong>Show proof strangers can trust.</strong> <span>No reviews, no track record, no happy-customer quotes on the page. Two or three real quotes beat any “best in town” claim.</span></div></li>
+        <li><b>Fix 7</b><div><strong>Break the page up with subheadings.</strong> <span>One big heading and then walls of text. Smaller headings for cakes, bread and ordering help readers — and Google — skim what you offer.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 5 · GOOGLE PREVIEW -->
+<section data-scene="27">
+  <div class="wrap reveal">
+    <div class="scene"><b>0:27</b> See yourself the way customers do</div>
+    <div class="preview-grid">
+      <div>
+        <h2 class="big">A live preview of your Google result — before and after.</h2>
+        <p class="lede">Most owners have never seen their own search listing. Your audit shows it exactly as a customer would, then shows how it looks once the fixes are in. No guessing whether a change helped — you can see it.</p>
+        <p class="lede" style="margin-top:12px">And because it's your real title and description, you can check a competitor's listing the same way, side by side with yours.</p>
+      </div>
+      <div>
+        <div class="serp" aria-label="Google search result preview">
+          <div class="gbar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg> bakery in austin</div>
+          <div class="result">
+            <div class="url">sunrisebakery.example</div>
+            <div class="title" id="serpTitle">Sunrise Bakery — Home</div>
+            <div class="desc" id="serpDesc">Welcome to our website. Click here to learn more about us and see our menu, opening hours and contact information page…</div>
+          </div>
+          <div class="serp-toggle">
+            <button type="button" id="serpBefore" aria-pressed="true">Before fixes</button>
+            <button type="button" id="serpAfter" aria-pressed="false">After fixes</button>
+          </div>
+        </div>
+        <p class="serp-note" id="serpNote"><strong>Before:</strong> nothing says “Austin”, nothing says “fresh bread”. A customer scrolling past has no reason to tap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY TRUST IT -->
+<section class="trust" data-scene="31">
+  <div class="wrap reveal">
+    <div class="scene"><b>0:31</b> Why you can trust the result</div>
+    <h2 class="big">Built to be believed — not to sell you a subscription.</h2>
+    <p class="lede">Plenty of “free” SEO tools exist to harvest your email and upsell you. Here's how this one earns confidence instead:</p>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="icon" style="background:var(--mustard-bg)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" stroke="#B97E04" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="#B97E04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Nothing to give, nothing to lose</h3>
+        <p>No account, no email, no card, no trial that quietly converts. You paste a public link — the same page anyone can open — and get the full result.</p>
+      </div>
+      <div class="trust-card">
+        <div class="icon" style="background:var(--pink)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="#C2431F" stroke-width="2.2"/><path d="M16 16l5 5" stroke="#C2431F" stroke-width="2.2" stroke-linecap="round"/><path d="M8.5 11h5M11 8.5v5" stroke="#C2431F" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+        <h3>Every failed check is explained</h3>
+        <p>No red warnings without a reason. Each of the 26 checks says what we found on your page, why Google cares, and the exact steps to fix it — in words a first-time owner understands.</p>
+      </div>
+      <div class="trust-card">
+        <div class="icon" style="background:var(--teal-bg)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V6M4 19h16" stroke="#0E7C6B" stroke-width="2.2" stroke-linecap="round"/><path d="M7 15l4-4 3 2.5L18 8" stroke="#0E7C6B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Points you can verify</h3>
+        <p>Each fix shows the points it wins back, and the breakdown is printed above: 53 + 14 + 18 + 15 = 100. Fix something, re-check, and watch the number move — or call our bluff.</p>
+      </div>
+      <div class="trust-card">
+        <div class="icon" style="background:var(--teal-bg)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.3-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19 15.7 12 20 12 20z" stroke="#0E7C6B" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+        <h3>No fake reviews, ever</h3>
+        <p>We'd rather show an honest sample audit than invented five-star quotes. When real owners leave reviews, they'll appear with their real names and websites.</p>
+      </div>
+      <div class="trust-card">
+        <div class="icon" style="background:var(--mustard-bg)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#B97E04" stroke-width="2.2"/><path d="M12 7.5V12l3 2" stroke="#B97E04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Honest about limits</h3>
+        <p>We read the one page you give us — we say so. A score is a guide, not a ranking guarantee, and we tell you realistic timelines: weeks for Google to notice, months for real traffic.</p>
+      </div>
+      <div class="trust-card">
+        <div class="icon" style="background:var(--pink)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h11l3 3v13H5z" stroke="#C2431F" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 12h6M9 16h6" stroke="#C2431F" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+        <h3>Yours to keep</h3>
+        <p>Download the full report, follow the 7-day plan, and learn the why behind every fix with 21 free lessons — from SEO basics to doing it like a professional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7-DAY PLAN -->
+<section data-scene="34">
+  <div class="wrap reveal">
+    <div class="scene"><b>0:34</b> What happens after the check</div>
+    <h2 class="big">A 7-day plan, not a 70-page report you'll never open.</h2>
+    <p class="lede">Your fixes are sequenced into one small job a day, biggest wins first. Most days take minutes, not hours.</p>
+    <div class="week">
+      <div class="day"><b>Day 1</b><strong>Title &amp; description</strong><span>Paste in the new wording we drafted for you.</span></div>
+      <div class="day"><b>Day 2</b><strong>Headings</strong><span>One clear headline that says what you offer.</span></div>
+      <div class="day"><b>Day 3</b><strong>Photos</strong><span>Describe your images so Google can “see” them.</span></div>
+      <div class="day"><b>Day 4</b><strong>Phone check</strong><span>Open your site on a phone. Fix what annoys you.</span></div>
+      <div class="day"><b>Day 5</b><strong>Local clues</strong><span>Your city and area, where customers look for them.</span></div>
+      <div class="day"><b>Day 6</b><strong>Re-check</strong><span>Run the tool again and watch your score climb.</span></div>
+      <div class="day rest"><b>Day 7</b><strong>Rest</strong><span>Google needs time. Every new site starts unseen — that's normal.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:10px">
+  <div class="wrap reveal">
+    <h2 class="big">Fair questions, straight answers.</h2>
+    <div class="faq">
+      <details>
+        <summary>Is it really free? What's the catch?</summary>
+        <p>The check, the score, all 7 fixes, the Google preview, the 7-day plan and the downloadable report are free, with no sign-up. Inside the tool there's one optional extra — a $49 Fix-It Report for people who want everything done in more depth. It's a one-time purchase, not a subscription, and the free check never depends on it.</p>
+      </details>
+      <details>
+        <summary>What do you do with my website link?</summary>
+        <p>We open the page — the same public page any visitor or Google can see — and read its title, headings, text and settings to run the 26 checks. We don't need your password, your email, or access to your accounts, and we never ask for them.</p>
+      </details>
+      <details>
+        <summary>Will a better score guarantee I rank first?</summary>
+        <p>No — and be suspicious of anyone who promises that. A higher score means Google can read, understand and trust your page, which is the necessary first step. Rankings also depend on competition and time: expect Google to find your pages in the first week or so, appearances in searches over the following weeks, and real visitors building over months.</p>
+      </details>
+      <details>
+        <summary>I'm not technical. Can I actually do these fixes?</summary>
+        <p>That's who this is built for. Every fix is written in plain English with numbered steps and copy-ready text, ordered so the easiest big wins come first. If you can edit text on your website, you can do the top fixes.</p>
+      </details>
+      <details>
+        <summary>Can I check a competitor's site?</summary>
+        <p>Yes — it works on any public website. Many owners check the competitor who outranks them, see what that site does better, and fix the same things on their own page.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL SCENE -->
+<section class="final" data-scene="37">
+  <div class="wrap reveal">
+    <div class="scene" style="justify-content:center"><b>0:37</b> That's the whole pitch</div>
+    <h2>One link. One score.<br>Seven fixes. Free.</h2>
+    <p class="lede">Find out why Google isn't showing your site — and exactly what to do about it — before your next customer searches for what you sell.</p>
+    <form class="urlbar" data-check-form>
+      <input type="url" inputmode="url" placeholder="yourwebsite.com" aria-label="Your website link" autocomplete="url">
+      <button type="submit">Check my site free →</button>
+    </form>
+    <div class="trust-chips">
+      <span class="chip">Free</span><span class="chip">No sign-up</span><span class="chip">No email</span><span class="chip">No card</span><span class="chip">Result in moments</span>
+    </div>
+    <p class="quiet">Want a hand beyond the free fixes? The optional $49 Fix-It Report lives quietly at the end of your results — one payment, no subscription, and only if you choose it.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><strong>SEO Quick Check</strong> — made for people who just launched a website and need their first visitors.</span>
+    <a href="https://muse.ai/s/seo-quick-check-kxv6xnxhxcxyxbx0ae/oOul-rjMex9Dc2Tq0WqKLzhXh2irZDUtUu9X-dPLSv4" target="_blank" rel="noopener">Open the free tool →</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var TOOL = "https://muse.ai/s/seo-quick-check-kxv6xnxhxcxyxbx0ae/oOul-rjMex9Dc2Tq0WqKLzhXh2irZDUtUu9X-dPLSv4";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- toast ---- */
+  var toast = document.getElementById("toast"), toastTimer;
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 4200);
+  }
+
+  /* ---- check forms: copy the link, open the real tool ---- */
+  document.querySelectorAll("[data-check-form]").forEach(function(form){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var input = form.querySelector("input");
+      var val = (input.value || "").trim();
+      if (val && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(function(){
+          showToast("Your link is copied — paste it into the tool and hit check.");
+        }, function(){
+          showToast("Opening the free tool — paste your link there to run your check.");
+        });
+      } else if (val) {
+        showToast("Opening the free tool — paste your link there to run your check.");
+      } else {
+        showToast("Opening the free tool — paste your website link to start.");
+      }
+      window.open(TOOL, "_blank", "noopener");
+    });
+  });
+
+  /* ---- animated sample score ring ---- */
+  var ringNum = document.getElementById("ringNum");
+  var ringArc = document.getElementById("ringArc");
+  var CIRC = 395.8, TARGET = 60, ringDone = false;
+  function animateRing(){
+    if (ringDone) return; ringDone = true;
+    if (reduced) {
+      ringNum.textContent = TARGET;
+      ringArc.style.strokeDashoffset = CIRC * (1 - TARGET/100);
+      return;
+    }
+    var start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 1400, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = Math.round(TARGET * eased);
+      ringNum.textContent = val;
+      ringArc.style.strokeDashoffset = CIRC * (1 - (TARGET * eased)/100);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) animateRing(); });
+    }, {threshold:.35});
+    io.observe(document.getElementById("sampleCard"));
+  } else { animateRing(); }
+
+  /* ---- breakdown tabs ---- */
+  var PANELS = [
+    {
+      title:"What Google reads on your page",
+      meta:"12 checks · worth 53 of the 100 points",
+      start:1,
+      intro:"The biggest area, by far. Before Google can rank your page it has to find it, open it, and understand what it's about — these 12 checks cover exactly that.",
+      items:[
+        ["No “hide me” instruction","We look for a hidden noindex tag or header telling Google not to list the page — the silent blocker that makes a site invisible."],
+        ["AI assistants can read it","We read your robots.txt to check the AI search crawlers behind ChatGPT, Claude and Perplexity answers aren't blocked."],
+        ["Your sitemap","The map that helps Google find every page, not just the homepage. We check whether one exists and what it lists."],
+        ["Page address says the topic","Your URL itself should tell Google and customers what the page is about, in readable words."],
+        ["Title length","The headline in search results: long enough to describe you, short enough not to be cut off."],
+        ["Title says what the page is about","The words customers search should actually appear in your title — and where you are, if you're local."],
+        ["Description length","The sentence under your title in Google: long enough to sell the click, short enough to display in full."],
+        ["Description says the topic","A specific description mentioning what you offer — not “Welcome to our website”."],
+        ["One main heading (H1)","A single clear headline at the top that matches what the page is about."],
+        ["Subheadings (H2)","Smaller headings breaking the page into sections Google and skimming readers can follow."],
+        ["Page text covers the topic","The words people search actually appear in your text, naturally."],
+        ["Topic appears early","The opening lines confirm what the page is about — for Google and impatient humans."]
+      ],
+      why:"<strong>Why it matters:</strong> about one in five listings is missing something basic here. If Google can't read the page, nothing else can help. Two rows — AI access and sitemap — carry no points either way; they're shown so you can see them, not to move your score."
+    },
+    {
+      title:"How quick and easy your site is to use",
+      meta:"4 checks · worth 14 of the 100 points",
+      start:13,
+      intro:"Most of your first visitors arrive on a phone, and Google judges your site by its mobile version first. These 4 checks make sure that version holds up. We don't pretend to measure real speed — a new site has no real visitors yet, so there's no real speed to measure.",
+      items:[
+        ["Secure address (https)","Google trusts secure pages, and browsers don't warn your visitors away with “Not secure”."],
+        ["Mobile setup","The page is set up to fit a phone screen properly, instead of shrinking a desktop layout."],
+        ["Easy to read","Sentence length that keeps phone readers scrolling instead of bouncing back to Google."],
+        ["Images described","Photos with alt text — a short written description — so Google can “see” them and screen readers can describe them."]
+      ],
+      why:"<strong>Why it matters:</strong> a site that's painful on a phone loses both rankings and customers, even if it looks great on your laptop."
+    },
+    {
+      title:"What your pages say about your business",
+      meta:"5 checks · worth 18 of the 100 points",
+      start:17,
+      intro:"Google ranks pages that actually answer the search — and customers pick businesses they can place, contact and act on. These 5 checks look at that substance.",
+      items:[
+        ["Enough content","Enough depth to answer the search properly and cover the questions customers ask next."],
+        ["Clear next step","Visitors are told what to do — call, book, order — instead of being left to guess."],
+        ["City mentioned","For a local business, your town appears on the page so “near me” searches can match you."],
+        ["Contact &amp; hours info","A phone number and opening hours a local searcher can act on right now."],
+        ["Google Business Profile","The free map listing that often matters more than the website for local searches. We can't see it from one link, so this row wins no points — we flag it because it counts."]
+      ],
+      why:"<strong>Why it matters:</strong> thin pages that never say where you are or how to reach you give Google nothing to rank and customers nothing to act on."
+    },
+    {
+      title:"Links and trust",
+      meta:"5 checks · worth 15 of the 100 points",
+      start:22,
+      intro:"The labelled details and connections that help Google trust what it reads — and help visitors keep exploring once they arrive. These are the last 5 of the 26.",
+      items:[
+        ["Main version named (canonical)","You've told Google which version of the page is the main one, so duplicates don't split your ranking."],
+        ["Social sharing tags","When someone shares your link, it shows a proper title and image instead of a blank box."],
+        ["Business details markup (schema)","Hidden labels that tell machines your business name, type and city unambiguously."],
+        ["Trust signals","Reviews, track record and happy customers — a reason for strangers to pick you."],
+        ["Links to your other pages","Links that spread ranking power around your site and keep visitors exploring instead of hitting a dead end."]
+      ],
+      why:"<strong>Why it matters:</strong> trust is what turns a page Google can read into a business Google is willing to recommend. That's all 26: 12 + 4 + 5 + 5."
+    }
+  ];
+  var panel = document.getElementById("tabPanel");
+  var tabs = document.querySelectorAll(".tab");
+  function renderPanel(i){
+    var d = PANELS[i];
+    var items = d.items.map(function(it, k){
+      return '<div class="check-item"><span class="check-num" aria-hidden="true">' + (d.start + k) + '</span><strong>' + it[0] + '</strong><span>' + it[1] + '</span></div>';
+    }).join("");
+    panel.innerHTML = '<span class="panel-meta">' + d.meta + '</span><h3>' + d.title + "</h3><p>" + d.intro + "</p>" +
+      '<div class="check-list">' + items + "</div>" +
+      '<div class="why">' + d.why + "</div>";
+    tabs.forEach(function(t, j){ t.setAttribute("aria-selected", j === i ? "true" : "false"); });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ renderPanel(parseInt(t.dataset.tab, 10)); });
+  });
+  renderPanel(0);
+
+  /* ---- interactive fixes: 60 -> 74 ---- */
+  var journeyNum = document.getElementById("journeyNum");
+  var journeyBar = document.getElementById("journeyBar");
+  var journeyText = document.getElementById("journeyText");
+  var shown = 60, animId = null;
+  function setJourney(target){
+    if (reduced) { shown = target; journeyNum.textContent = target; journeyBar.style.width = target + "%"; return; }
+    cancelAnimationFrame(animId);
+    var from = shown, start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 650, 1);
+      shown = Math.round(from + (target - from) * (1 - Math.pow(1 - p, 3)));
+      journeyNum.textContent = shown;
+      journeyBar.style.width = shown + "%";
+      if (p < 1) animId = requestAnimationFrame(step);
+    }
+    animId = requestAnimationFrame(step);
+  }
+  document.querySelectorAll(".fix-card").forEach(function(card){
+    var btn = card.querySelector(".fix-btn");
+    btn.addEventListener("click", function(){
+      var done = card.classList.toggle("done");
+      btn.setAttribute("aria-pressed", done ? "true" : "false");
+      btn.textContent = done ? "✓ Done — tap to undo" : "Mark this fix done";
+      var total = 60;
+      document.querySelectorAll(".fix-card.done").forEach(function(c){
+        total += parseInt(c.dataset.points, 10);
+      });
+      setJourney(total);
+      if (total === 74) {
+        journeyText.textContent = "60 → 74 with two fixes. That's the difference between “invisible” and “in the running” — and fixes 3–7 from this same sample are listed right below, every one free.";
+      } else if (total > 60) {
+        journeyText.textContent = "See that? One fix, real points back. Do the second one — it's the bigger win.";
+      } else {
+        journeyText.textContent = "That's the sample site today. Two fixes — about ten minutes of copy-pasting — and it climbs. Fixes 3–7 from the same sample are listed right below.";
+      }
+    });
+  });
+
+  /* ---- Google preview toggle ---- */
+  var serpTitle = document.getElementById("serpTitle");
+  var serpDesc = document.getElementById("serpDesc");
+  var serpNote = document.getElementById("serpNote");
+  var btnBefore = document.getElementById("serpBefore");
+  var btnAfter = document.getElementById("serpAfter");
+  function setSerp(after){
+    btnBefore.setAttribute("aria-pressed", after ? "false" : "true");
+    btnAfter.setAttribute("aria-pressed", after ? "true" : "false");
+    if (after) {
+      serpTitle.textContent = "Sunrise Bakery Austin — Fresh Bread & Birthday Cakes, Baked Daily";
+      serpDesc.textContent = "Fresh sourdough, pastries and custom birthday cakes in Austin. Order by 2pm for next-morning pickup.";
+      serpNote.innerHTML = "<strong>After:</strong> what it is, where it is, and a reason to tap — all in the two lines Google shows. Same bakery, same website.";
+    } else {
+      serpTitle.textContent = "Sunrise Bakery — Home";
+      serpDesc.textContent = "Welcome to our website. Click here to learn more about us and see our menu, opening hours and contact information page…";
+      serpNote.innerHTML = "<strong>Before:</strong> nothing says “Austin”, nothing says “fresh bread”. A customer scrolling past has no reason to tap.";
+    }
+  }
+  btnBefore.addEventListener("click", function(){ setSerp(false); });
+  btnAfter.addEventListener("click", function(){ setSerp(true); });
+
+  /* ---- video scrubber + clock ---- */
+  var fill = document.getElementById("scrubFill");
+  var clock = document.getElementById("clock");
+  function onScroll(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    fill.style.width = (p * 100) + "%";
+    var secs = Math.round(p * 37);
+    clock.textContent = "0:" + (secs < 10 ? "0" : "") + secs + " / 0:37";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* ---- reveal on scroll ---- */
+  if ("IntersectionObserver" in window && !reduced) {
+    var rio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add("in"); rio.unobserve(en.target); }
+      });
+    }, {threshold:.12});
+    document.querySelectorAll(".reveal").forEach(function(el){ rio.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---- "watch how it works": guided scroll through the scenes ---- */
+  var playBtn = document.getElementById("playBtn");
+  var playLabel = document.getElementById("playLabel");
+  var playing = false, playTimers = [];
+  function stopPlay(){
+    playing = false;
+    playTimers.forEach(clearTimeout); playTimers = [];
+    playLabel.textContent = "Watch how it works";
+  }
+  playBtn.addEventListener("click", function(){
+    if (playing) { stopPlay(); return; }
+    var scenes = document.querySelectorAll("[data-scene]");
+    playing = true;
+    playLabel.textContent = "Stop the tour";
+    scenes.forEach(function(sec, i){
+      playTimers.push(setTimeout(function(){
+        sec.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+        if (i === scenes.length - 1) {
+          playTimers.push(setTimeout(stopPlay, 2600));
+        }
+      }, i * 3400));
+    });
+  });
+  ["wheel","touchmove"].forEach(function(ev){
+    window.addEventListener(ev, function(){ if (playing) stopPlay(); }, {passive:true});
+  });
+})();
+</script>
+</body>
+</html>

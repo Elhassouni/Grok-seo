@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>SEO Audit Competitors, Deals &amp; Build Estimate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  button, summary, a.btn { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  :root{
+    --bg:#fdf6ec; --card:#fffdf8; --ink:#2b1d12; --muted:#7a6753; --line:#ecdcc4;
+    --coral:#e4572e; --coral-soft:#fde8df; --teal:#0f766e; --teal-soft:#dcf2ee;
+    --amber:#b45309; --amber-soft:#fdf0d5; --plum:#7c3aed; --plum-soft:#eee7fd;
+    --good:#15803d; --bad:#b91c1c;
+    --shadow:0 2px 0 var(--line), 0 10px 24px rgba(90,55,10,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1c140d; --card:#2a1e13; --ink:#f7ead9; --muted:#c4ab8d; --line:#4a3620;
+      --coral:#ff8a5c; --coral-soft:#452416; --teal:#2dd4bf; --teal-soft:#123b36;
+      --amber:#fbbf24; --amber-soft:#453310; --plum:#c4b5fd; --plum-soft:#342457;
+      --good:#4ade80; --bad:#f87171;
+      --shadow:0 2px 0 var(--line), 0 10px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;font-size:16px}
+  main{max-width:1060px;margin:0 auto;padding:20px 16px 64px}
+  h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.12;margin:0}
+  h1{font-size:clamp(1.9rem,6vw,3.1rem);font-weight:800;letter-spacing:-.01em}
+  h2{font-size:clamp(1.45rem,4.5vw,2rem);font-weight:800;margin-top:52px}
+  h3{font-size:1.12rem;font-weight:700}
+  p{margin:.5em 0}
+  a{color:var(--teal);font-weight:600}
+  .lede{font-size:1.08rem;color:var(--muted);max-width:44em}
+  .stamp{display:inline-block;background:var(--amber-soft);color:var(--amber);font-weight:700;font-size:.82rem;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+  .verdict{display:grid;gap:12px;margin-top:22px}
+  @media(min-width:760px){.verdict{grid-template-columns:repeat(3,1fr)}}
+  .vcard{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+  .vcard .big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.35rem;line-height:1.15}
+  .vcard p{color:var(--muted);font-size:.94rem;margin:.35em 0 0}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border-radius:999px;vertical-align:middle}
+  .tag.coral{background:var(--coral-soft);color:var(--coral)}
+  .tag.teal{background:var(--teal-soft);color:var(--teal)}
+  .tag.amber{background:var(--amber-soft);color:var(--amber)}
+  .tag.plum{background:var(--plum-soft);color:var(--plum)}
+  .sub{color:var(--muted);max-width:46em}
+  /* deal cards */
+  .deals{display:grid;gap:14px;margin-top:18px}
+  @media(min-width:900px){.deals{grid-template-columns:repeat(3,1fr)}}
+  .deal{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+  .deal.first{border-color:var(--coral)}
+  .deal .price{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2rem;line-height:1}
+  .deal .price small{font-size:.95rem;font-weight:700;color:var(--muted)}
+  .deal ul{margin:4px 0;padding-left:1.15em;font-size:.94rem}
+  .deal li{margin:.3em 0}
+  .catch{background:var(--amber-soft);border-radius:12px;padding:10px 12px;font-size:.92rem}
+  .catch b{color:var(--amber)}
+  .deal .foot{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .btn{display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:var(--coral);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem}
+  @media (prefers-color-scheme: dark){.btn{color:#241207}}
+  .btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+  .ends{font-size:.86rem;font-weight:700;color:var(--bad)}
+  /* filters + tool cards */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  .chip{font:inherit;font-weight:700;font-size:.9rem;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .count{color:var(--muted);font-size:.9rem;margin:6px 0 12px}
+  .tools{display:grid;gap:12px}
+  @media(min-width:820px){.tools{grid-template-columns:1fr 1fr}}
+  .tool{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+  .tool .head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+  .tool .name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.15rem}
+  .tool .name a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--coral)}
+  .rows{margin-top:10px;display:grid;gap:7px;font-size:.93rem}
+  .row{display:grid;grid-template-columns:92px 1fr;gap:10px}
+  .row dt{color:var(--muted);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;padding-top:2px}
+  .row dd{margin:0}
+  .deal-line{font-weight:700}
+  .deal-line.live{color:var(--good)}
+  .deal-line.ended{color:var(--bad)}
+  details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--teal);display:flex;align-items:center}
+  details .more{font-size:.92rem;color:var(--muted);padding:6px 0 2px}
+  details .more b{color:var(--ink)}
+  /* build estimate */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
+  .tab{font:inherit;font-weight:700;font-size:.92rem;padding:9px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+  .tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){.tab[aria-selected="true"]{color:#06231f}}
+  .scope-desc{color:var(--muted);max-width:46em}
+  .routes{display:grid;gap:12px;margin-top:14px}
+  @media(min-width:820px){.routes{grid-template-columns:repeat(3,1fr)}}
+  .route{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+  .route .time{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.5rem;line-height:1.1}
+  .route .cost{font-weight:800;color:var(--coral);font-size:1.05rem;margin-top:2px}
+  .route p{font-size:.9rem;color:var(--muted)}
+  .driver{background:var(--teal-soft);border-radius:14px;padding:12px 16px;margin-top:14px;font-size:.95rem}
+  .run{display:grid;gap:12px;margin-top:16px}
+  @media(min-width:820px){.run{grid-template-columns:repeat(3,1fr)}}
+  .runcard{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px}
+  .runcard .amt{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.4rem}
+  ul.plain{padding-left:1.2em}
+  ul.plain li{margin:.45em 0}
+  .note{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:14px}
+  .sources{font-size:.88rem;color:var(--muted)}
+  .sources li{margin:.35em 0;overflow-wrap:anywhere}
+  footer{margin-top:56px;border-top:1.5px solid var(--line);padding-top:16px;color:var(--muted);font-size:.9rem}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <span class="stamp">Checked 17 Dec 2026 · prices in USD unless shown</span>
+  <h1>Competitors, live deals &amp; what it costs to build this tool</h1>
+  <p class="lede">The big names, the new small ones selling the same one-link free audit, the deals still alive today — and an honest estimate of the time and money to build a tool like it ourselves.</p>
+
+  <div class="verdict">
+    <div class="vcard">
+      <span class="tag teal">Best free audit</span>
+      <p class="big" style="margin-top:8px">SEOmator &amp; IMVASA</p>
+      <p>SEOmator: 172 checks, PDF, no sign-up. IMVASA: 210 checks, no sign-up, no daily cap. Both verified live 17 Dec. The big suites gate the same job behind verification, a trial, or $29–$139/mo.</p>
+    </div>
+    <div class="vcard">
+      <span class="tag coral">Deals</span>
+      <p class="big" style="margin-top:8px">No big Black Friday deal is still live</p>
+      <p>Ahrefs never discounts. SEOmator's 50% off ended 30 Nov, Seobility's ended 6 Dec. The live deals are lifetime deals on new/small tools — from $59 once.</p>
+    </div>
+    <div class="vcard">
+      <span class="tag amber">Build estimate</span>
+      <p class="big" style="margin-top:8px">Minimal tool: 1–3 weeks solo</p>
+      <p>$0–$2,000 cash solo, $3,000–$15,000 with freelancers, $7,000–$40,000 via an agency. Running costs can start at $5–$20/mo. All estimates, not quotes.</p>
+    </div>
+  </div>
+
+  <h2>3 deals worth discussing</h2>
+  <p class="sub">Picked from everything below: the best value, the safest established name, and the cheapest way into a brand-new tool.</p>
+
+  <div class="deals">
+    <article class="deal first">
+      <div><span class="tag coral">1 · Best value</span></div>
+      <h3>Nuwtonic SEO — lifetime on AppSumo</h3>
+      <div class="price">$69 <small>once, Tier 1</small></div>
+      <ul>
+        <li>Same as their Bronze plan at <b>$99/mo</b> — payback in under one month</li>
+        <li>1 domain, 200 audits + fixes/mo, 1,200 AI credits/mo</li>
+        <li>AI-mention tracking across 6 models, Google Search Console data</li>
+        <li>Higher tiers $179 / $289 / $399 (up to $1,499)</li>
+        <li>60-day refund · rated 4.88★ (203 reviews)</li>
+      </ul>
+      <div class="catch"><b>The catch:</b> founded 2025 — young company, and there's a learning curve. It's the only deal bundling audit + Search Console + AI visibility at a lifetime price.</div>
+      <div class="foot">
+        <a class="btn" href="https://appsumo.com/products/nuwtonic/" target="_blank" rel="noopener">See the deal</a>
+        <span class="ends" data-ends="2027-01-13">Ends 13 Jan 2027</span>
+      </div>
+    </article>
+
+    <article class="deal">
+      <div><span class="tag teal">2 · Safest name</span></div>
+      <h3>Ubersuggest — lifetime</h3>
+      <div class="price">$290 <small>once, Individual</small></div>
+      <ul>
+        <li>Business $490, Enterprise $990 — about 10× the monthly price</li>
+        <li>Weekly audit up to 1,000 pages (5,000 on Business), keyword research, rank tracking</li>
+        <li>Neil Patel / NP Digital product — will still exist in a year</li>
+        <li>Free tier meanwhile: 3 searches/day, 150-page weekly audit</li>
+      </ul>
+      <div class="catch"><b>The catch:</b> lifetime includes only basic AI visibility (full AI is $9–$69/mo extra), it's non-refundable, and there's no white-label or API. Buy it for audit + keywords, not the AI.</div>
+      <div class="foot">
+        <a class="btn" href="https://app.neilpatel.com/en/ubersuggest/pricing" target="_blank" rel="noopener">See pricing</a>
+        <span class="ends" style="color:var(--muted)">Standing offer, not seasonal</span>
+      </div>
+    </article>
+
+    <article class="deal">
+      <div><span class="tag plum">3 · Cheapest new tool</span></div>
+      <h3>DidYouSEO — lifetime</h3>
+      <div class="price">$59 <small>once, from</small></div>
+      <ul>
+        <li>Launched 23 Nov 2026 — a 2026-native audit tool</li>
+        <li>Starter plan ($29/mo) forever, 3 sites — about 2 months' money</li>
+        <li>40+ checks, Search Console + Analytics, bot-traffic tracking, MCP server</li>
+        <li>Only 100 licences, in batches of 20 rising $59 → $99</li>
+      </ul>
+      <div class="catch"><b>The catch:</b> lifetime excludes AI visibility, rank tracker and AI credits ($49/mo add-on restores them). Monthly price already rose $19 → $29 in two weeks — check the live batch price before deciding.</div>
+      <div class="foot">
+        <a class="btn" href="https://didyouseo.com/pricing" target="_blank" rel="noopener">See pricing</a>
+        <span class="ends">100 licences only</span>
+      </div>
+    </article>
+  </div>
+  <p class="sub" style="margin-top:14px"><b>Close fourth:</b> <a href="https://appsumo.com/products/screpy/" target="_blank" rel="noopener">Screpy, $59 lifetime</a> — same entry price as DidYouSEO but with monitoring, uptime and rank tracking included. Ranked lower because reviews flag unreliable speed scores, slow crawls and weak support, and it's not covered by AppSumo's “We Got Your Back” guarantee.</p>
+
+  <h2>Every competitor, side by side</h2>
+  <p class="sub">Tap a filter. “More detail” opens the full free tier, paid plans and what you actually pay for. SEOmator, IMVASA and DidYouSEO prices were opened live on 17 Dec 2026; the rest were re-checked against vendor pages between 24 Nov and 16 Dec 2026, so a price could have moved since.</p>
+
+  <div class="chips" role="group" aria-label="Filter competitors">
+    <button class="chip" data-filter="all" aria-pressed="true">All</button>
+    <button class="chip" data-filter="big" aria-pressed="false">Top competitors</button>
+    <button class="chip" data-filter="new" aria-pressed="false">New &amp; small (2025–26)</button>
+    <button class="chip" data-filter="lifetime" aria-pressed="false">Lifetime / one-time deals</button>
+    <button class="chip" data-filter="freenosignup" aria-pressed="false">Free, no sign-up</button>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="tools" id="tools"></div>
+
+  <div class="note">
+    <h3>Conflicts to know before quoting any number</h3>
+    <ul class="plain">
+      <li><b>Sitechecker Standard:</b> sources split between 10 and 20 sites — treat as 10–20 and verify on their plans page.</li>
+      <li><b>Seobility currency:</b> €59.90/€99.90/€209.90 in the EUR view vs $69.90/$109.90/$239.90 in USD — same tiers, price follows the currency selector.</li>
+      <li><b>GTmetrix free tier:</b> one pricing tracker says “no free tier”, but GTmetrix's own pages and December reviews describe Basic free — the vendor pages win.</li>
+      <li><b>Semrush Advanced:</b> $549/mo on the pricing page vs “custom / request demo” in their help centre — $549 is the list figure, possibly quote-based at larger volumes.</li>
+      <li><b>DidYouSEO price rise:</b> $19/$49 on 24 Nov → $29/$69 on 8 Dec. Older roundups quoting $19 are stale.</li>
+      <li><b>IMVASA check count:</b> 210 checks on the audit page; some IMVASA pages say 205.</li>
+      <li><b>Also live on AppSumo (29 Nov 2026, 60-day refund):</b> NEURONwriter $119, WriterZen $79, Local Rank Tracker $149, Keywords.am $49 — content/keyword tools, not pure audit tools, so not tabled above.</li>
+    </ul>
+  </div>
+
+  <h2>What it takes to build this tool</h2>
+  <p class="sub">Every figure here is an <b>estimate</b> — arithmetic from published hourly rates, published hour ranges, and indie makers' build logs for this exact product type. None of it is a quote. Solo “cash” excludes your own time; price your time like a senior freelancer ($95–$180/hr) and solo roughly doubles the freelance low end.</p>
+
+  <div class="tabs" role="tablist" aria-label="Build scope">
+    <button class="tab" role="tab" data-scope="a" aria-selected="true">A · Minimal<br><small>~25 checks, score, report</small></button>
+    <button class="tab" role="tab" data-scope="b" aria-selected="false">B · Fuller<br><small>+ live fetch, history, Google preview</small></button>
+    <button class="tab" role="tab" data-scope="c" aria-selected="false">C · Competitor-grade<br><small>+ crawls, keywords, AI checks, accounts</small></button>
+  </div>
+
+  <section data-panel="a">
+    <p class="scope-desc"><b>Scope A:</b> one link in, about 25 on-page checks, 0–100 score, plain-English fixes, downloadable report.</p>
+    <div class="routes">
+      <div class="route"><span class="tag teal">Solo indie</span><div class="time">1–3 weeks</div><div class="cost">$0–$2,000 cash</div><p>AI-assisted it can be days; unassisted 2–3 weeks. Proof: CheckSEO.dev shipped 40+ checks with PDF export in 14 days for $0 on free tiers; one AI-assisted checker took ~4.5 hours and ~$20 of tokens.</p></div>
+      <div class="route"><span class="tag amber">Freelancers</span><div class="time">2–4 weeks</div><div class="cost">$3,000–$15,000</div><p>Matches the published “focused MVP” range. A small dev shop quoted $5,100–$7,800 (34–52 hrs) for a checker like this.</p></div>
+      <div class="route"><span class="tag coral">Agency</span><div class="time">3–6 weeks</div><div class="cost">$7,000–$40,000</div><p>Offshore low end to US high end, from Clutch agency rates ($25–$49/hr most firms; $50–$99 US software).</p></div>
+    </div>
+    <div class="driver"><b>What drives it:</b> the 25 checks are mostly simple rules on fetched HTML — no crawler, no accounts, no history. PDF is a solved problem. The real cost is polish: score weighting, plain-English copy, report design, abuse protection.</div>
+  </section>
+
+  <section data-panel="b" class="hidden">
+    <p class="scope-desc"><b>Scope B:</b> everything in A, plus live page fetching, robots.txt/sitemap checks, score history, and a Google (SERP) preview.</p>
+    <div class="routes">
+      <div class="route"><span class="tag teal">Solo indie</span><div class="time">3–6 weeks</div><div class="cost">$0–$3,000 cash</div><p>Adds a background worker (fetches take 15–30s), a database with history, robots/sitemap parsers and the preview. Roughly double scope A.</p></div>
+      <div class="route"><span class="tag amber">Freelancers</span><div class="time">4–8 weeks</div><div class="cost">$8,000–$30,000</div><p>A SaaS MVP with auth/dashboard/billing runs 120–300 hrs; a single-workflow MVP 150–300 hrs ($15,000–$30,000 at $100/hr). Mid-range taken.</p></div>
+      <div class="route"><span class="tag coral">Agency</span><div class="time">6–10 weeks</div><div class="cost">$15,000–$60,000</div><p>Lean web app is 7–13 person-weeks; at US rates that's $14k–$51.5k, top extended for history, dashboard and QA.</p></div>
+    </div>
+    <div class="driver"><b>What drives it:</b> background jobs, storage, scheduled re-runs and a results UI with history. Live fetching means JS-rendered pages (headless browser), timeouts, bot-blocking and retries — the first real infrastructure cost.</div>
+  </section>
+
+  <section data-panel="c" class="hidden">
+    <p class="scope-desc"><b>Scope C:</b> everything in B, plus multi-page site crawls with crawl history, keyword / AI-visibility checks, and user accounts.</p>
+    <div class="routes">
+      <div class="route"><span class="tag teal">Solo indie</span><div class="time">2–4 months</div><div class="cost">$500–$5,000 cash</div><p>Plus $50–$300/mo running costs while building and operating. SiteGuru's founder took ~6 months from MVP to full tool, evenings and weekends.</p></div>
+      <div class="route"><span class="tag amber">Freelancers</span><div class="time">2–4 months</div><div class="cost">$30,000–$80,000</div><p>Multi-tenant MVP is 300–600 hrs ($30k–$60k at $100/hr), plus keyword and AI modules at 100–200 hrs each.</p></div>
+      <div class="route"><span class="tag coral">Agency</span><div class="time">3–6 months</div><div class="cost">$50,000–$150,000+</div><p>Standard B2B SaaS is 14–32 person-weeks; agency MVPs are quoted $50k–$200k+ over 2–5 months.</p></div>
+    </div>
+    <div class="driver"><b>What drives it:</b> a real crawler, accounts/teams/billing, keyword data (the expensive, legally grey part the big tools buy from data providers), and AI-visibility checks that prompt ChatGPT/Claude/Gemini/Perplexity per site. This is where it stops being a weekend project and becomes a data business — the SEOmator/Ahrefs moat is crawl + keyword + backlink data, not the check list.</div>
+  </section>
+
+  <h2>Running costs once it's live</h2>
+  <p class="sub">The good news: the expensive-looking parts are mostly free. PageSpeed Insights API, Lighthouse, the Search Console API and plain page fetching cost $0. The paid traps are headless-browser compute and AI-visibility LLM calls.</p>
+  <div class="run">
+    <div class="runcard"><span class="tag teal">Minimal tool</span><div class="amt">$5–$20/mo</div><p>Railway Hobby $5/mo (includes $5 usage) + free PageSpeed API + self-fetching pages. Free hosting tiers exist but sleep or forbid commercial use — budget from day one.</p></div>
+    <div class="runcard"><span class="tag amber">Fuller tool</span><div class="amt">$20–$80/mo</div><p>Adds rendering + history. Small app + worker + Postgres runs $12–$27/mo at entry tiers (Render $7, Vercel Pro $20, Railway Pro $20).</p></div>
+    <div class="runcard"><span class="tag coral">Competitor-grade</span><div class="amt">$100–$500+/mo</div><p>Crawls + AI checks, before keyword/backlink data — the one line item that can dwarf hosting. The big tools' data costs aren't public.</p></div>
+  </div>
+  <div class="note">
+    <h3>Line by line</h3>
+    <ul class="plain">
+      <li><b>Hosting:</b> $5–$50/mo at launch, $50–$300/mo growing.</li>
+      <li><b>Page-fetch API (optional):</b> Firecrawl free 1,000 credits/mo, Hobby $19/mo (5,000), Standard $99/mo (100,000). Self-fetching with plain HTTP is $0.</li>
+      <li><b>Headless browser (Playwright/Chromium):</b> $0 licence; an estimated $10–$100+/mo of compute on a container/VPS/worker. SiteGuru ran thousands of pages a day for ~$200/mo server (older figure).</li>
+      <li><b>PageSpeed Insights API:</b> $0, no billing, no paid tier. Quota was ~25,000 requests/day (last public figure, 2022 — Google no longer publishes the default; check Cloud Console). Keyless shared quota is often exhausted.</li>
+      <li><b>Lighthouse &amp; Search Console API:</b> $0, open source / free Google API.</li>
+      <li><b>AI-visibility checks:</b> variable and <b>unquoted</b> — no LLM API price was retrieved, so don't budget from this page. Scale anchor only: SEOmator charges $1 per 1,000 credits internally; Nuwtonic sells 1,200 AI credits/mo inside a $99/mo plan. Treat it as the main unknown in scope C.</li>
+      <li><b>Email, auth, PDF, domain, analytics:</b> an estimated $0–$30/mo at launch on free tiers.</li>
+    </ul>
+    <p style="font-size:.92rem;color:var(--muted)"><b>Rate anchors behind the estimates:</b> freelancers 2026 — junior $25–$55/hr, mid $55–$95, senior $95–$180; SaaS-specialised senior US $120–$200/hr. Agencies (Clutch, Sep 2026) — most firms $25–$49/hr, US software $50–$99, US web dev $100–$149. Estimates assume a competent solo dev on a standard stack and exclude marketing, support, legal, and keyword/backlink data licensing. Get 2–3 written quotes against a written spec before budgeting.</p>
+  </div>
+
+  <h2>What we couldn't verify</h2>
+  <ul class="plain">
+    <li>Only SEOmator, IMVASA and DidYouSEO pricing pages were opened live (17 Dec 2026, 23:30 UTC). Other prices rest on secondary sources re-checking vendor pages 24 Nov–16 Dec — re-check before quoting to a buyer.</li>
+    <li>Fire Horse's €50 / 10,000-page code (FIREHORSE2026, through 31 Dec 2026) was reported on Product Hunt, not verified on the vendor's own site.</li>
+    <li>IMVASA credits are “coming soon” — the $10 per 500 credits price is planned, not purchasable; launch date unknown.</li>
+    <li>AI-visibility running cost: no LLM API price retrieved — scope C running costs exclude it.</li>
+    <li>No vendor quote was obtained for the build; ranges are arithmetic from published rates and hours.</li>
+    <li>Black Friday / summer promos are reported ended — a Christmas or New Year promo could appear after 17 Dec 2026. Re-check vendor homepages at decision time.</li>
+  </ul>
+
+  <footer>
+    <h3 style="color:var(--ink)">Sources</h3>
+    <ul class="sources plain">
+      <li>SEOmator (live 17 Dec 2026): <a href="https://seomator.com/pricing" target="_blank" rel="noopener">seomator.com/pricing</a> · <a href="https://seomator.com/free-seo-audit-tool" target="_blank" rel="noopener">free audit tool</a></li>
+      <li>IMVASA (live 17 Dec 2026): <a href="https://seoaudit.imvasa.dev/pricing" target="_blank" rel="noopener">seoaudit.imvasa.dev/pricing</a> · <a href="https://seoaudit.imvasa.dev/free-seo-audit" target="_blank" rel="noopener">free audit</a> · <a href="https://seoaudit.imvasa.dev/docs/credits" target="_blank" rel="noopener">credits docs</a></li>
+      <li>DidYouSEO (live 17 Dec 2026): <a href="https://didyouseo.com/pricing" target="_blank" rel="noopener">didyouseo.com/pricing</a></li>
+      <li>Vendor pages to re-check: <a href="https://ahrefs.com/pricing" target="_blank" rel="noopener">Ahrefs</a> · <a href="https://www.semrush.com/prices" target="_blank" rel="noopener">Semrush</a> · <a href="https://www.seoptimer.com/pricing/" target="_blank" rel="noopener">SEOptimer</a> · <a href="https://www.seobility.net/en/pricing/" target="_blank" rel="noopener">Seobility</a> · <a href="https://sitechecker.pro/plans" target="_blank" rel="noopener">Sitechecker</a> · <a href="https://gtmetrix.com/pricing.html" target="_blank" rel="noopener">GTmetrix</a></li>
+      <li>AppSumo deals: <a href="https://appsumo.com/products/nuwtonic/" target="_blank" rel="noopener">Nuwtonic</a> · <a href="https://appsumo.com/products/screpy/" target="_blank" rel="noopener">Screpy</a> · <a href="https://appsumo.com/products/labrika/" target="_blank" rel="noopener">Labrika</a></li>
+      <li>Build proof points: <a href="https://hykvra.com/blog/checkseo-dev-case-study" target="_blank" rel="noopener">CheckSEO.dev — 14 days, $0</a> · <a href="https://www.corristonconsulting.com/blog/weekend-app-build-case-study" target="_blank" rel="noopener">AI-assisted checker vs dev-shop quote</a> · <a href="https://www.StarterStory.com/seo-audit-tool" target="_blank" rel="noopener">SiteGuru founder story</a></li>
+      <li>Rates &amp; hours: <a href="https://www.rahulsinghnegi.com/blog/saas-freelance-developer-rates" target="_blank" rel="noopener">SaaS freelance rates</a> · <a href="https://www.octoagency.io/blog/mvp-development-cost/" target="_blank" rel="noopener">agency MVP cost (Clutch rates)</a> · <a href="https://bravelemonstudio.com/blog/how-much-does-an-mvp-cost/" target="_blank" rel="noopener">MVP cost ranges</a></li>
+    </ul>
+    <p>Snapshot from research checked 17 Dec 2026. Prices and deals move — open the vendor page before spending.</p>
+  </footer>
+</main>
+
+<script>
+var TOOLS = [
+ {name:"SEOmator", cat:"big", tags:["freenosignup"], link:"https://seomator.com/free-seo-audit-tool",
+  free:"172 checks, 0–100 score, one-click PDF, no sign-up ✓ (verified live)",
+  entry:"$49/mo Starter ($490/yr); Growth $99, Scale $249",
+  lifetime:"None — but the open-source CLI is free (398 rules)",
+  best:"Best free one-link audit; AI tracking from $49/mo",
+  deal:"Black Friday 50% off annual ENDED 30 Nov 2026. Now 2 months free on yearly billing.",
+  dealState:"ended",
+  more:"<b>Free audit:</b> 172 on-page checks, 16 weighted categories, headless-browser render, Lighthouse scores, every failed check explained, one page per run. 100k+ sites audited in 2026, median 71/100. <b>Free plan:</b> 10 AI prompts + 25 Google keywords/day, 1 project, 1,000 credits/mo, 30-day history. <b>You pay for:</b> daily AI-prompt + keyword tracking volume, monthly diagnoses, credits (10k/20k/30k/mo; $1 per 1,000), full-site 251-rule crawls, history, white-label (Scale). 14-day trial, no card. Done-for-you from $2,500/mo."},
+ {name:"IMVASA", cat:"big", tags:["freenosignup"], link:"https://seoaudit.imvasa.dev/free-seo-audit",
+  free:"210 checks, SEO + AI-search, no account, no daily cap ✓ (verified live)",
+  entry:"$0 — credits “coming soon”, planned $10 per 500 credits",
+  lifetime:"N/A — pay-as-you-go when credits launch",
+  best:"Deepest free audit; cheapest future marginal cost",
+  deal:"No deal — the product itself is free. Credit price is planned, not yet purchasable.",
+  dealState:"live",
+  more:"<b>Free:</b> any public URL, 20 runs/hour per network, shareable public report link, free checkers/generators (robots.txt, sitemap, llms.txt, schema, indexability, hreflang) and MCP tools for Claude/ChatGPT. Free account adds saved projects, topic clusters, rank history. <b>Planned credits:</b> $0.02/credit, minimum $10, 1-year expiry, no monthly fee; research tools ~2–30 credits per lookup, results reused free for 24h. Separate human consultancy: $400 one-time audit+plan, $1,500+ packages."},
+ {name:"Ahrefs Free Site Audit", cat:"big", tags:[], link:"https://ahrefs.com/webmaster-tools",
+  free:"$0 but verified sites only — you must prove ownership, no competitor audits",
+  entry:"$29/mo Starter (monthly only); Lite $129/mo ($108 annual)",
+  lifetime:"None",
+  best:"Own-site audit + backlinks, if you can verify",
+  deal:"None — ever. “We never run discounts”, no trial, no Black Friday. Annual billing (~17% / 2 months free) is the only saving.",
+  dealState:"ended",
+  more:"<b>Free tier:</b> Site Audit 170+ checks, Health Score over time, 5,000 crawl credits/project/mo; Site Explorer 1,000 backlinks + 1,000 keywords visible; Web Analytics 1M events/project. No card, no expiry. <b>Paid:</b> Standard $249, Advanced $449, Enterprise $1,499. <b>You pay for:</b> unverified/competitor projects (Lite: 5), tracked keywords (750 Lite), crawl credits (100k Lite), history, API/MCP, AI prompt checks."},
+ {name:"Semrush Site Audit", cat:"big", tags:[], link:"https://www.semrush.com/prices",
+  free:"1 demo project, Site Audit 100 pages/mo, no JS rendering",
+  entry:"$139/mo SEO ($117.33/mo annual); Starter $199 adds AI visibility",
+  lifetime:"None",
+  best:"All-in-one suite, not audit-only",
+  deal:"7-day free trial only. No discount found on the pricing page 3 Dec 2026.",
+  dealState:"ended",
+  more:"<b>Paid:</b> Pro+ $299 ($248.17 annual, JS rendering, 15 sites); Advanced $549 ($455.67 annual — some sources list it as custom/quote). Extra users from $45/mo. <b>You pay for:</b> the whole suite — 5–40 sites, 100k–1M crawl pages/mo, keywords, backlinks, history."},
+ {name:"SEOptimer", cat:"big", tags:[], link:"https://www.seoptimer.com/pricing/",
+  free:"No free plan — 1 free URL audit on the homepage (daily cap) + 14-day trial, card required",
+  entry:"$29/mo DIY ($21.75/mo annual); White Label $39, Lead Generation $59",
+  lifetime:"None",
+  best:"Cheap white-label agency reports",
+  deal:"14-day trial only; no seasonal deal found. Annual = 25% off.",
+  dealState:"ended",
+  more:"<b>You pay for:</b> crawls (4/10/50 per mo), tracked keywords (20/100/250), white-label PDFs, embeddable lead-gen widget (top tier only), GEO/Local add-ons $29–$79/mo, Audit API $100–$500/mo. Trial auto-charges if not cancelled."},
+ {name:"Seobility", cat:"big", tags:["freenosignup"], link:"https://www.seobility.net/en/pricing/",
+  free:"Basic free forever: 1 project, 100 pages/crawl, 10 keywords. Free checker: 200+ factors, 0–100 score",
+  entry:"€59.90/mo Premium ($69.90 in USD view); Professional €99.90, Agency €209.90",
+  lifetime:"None",
+  best:"Free checker + EU-priced suite",
+  deal:"Black Friday ENDED 6 Dec 2026 (60 days Premium free, then 15% off). Now 14-day trial + 20% annual.",
+  dealState:"ended",
+  more:"Free crawl was cut from 1,000 to 100 pages on 18 Sep 2026. <b>You pay for:</b> projects (3/7/20), pages/crawl (25k/50k/100k), keywords (300/700/2,000), JS crawling, white-label, AI prompts (15/50/250). Trial needs a payment method."},
+ {name:"Sitechecker", cat:"big", tags:[], link:"https://sitechecker.pro/plans",
+  free:"No free plan — 1 free URL check + 14-day trial (no card)",
+  entry:"$99/mo Basic ($83 annual); Standard $249, Premium $449",
+  lifetime:"None — one-time audit credits $5 per crawl",
+  best:"Monitoring many client sites",
+  deal:"No promo code on file as of 6 Dec 2026. 48-hour money-back guarantee.",
+  dealState:"ended",
+  more:"<b>You pay for:</b> sites (3 / 10-or-20 — sources conflict / 50), keywords (500/2,500/5,000), crawl pages (10k/50k/200k), monitoring frequency, AI prompts (50/150/250), Search Console history. Annual = 2 months free. Old $49/$79/$149 prices in older reviews are obsolete."},
+ {name:"Ubersuggest", cat:"big", tags:["lifetime"], link:"https://app.neilpatel.com/en/ubersuggest/pricing",
+  free:"3 searches/day, 1 project, 25 tracked keywords, 150-page weekly audit",
+  entry:"$29/mo Individual ($192/yr); Business $49, Enterprise $99",
+  lifetime:"$290 / $490 / $990 once (~10× monthly)",
+  best:"Budget suite with a lifetime option",
+  deal:"LIVE — the lifetime deal is the deal, a standing offer. Caveats in “more detail”.",
+  dealState:"live",
+  more:"<b>You pay for:</b> projects (1/7/15), reports/day (150/300/900), audit pages (1k/5k/10k weekly), tracked keywords, AI credits. Add-ons $5/mo each. Prices vary by visitor country (e.g. Vietnam $12/mo Individual). <b>Lifetime caveats:</b> basic AI visibility only (full AI $9–$69/mo extra), non-refundable, 7-day trial on monthly only (card required), no white-label/API."},
+ {name:"GTmetrix", cat:"big", tags:[], link:"https://gtmetrix.com/pricing.html",
+  free:"Basic free (login required): Lighthouse scores, Web Vitals, 1 monitored URL, 5 tests/mo for first 3 months",
+  entry:"$5.99/mo Lite ($4.99 annual); Core $11.99, Advanced $29.99, Expert $59.99",
+  lifetime:"None",
+  best:"Speed-only audits, cheapest paid tier",
+  deal:"14-day money-back guarantee only. Summer 30% off ended 1 Sep 2026.",
+  dealState:"ended",
+  more:"<b>You pay for:</b> on-demand tests (50/150/unlimited fair-use), monitored slots (1/3/10/50), locations (5/10/33/33), API/MCP credits, retention (1/6/6/12 mo). Annual = 2 months free. Anonymous tests have ended; free PDF is summary-only."},
+ {name:"Google PageSpeed Insights", cat:"big", tags:["freenosignup"], link:"https://pagespeed.web.dev/",
+  free:"$0 entirely — 1 URL per run, Lighthouse + 28-day real-user data, no account",
+  entry:"$0 — no paid tier, no billing at all",
+  lifetime:"$0",
+  best:"Speed / Core Web Vitals truth source",
+  deal:"Always free. No scheduling, export, history or bulk.",
+  dealState:"live",
+  more:"The API is also $0 with no billing; quota was ~25,000 requests/day per Google Cloud project (last public figure, 2022). This is the free engine many paid tools are built on."},
+ {name:"DidYouSEO", cat:"new", tags:["lifetime"], link:"https://didyouseo.com/pricing",
+  free:"30 free tools, no account; 7-day Starter trial, no card. No free plan",
+  entry:"$29/mo Starter, $69/mo Growth (verified live 17 Dec)",
+  lifetime:"From $59 once — batches of 20 rising to $99, closes after 100 licences",
+  best:"New-tool lifetime + Search Console + MCP",
+  deal:"LIVE — lifetime from $59 (Black Friday $39 ended 30 Nov). Verify the live batch price.",
+  dealState:"live",
+  more:"Launched on Product Hunt 23 Nov 2026. 40+ on-page checks/page, Search Console + Analytics, AI visibility (ChatGPT, Claude, Gemini, Perplexity), bot-traffic tracking, MCP server, WordPress plugin. <b>Lifetime = Starter forever, 3 sites, but NO AI visibility, rank tracker, calendar or AI credits</b> (add-on $49/mo). Cheapest credible audit + GSC + MCP bundle; risk is age — prices already rose $19 → $29."},
+ {name:"Nuwtonic SEO (AppSumo)", cat:"new", tags:["lifetime"], link:"https://appsumo.com/products/nuwtonic/",
+  free:"No free tier found — trial via the deal's 60-day refund",
+  entry:"$99/mo list (Bronze)",
+  lifetime:"$69 Tier 1 / $179 / $289 / $399 once (top tiers to $1,499)",
+  best:"Best lifetime value in this comparison",
+  deal:"LIVE — ends 13 Jan 2027. 60-day refund, 4.88★ (203 reviews).",
+  dealState:"live",
+  more:"Founded 2025; AppSumo relisted 7 Oct 2026. AI SEO + GEO: site audits + fixes, Search Console data, AI-mention tracking across 6 models, content, WordPress/Shopify/Webflow plugins. Tier 1 = 1 domain, 1,200 AI credits/mo, 200 audits+fixes/mo, 20 prompts/mo — the same as Bronze at $99/mo. Risk: company age and learning curve."},
+ {name:"Screpy (AppSumo)", cat:"new", tags:["lifetime"], link:"https://appsumo.com/products/screpy/",
+  free:"No free tier found",
+  entry:"~$19–$60/mo equivalent",
+  lifetime:"$59 / $118 / $177 once (5/10/15 projects)",
+  best:"Cheapest lifetime audit + monitoring",
+  deal:"LIVE on AppSumo. 60-day refund, 4.6★ (915 reviews). Not covered by AppSumo's guarantee (partner-managed).",
+  dealState:"live",
+  more:"v6 rebuild Jul 2026. Technical audits, rank tracking, Core Web Vitals, uptime, Search Console, white-label PDFs, AI analysis. Tier 1: 5,000 crawl pages/project, 100 keywords/day/project, 8,000 credits/mo. Reviews flag unreliable speed scores, slow crawls, weak support."},
+ {name:"Labrika (AppSumo)", cat:"new", tags:["lifetime"], link:"https://appsumo.com/products/labrika/",
+  free:"No free tier found",
+  entry:"~$19/mo equivalent",
+  lifetime:"$68 / $136 / $204 once (stack up to 3 codes)",
+  best:"Many-site auditing on a budget — unlimited websites",
+  deal:"LIVE on AppSumo. 60-day refund, 4.76★ (157 reviews). No AI credits in the lifetime deal.",
+  dealState:"live",
+  more:"Audit vs 230+ ranking factors, rank tracking, content optimiser, change monitoring, white-label. Per code: 500 rankings + 10,000 crawls/mo. AI features cost extra credits (founder confirmed Mar 2026)."},
+ {name:"SnowSEO (AppSumo)", cat:"new", tags:["lifetime"], link:"https://www.futurescope.co/snowseo-appsumo-lifetime-deal-review/",
+  free:"No free tier found",
+  entry:"—",
+  lifetime:"$79 / $159 / $269 / $469 / $689 / $999 once",
+  best:"Lifetime all-in-one (capped)",
+  deal:"LIVE on AppSumo, 60-day refund. “Lifetime” = access, not unlimited usage — monthly caps apply.",
+  dealState:"live",
+  more:"Founded Oct 2024. Keyword research, content, audits, rank tracking, AI-visibility tracking. Tier 1: 500 AI credits/mo, 500 page audits/mo. Broader than pure audit; credit caps blunt the lifetime value."},
+ {name:"Fire Horse", cat:"new", tags:["lifetime"], link:"https://www.producthunt.com/products/fire-horse",
+  free:"First 10 users: free audit up to 25 pages (code FIREHORSE25)",
+  entry:"—",
+  lifetime:"€50 for up to 10,000 pages, code FIREHORSE2026",
+  best:"One-off deep crawl — cheapest in this report if still live",
+  deal:"Reported through 31 Dec 2026 — NOT verified on the vendor's own site.",
+  dealState:"live",
+  more:"Launched 6 Dec 2026. Crawls discoverable pages like a bot: technical SEO, AI-search readiness, UX, accessibility, broken links, E-E-A-T."},
+ {name:"Outbound Autonomy", cat:"new", tags:["lifetime"], link:"https://outboundautonomy.com/audit",
+  free:"Free 90-second whole-site scan, no email",
+  entry:"—",
+  lifetime:"Full report $97 one-time, no subscription",
+  best:"One-time report model — an alternative to subscriptions",
+  deal:"Standing one-time price.",
+  dealState:"live",
+  more:"Launched 31 May 2026. Scan covers design, conversion, technical and competitor comparison. Worth noting as a pricing model for our own tool."},
+ {name:"SEO Platform", cat:"new", tags:[], link:"https://seo.workorauto.com/",
+  free:"Free plan: 1 site, 50 pages, no card. 100+ checks",
+  entry:"$29/mo Pro, $99/mo Agency, 14-day trial",
+  lifetime:"None found",
+  best:"“Fixes, not just findings” — drafts AI fixes and verifies them live",
+  deal:"No lifetime deal found.",
+  dealState:"ended",
+  more:"Launched 2 Dec 2026. AEO + GEO modules, Search Console rank tracking. Very new, unproven."},
+ {name:"MySiteAutopilot", cat:"new", tags:[], link:"https://www.producthunt.com/products/mysiteautopilot",
+  free:"Free 30-second audit: score + ranked fixes",
+  entry:"From €15/mo, free trial — cheapest paid entry among new tools",
+  lifetime:"None found",
+  best:"Audit, then AI fixes + social posting",
+  deal:"Free trial.",
+  dealState:"live",
+  more:"Launched 11 Dec 2026. Fixes ranked across technical, on-page, performance and AI readiness."},
+ {name:"StitchSEO", cat:"new", tags:["freenosignup"], link:"https://www.producthunt.com/products/stitchseo",
+  free:"49 checks, 0–100 + A–F grade, instant, no sign-up",
+  entry:"Free — no paid tier found",
+  lifetime:"—",
+  best:"Pure free lead-gen tool, closest to a minimal scope",
+  deal:"Free; no business model visible (built by an AI agency).",
+  dealState:"live",
+  more:"Launched 21 Nov 2026. Checks cover crawlability, on-page, structured data, speed, security, links and AI-crawler access."},
+ {name:"Agentic SEO Check (RIVI)", cat:"new", tags:["freenosignup"], link:"https://agentic-seo.rivi.software/",
+  free:"184 SEO + 32 AEO rules, page or whole site (100 pages), PDF/JSON/Markdown, no account",
+  entry:"Free — open source (MIT), no paid tier listed",
+  lifetime:"—",
+  best:"Deepest free rule count after SEOmator's CLI",
+  deal:"Free; no monetisation yet.",
+  dealState:"live",
+  more:"Launched 12 Nov 2026. Hosted MCP included. Checked 13 Nov 2026 for a paid tier — none."},
+ {name:"Website SEO Audit Tools", cat:"new", tags:["freenosignup"], link:"https://www.producthunt.com/products/website-seo-audit-tools",
+  free:"100+ live rules, 0–100 for SEO/AEO/GEO, fix per problem, PDF, no sign-up",
+  entry:"Free — no pricing found",
+  lifetime:"—",
+  best:"Direct SEOmator-free-audit clone in scope",
+  deal:"Free; no business model visible.",
+  dealState:"live",
+  more:"Launched 2 Dec 2026. Includes side-by-side comparison."},
+ {name:"Webeons SEO Audit", cat:"new", tags:["freenosignup"], link:"https://www.producthunt.com/products/webeons-seo-audit",
+  free:"Free quick scan, no sign-up, weekly limits",
+  entry:"Free with weekly limits; no paid price found",
+  lifetime:"—",
+  best:"Ranks fixes by clicks recoverable, using your Search Console data",
+  deal:"Free tier only so far; monetisation unclear.",
+  dealState:"live",
+  more:"Launched 8 Nov 2026. PageSpeed tests, paste-ready fixes, AI-assistant mention checks. Fix-prioritisation by traffic is the most buyer-useful idea among the new tools."},
+ {name:"ContentMas", cat:"new", tags:["freenosignup"], link:"https://www.producthunt.com/products/contentmas",
+  free:"AI SEO audit, ranked fix list for Google + AI search",
+  entry:"Free; no pricing found",
+  lifetime:"—",
+  best:"700+ SEO/GEO KPIs claimed — a marketing claim, unverified",
+  deal:"Free so far.",
+  dealState:"live",
+  more:"Launched 3 Dec 2026."},
+ {name:"HubMir", cat:"new", tags:["freenosignup"], link:"https://www.producthunt.com/products/hubmir",
+  free:"Free technical audit, no sign-up; uptime monitoring; Analytics + Search Console in one workspace",
+  entry:"Free; no pricing found",
+  lifetime:"—",
+  best:"Monitoring + audit bundle",
+  deal:"Free so far; too new to judge.",
+  dealState:"live",
+  more:"Launched 3 Dec 2026. Browser extension included."},
+ {name:"CheckSEO.dev (indie proof point)", cat:"new", tags:["freenosignup"], link:"https://hykvra.com/blog/checkseo-dev-case-study",
+  free:"40+ checks, dashboard, PDF export, free, no card",
+  entry:"Free tool",
+  lifetime:"—",
+  best:"Proof the minimal scope is a 2-week solo build",
+  deal:"Built in 14 days for $0 (free tiers); 10,000+ audits in 3 months.",
+  dealState:"live",
+  more:"Built 2025, Product Hunt top-20 on launch day. Uses Firecrawl for page fetching. This is the anchor for the scope A solo estimate below."}
+];
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function render(filter){
+  var list = TOOLS.filter(function(t){
+    if(filter==="all") return true;
+    if(filter==="big"||filter==="new") return t.cat===filter;
+    return t.tags.indexOf(filter)>-1;
+  });
+  document.getElementById("count").textContent = "Showing " + list.length + " of " + TOOLS.length + " tools";
+  document.getElementById("tools").innerHTML = list.map(function(t){
+    var catTag = t.cat==="big" ? '<span class="tag teal">Top competitor</span>' : '<span class="tag plum">New / small</span>';
+    return '<article class="tool"><div class="head"><span class="name"><a href="'+t.link+'" target="_blank" rel="noopener">'+esc(t.name)+'</a></span>'+catTag+'</div>'
+      + '<dl class="rows">'
+      + '<div class="row"><dt>Free audit</dt><dd>'+esc(t.free)+'</dd></div>'
+      + '<div class="row"><dt>Entry paid</dt><dd>'+esc(t.entry)+'</dd></div>'
+      + '<div class="row"><dt>Lifetime</dt><dd>'+esc(t.lifetime)+'</dd></div>'
+      + '<div class="row"><dt>Best for</dt><dd>'+esc(t.best)+'</dd></div>'
+      + '<div class="row"><dt>Deal now</dt><dd class="deal-line '+t.dealState+'">'+esc(t.deal)+'</dd></div>'
+      + '</dl>'
+      + '<details><summary>More detail</summary><div class="more">'+t.more+'</div></details>'
+      + '</article>';
+  }).join("");
+}
+render("all");
+
+document.querySelectorAll(".chip").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false");});
+    chip.setAttribute("aria-pressed","true");
+    render(chip.getAttribute("data-filter"));
+  });
+});
+
+document.querySelectorAll(".tab").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-selected","false");});
+    tab.setAttribute("aria-selected","true");
+    var scope = tab.getAttribute("data-scope");
+    document.querySelectorAll("[data-panel]").forEach(function(p){
+      p.classList.toggle("hidden", p.getAttribute("data-panel")!==scope);
+    });
+  });
+});
+
+// Days-left on dated deals, computed at view time
+document.querySelectorAll("[data-ends]").forEach(function(el){
+  var end = new Date(el.getAttribute("data-ends") + "T23:59:59");
+  var days = Math.ceil((end - new Date()) / 86400000);
+  if(days > 1) el.textContent += " · " + days + " days left";
+  else if(days === 1) el.textContent += " · last day";
+  else if(days === 0) el.textContent += " · ends today";
+  else el.textContent = "Ended " + el.textContent.replace("Ends ","") + " — check if it's back";
+});
+</script>
+</body>
+</html>
