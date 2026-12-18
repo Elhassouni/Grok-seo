@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>SEO Quick Check — Project Diagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Caveat:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fff7e8;
+    --paper-2:#fffdf6;
+    --ink:#3d2c4e;
+    --ink-soft:#66567a;
+    --coral:#ff6b57;
+    --coral-tint:#ffe3dc;
+    --marigold:#ffb627;
+    --marigold-tint:#ffefc4;
+    --teal:#14919b;
+    --teal-tint:#d3f0ee;
+    --plum:#7b4b94;
+    --plum-tint:#eadff5;
+    --line:rgba(61,44,78,.16);
+    --shadow:rgba(61,44,78,.9);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:"Nunito",system-ui,sans-serif;
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(circle, rgba(123,75,148,.20) 1.6px, transparent 1.7px),
+      radial-gradient(circle, rgba(20,145,155,.14) 1.6px, transparent 1.7px);
+    background-size:28px 28px, 28px 28px;
+    background-position:0 0, 14px 14px;
+    padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  button{min-height:44px;font:inherit;cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 10px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+  .eyebrow{
+    display:inline-block;font-family:"Caveat",cursive;font-size:26px;font-weight:700;
+    color:var(--teal);transform:rotate(-1.5deg);margin:0 0 6px;
+  }
+  h1{
+    font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;
+    font-size:clamp(52px,8.5vw,96px);line-height:.95;letter-spacing:-.01em;margin:0;
+  }
+  h1 .squiggle{position:relative;display:inline-block;color:var(--coral);white-space:nowrap}
+  h1 .squiggle svg{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.22em;overflow:visible}
+  .hero-sub{font-size:clamp(19px,2.6vw,25px);font-weight:800;line-height:1.35;margin:26px 0 0;max-width:34ch}
+  .hero-sub em{font-style:normal;color:var(--plum)}
+  .stat-chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+  .stat-chips li{
+    background:var(--paper-2);border:2px solid var(--ink);border-radius:999px;
+    padding:8px 16px;font-weight:900;font-size:16px;box-shadow:3px 3px 0 var(--shadow);
+  }
+  .stat-chips li:nth-child(1){background:var(--coral-tint);transform:rotate(-1deg)}
+  .stat-chips li:nth-child(2){background:var(--marigold-tint);transform:rotate(1deg)}
+  .stat-chips li:nth-child(3){background:var(--teal-tint);transform:rotate(-.6deg)}
+  .stat-chips li:nth-child(4){background:var(--plum-tint);transform:rotate(.8deg)}
+
+  .sample{
+    background:var(--paper-2);border:2.5px solid var(--ink);
+    border-radius:22px 28px 20px 30px;box-shadow:8px 9px 0 var(--shadow);
+    padding:26px 28px 24px;transform:rotate(1.6deg);position:relative;
+  }
+  .sample::before{
+    content:"sample audit";position:absolute;top:-18px;left:22px;
+    font-family:"Caveat",cursive;font-size:24px;font-weight:700;color:var(--ink);
+    background:var(--marigold);border:2px solid var(--ink);border-radius:8px;
+    padding:1px 12px 3px;transform:rotate(-3deg);
+  }
+  .sample-name{font-family:"Baloo 2",sans-serif;font-size:27px;font-weight:800;margin:6px 0 0}
+  .sample-score{display:flex;align-items:baseline;gap:14px;margin-top:2px}
+  .sample-score .big{font-family:"Baloo 2",sans-serif;font-size:84px;font-weight:800;line-height:1;color:var(--coral)}
+  .sample-score .of{font-size:22px;font-weight:900;color:var(--ink-soft)}
+  .grade{
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:20px;color:#fff;
+    background:var(--plum);border:2px solid var(--ink);border-radius:999px;padding:4px 16px;
+    transform:rotate(-2deg);box-shadow:3px 3px 0 var(--shadow);
+  }
+  .breakdown{margin-top:18px}
+  .breakdown p{margin:0 0 8px;font-weight:900;font-size:15px}
+  .bar{display:flex;height:34px;border:2.5px solid var(--ink);border-radius:12px;overflow:hidden}
+  .bar span{
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:16px;color:var(--ink);min-width:0;
+  }
+  .bar .b1{background:var(--coral);color:#fff}
+  .bar .b2{background:var(--marigold)}
+  .bar .b3{background:var(--teal);color:#fff}
+  .bar .b4{background:var(--plum);color:#fff}
+  .breakdown .sum{margin-top:8px;font-size:15px;color:var(--ink-soft);font-weight:800}
+  .breakdown .sum b{color:var(--ink)}
+
+  /* ---------- sticky diagram nav ---------- */
+  .jump{
+    position:sticky;top:12px;z-index:30;margin:44px 0 6px;
+    display:flex;flex-wrap:wrap;gap:10px;
+  }
+  .jump a{
+    text-decoration:none;background:var(--paper-2);border:2px solid var(--ink);
+    border-radius:999px;padding:10px 18px;font-weight:900;font-size:16px;
+    box-shadow:3px 3px 0 var(--shadow);display:inline-flex;align-items:center;gap:9px;
+    min-height:44px;
+  }
+  .jump a .n{
+    font-family:"Baloo 2",sans-serif;background:var(--ink);color:#fff;border-radius:50%;
+    width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none;
+  }
+  .jump a.active{background:var(--marigold)}
+  .jump a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+
+  /* ---------- diagrams ---------- */
+  section.diagram{padding:56px 0 8px;scroll-margin-top:84px}
+  .d-head{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+  .d-num{
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(56px,7vw,84px);line-height:.85;
+    color:transparent;-webkit-text-stroke:2.5px var(--ink);
+  }
+  .d-head h2{
+    font-family:"Baloo 2",sans-serif;font-weight:800;text-transform:uppercase;
+    font-size:clamp(34px,5.4vw,58px);line-height:1;margin:0;letter-spacing:.01em;
+  }
+  .d-head .d-sub{width:100%;margin:2px 0 0;font-size:19px;font-weight:800;color:var(--ink-soft)}
+  .d-head .d-sub .hand{font-family:"Caveat",cursive;font-size:25px;color:var(--coral);font-weight:700}
+
+  .board{
+    background:rgba(255,253,246,.62);
+    border:2px dashed rgba(123,75,148,.45);
+    border-radius:30px;padding:36px 34px;
+  }
+  ol.flow{
+    list-style:none;margin:0;padding:0;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    column-gap:56px;row-gap:58px;
+  }
+  ol.flow > li{grid-column:var(--col);grid-row:var(--row);position:relative}
+  .card{
+    height:100%;min-height:178px;
+    background:var(--paper-2);border:2.5px solid var(--ink);
+    border-radius:18px 24px 16px 26px;
+    box-shadow:5px 6px 0 var(--shadow);
+    padding:22px 20px 18px;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  ol.flow > li:nth-child(odd) .card{transform:rotate(-.7deg)}
+  ol.flow > li:nth-child(even) .card{transform:rotate(.7deg)}
+  .card.coral{background:var(--coral-tint)}
+  .card.marigold{background:var(--marigold-tint)}
+  .card.teal{background:var(--teal-tint)}
+  .card.plum{background:var(--plum-tint)}
+  .card.optional{border-style:dashed}
+  .card.goal{background:var(--plum);color:#fff}
+  .card.goal .sub{color:#f0e4fa}
+  .card.goal .tag{color:var(--marigold)}
+  .step-badge{
+    position:absolute;top:-15px;left:-11px;z-index:2;
+    width:36px;height:36px;border-radius:50%;
+    background:var(--ink);color:#fff;border:2.5px solid var(--paper-2);
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:18px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:2px 3px 0 rgba(61,44,78,.55);
+  }
+  .card .tag{
+    font-size:12.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+  }
+  .card .title{
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:25px;line-height:1.12;margin:0;
+  }
+  .card .title .huge{font-size:44px;line-height:1;display:block}
+  .card .sub{font-size:16px;font-weight:700;line-height:1.4;color:var(--ink-soft);margin:0}
+  .card .sub b{color:var(--ink)}
+  .card.goal .sub b{color:#fff}
+  .card .quote{font-family:"Caveat",cursive;font-size:23px;font-weight:700;color:var(--plum);line-height:1.15}
+  .files{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .files span{
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13.5px;font-weight:700;
+    background:rgba(255,255,255,.75);border:1.5px solid var(--ink);border-radius:8px;padding:3px 9px;
+  }
+  .star{font-size:30px;line-height:1;color:var(--marigold)}
+
+  /* arrows between squares */
+  ol.flow > li::after{
+    position:absolute;z-index:3;pointer-events:none;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:36px;line-height:1;color:var(--ink);
+  }
+  li.arr-r::after{content:"→";right:-47px;top:50%;transform:translateY(-50%) rotate(-2deg)}
+  li.arr-l::after{content:"←";left:-47px;top:50%;transform:translateY(-50%) rotate(2deg)}
+  li.arr-d::after{content:"↓";bottom:-52px;left:50%;transform:translateX(-50%) rotate(-2deg)}
+  li.arr-none::after{content:none}
+
+  .note{
+    height:100%;min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;
+    font-family:"Caveat",cursive;font-size:27px;font-weight:700;line-height:1.2;color:var(--plum);
+    padding:10px 18px;transform:rotate(-2deg);
+  }
+  .note .hl{background:linear-gradient(transparent 58%, rgba(255,182,39,.55) 58%);padding:0 4px}
+
+  /* ---------- closing ---------- */
+  .closing{padding:70px 0 30px;text-align:center}
+  .closing .line{
+    font-family:"Baloo 2",sans-serif;font-weight:800;
+    font-size:clamp(34px,6vw,60px);line-height:1.1;margin:0;
+  }
+  .closing .line .c1{color:var(--coral)}
+  .closing .line .c2{color:var(--teal)}
+  .closing p{font-size:19px;font-weight:800;color:var(--ink-soft);margin:16px auto 0;max-width:52ch}
+
+  /* ---------- presenter bar ---------- */
+  .presenter{
+    position:fixed;left:50%;transform:translateX(-50%);z-index:40;
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display:flex;align-items:center;gap:6px;
+    background:var(--ink);color:#fff;border:2.5px solid var(--ink);border-radius:999px;
+    padding:6px;box-shadow:5px 6px 0 rgba(61,44,78,.35);
+    max-width:calc(100vw - 24px);
+  }
+  .presenter button{
+    border:0;border-radius:999px;background:transparent;color:#fff;
+    font-weight:900;font-size:16px;padding:10px 18px;min-height:44px;white-space:nowrap;
+  }
+  .presenter button.next{background:var(--coral)}
+  .presenter button:disabled{opacity:.35;cursor:default}
+  .presenter .where{font-weight:900;font-size:15px;padding:0 8px;white-space:nowrap;color:#e9ddf7}
+
+  /* ---------- phone ---------- */
+  @media (max-width:900px){
+    .hero{padding-top:36px}
+    .hero-grid{grid-template-columns:1fr;gap:52px}
+    .sample{max-width:460px}
+  }
+  @media (max-width:820px){
+    .wrap{padding:0 16px}
+    .board{padding:30px 22px}
+    ol.flow{grid-template-columns:1fr;row-gap:54px}
+    ol.flow > li{grid-column:auto !important;grid-row:auto !important}
+    .card{min-height:0}
+    li.arr-r::after,li.arr-l::after,li.arr-d::after{
+      content:"↓";left:50%;right:auto;top:auto;bottom:-47px;
+      transform:translateX(-50%) rotate(-2deg);
+    }
+    li.arr-none::after{content:none}
+    .note{min-height:0;padding:2px 10px}
+    section.diagram{padding-top:44px;scroll-margin-top:16px}
+    .jump{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .jump a{font-size:14px;padding:8px 12px;gap:7px}
+    .jump a .n{width:23px;height:23px;font-size:13px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+  @media print{
+    body{padding-bottom:0;background:#fff}
+    .jump,.presenter{display:none}
+    section.diagram{break-inside:avoid}
+    .board{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero wrap" id="top" data-label="Start">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">the whole project, on one board ↓</p>
+      <h1>SEO<br><span class="squiggle">Quick Check<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 Q 40 4 78 12 T 155 12 T 232 12 T 297 10" fill="none" stroke="#ffb627" stroke-width="7" stroke-linecap="round"/></svg></span></h1>
+      <p class="hero-sub">A free tool for people who just launched a website. Paste <em>one link</em> — get a score, plain-English checks and fixes.</p>
+      <ul class="stat-chips">
+        <li>26 checks</li>
+        <li>7 fixes</li>
+        <li>7-day plan</li>
+        <li>Free · one link</li>
+      </ul>
+    </div>
+    <div class="sample" aria-label="Sample audit: Sunrise Bakery, 60 out of 100, Grade C. Score breakdown 53 plus 14 plus 18 plus 15 equals 100.">
+      <p class="sample-name">Sunrise Bakery</p>
+      <div class="sample-score">
+        <span class="big">60</span><span class="of">/ 100</span>
+        <span class="grade">Grade C</span>
+      </div>
+      <div class="breakdown">
+        <p>How the score adds up</p>
+        <div class="bar" aria-hidden="true">
+          <span class="b1" style="flex:53">53</span>
+          <span class="b2" style="flex:14">14</span>
+          <span class="b3" style="flex:18">18</span>
+          <span class="b4" style="flex:15">15</span>
+        </div>
+        <p class="sum">53 + 14 + 18 + 15 = <b>100 points</b></p>
+      </div>
+    </div>
+  </div>
+
+  <nav class="jump" aria-label="Jump to a diagram">
+    <a href="#big-picture" data-nav="big-picture"><span class="n">1</span>The big picture</a>
+    <a href="#audit" data-nav="audit"><span class="n">2</span>How the audit works</a>
+    <a href="#money" data-nav="money"><span class="n">3</span>How the money works</a>
+    <a href="#built" data-nav="built"><span class="n">4</span>How it was built</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- 1 · THE BIG PICTURE -->
+  <section class="diagram" id="big-picture" data-label="Diagram 1 of 4" aria-labelledby="h-big">
+    <div class="d-head">
+      <span class="d-num" aria-hidden="true">01</span>
+      <h2 id="h-big">The big picture</h2>
+      <p class="d-sub">The customer journey — <span class="hand">from “nobody finds me” to a plan</span></p>
+    </div>
+    <div class="board">
+      <ol class="flow">
+        <li class="arr-r" style="--col:1;--row:1">
+          <span class="step-badge">1</span>
+          <div class="card">
+            <span class="tag">The person</span>
+            <p class="title">A brand-new website</p>
+            <p class="quote">“I just launched. Why can’t Google find me?”</p>
+          </div>
+        </li>
+        <li class="arr-r" style="--col:2;--row:1">
+          <span class="step-badge">2</span>
+          <div class="card coral">
+            <span class="tag">One input only</span>
+            <p class="title">Pastes one link</p>
+            <p class="sub">No keywords. No forms. <b>Just the link.</b></p>
+          </div>
+        </li>
+        <li class="arr-r" style="--col:3;--row:1">
+          <span class="step-badge">3</span>
+          <div class="card marigold">
+            <span class="tag">The score</span>
+            <p class="title"><span class="huge">60 / 100</span></p>
+            <p class="sub">Sample audit: Sunrise Bakery, <b>Grade C</b>.</p>
+          </div>
+        </li>
+        <li class="arr-d" style="--col:4;--row:1">
+          <span class="step-badge">4</span>
+          <div class="card teal">
+            <span class="tag">The checks</span>
+            <p class="title"><span class="huge">26 checks</span></p>
+            <p class="sub">In <b>plain English</b> — what works, what’s missing.</p>
+          </div>
+        </li>
+        <li class="arr-l" style="--col:4;--row:2">
+          <span class="step-badge">5</span>
+          <div class="card plum">
+            <span class="tag">The plan</span>
+            <p class="title">7 fixes + a 7-day plan</p>
+            <p class="sub">What to do, <b>day by day</b>.</p>
+          </div>
+        </li>
+        <li class="arr-l" style="--col:3;--row:2">
+          <span class="step-badge">6</span>
+          <div class="card optional">
+            <span class="tag">Optional</span>
+            <p class="title"><span class="huge">$49</span>Fix-It Report</p>
+            <p class="sub">One-time. <b>Not a subscription.</b></p>
+          </div>
+        </li>
+        <li class="arr-none" style="--col:2;--row:2">
+          <span class="step-badge">7</span>
+          <div class="card optional coral">
+            <span class="tag">Optional</span>
+            <p class="title"><span class="huge">$299</span>Done-for-you fixes</p>
+            <p class="sub">We apply the fixes <b>for them</b>.</p>
+          </div>
+        </li>
+        <li class="arr-none" style="--col:1;--row:2" aria-hidden="true">
+          <div class="note"><span>everything up to the plan is <span class="hl">free</span></span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 2 · HOW THE AUDIT WORKS -->
+  <section class="diagram" id="audit" data-label="Diagram 2 of 4" aria-labelledby="h-audit">
+    <div class="d-head">
+      <span class="d-num" aria-hidden="true">02</span>
+      <h2 id="h-audit">How the audit works</h2>
+      <p class="d-sub">Under the hood — <span class="hand">no server of ours</span></p>
+    </div>
+    <div class="board">
+      <ol class="flow">
+        <li class="arr-r" style="--col:1;--row:1">
+          <span class="step-badge">1</span>
+          <div class="card coral">
+            <span class="tag">In</span>
+            <p class="title">One link goes in</p>
+            <p class="sub">That’s the <b>only</b> thing the visitor gives us.</p>
+          </div>
+        </li>
+        <li class="arr-r" style="--col:2;--row:1">
+          <span class="step-badge">2</span>
+          <div class="card">
+            <span class="tag">Fetch · Microlink</span>
+            <p class="title">A free service fetches 4 things</p>
+            <div class="files"><span>the page</span><span>robots.txt</span><span>sitemap</span><span>llms.txt</span></div>
+          </div>
+        </li>
+        <li class="arr-r" style="--col:3;--row:1">
+          <span class="step-badge">3</span>
+          <div class="card marigold">
+            <span class="tag">The free limit</span>
+            <p class="title">≈ 4 calls per audit</p>
+            <p class="sub">25 free calls a day = <b>about 6 full audits a day</b>.</p>
+          </div>
+        </li>
+        <li class="arr-d" style="--col:4;--row:1">
+          <span class="step-badge">4</span>
+          <div class="card teal">
+            <span class="tag">The checks</span>
+            <p class="title">26 checks run in the visitor’s browser</p>
+            <p class="sub">On <b>their</b> phone or laptop.</p>
+          </div>
+        </li>
+        <li class="arr-l" style="--col:4;--row:2">
+          <span class="step-badge">5</span>
+          <div class="card plum">
+            <span class="tag">The trick</span>
+            <p class="title">No server of ours</p>
+            <p class="sub">Nothing to run, <b>nothing to pay for</b> per audit.</p>
+          </div>
+        </li>
+        <li class="arr-none" style="--col:3;--row:2">
+          <span class="step-badge">6</span>
+          <div class="card coral">
+            <span class="tag">Out</span>
+            <p class="title">Score / 100 + 7 fixes</p>
+            <p class="sub">53 + 14 + 18 + 15 = <b>100 points</b>.</p>
+          </div>
+        </li>
+        <li class="arr-none" style="--col:1;--row:2;grid-column-end:span 2" aria-hidden="true">
+          <div class="note"><span>the visitor’s browser <span class="hl">does the work</span></span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3 · HOW THE MONEY WORKS -->
+  <section class="diagram" id="money" data-label="Diagram 3 of 4" aria-labelledby="h-money">
+    <div class="d-head">
+      <span class="d-num" aria-hidden="true">03</span>
+      <h2 id="h-money">How the money works</h2>
+      <p class="d-sub">Free first — <span class="hand">pay only if you want more</span></p>
+    </div>
+    <div class="board">
+      <ol class="flow">
+        <li class="arr-r" style="--col:1;--row:1">
+          <span class="step-badge">1</span>
+          <div class="card teal">
+            <span class="tag">Start free</span>
+            <p class="title">Free audit first</p>
+            <p class="sub">Score, 26 checks, 7 fixes, 7-day plan.</p>
+          </div>
+        </li>
+        <li class="arr-r" style="--col:2;--row:1">
+          <span class="step-badge">2</span>
+          <div class="card">
+            <span class="tag">First customers</span>
+            <p class="title"><span class="huge">20 free checks</span></p>
+            <p class="sub">Given to <b>real site owners</b>.</p>
+          </div>
+        </li>
+        <li class="arr-r" style="--col:3;--row:1">
+          <span class="step-badge">3</span>
+          <div class="card marigold">
+            <span class="tag">Paid · one-time</span>
+            <p class="title"><span class="huge">$49</span>Fix-It Report</p>
+            <p class="sub">One payment. <b>No subscription.</b></p>
+          </div>
+        </li>
+        <li class="arr-d" style="--col:4;--row:1">
+          <span class="step-badge">4</span>
+          <div class="card coral">
+            <span class="tag">Paid · done for you</span>
+            <p class="title"><span class="huge">$299</span>Done-for-you fixes</p>
+            <p class="sub">We do the fixing <b>for them</b>.</p>
+          </div>
+        </li>
+        <li class="arr-none" style="--col:4;--row:2">
+          <span class="step-badge">5</span>
+          <div class="card goal">
+            <span class="tag">The goal</span>
+            <p class="title"><span class="star" aria-hidden="true">★</span> The first $1 sale</p>
+            <p class="sub">One real customer, <b>paying for real</b>.</p>
+          </div>
+        </li>
+        <li class="arr-none" style="--col:1;--row:2;grid-column-end:span 3" aria-hidden="true">
+          <div class="note"><span>proof comes from <span class="hl">real customers</span> — starting with the 20 free checks</span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4 · HOW IT WAS BUILT -->
+  <section class="diagram" id="built" data-label="Diagram 4 of 4" aria-labelledby="h-built">
+    <div class="d-head">
+      <span class="d-num" aria-hidden="true">04</span>
+      <h2 id="h-built">How it was built</h2>
+      <p class="d-sub">A 72-hour sprint — <span class="hand">one hour, one small team, every hour</span></p>
+    </div>
+    <div class="board">
+      <ol class="flow">
+        <li class="arr-r" style="--col:1;--row:1">
+          <span class="step-badge">1</span>
+          <div class="card coral">
+            <span class="tag">The sprint</span>
+            <p class="title"><span class="huge">72 hours</span></p>
+            <p class="sub"><b>15–18 December 2026</b></p>
+          </div>
+        </li>
+        <li class="arr-r" style="--col:2;--row:1">
+          <span class="step-badge">2</span>
+          <div class="card">
+            <span class="tag">Hourly team · 1</span>
+            <p class="title">Coordinator</p>
+            <p class="sub">Plans the hour.</p>
+          </div>
+        </li>
+        <li class="arr-r" style="--col:3;--row:1">
+          <span class="step-badge">3</span>
+          <div class="card marigold">
+            <span class="tag">Hourly team · 2</span>
+            <p class="title">Researcher</p>
+            <p class="sub">Gathers the facts.</p>
+          </div>
+        </li>
+        <li class="arr-d" style="--col:4;--row:1">
+          <span class="step-badge">4</span>
+          <div class="card teal">
+            <span class="tag">Hourly team · 3</span>
+            <p class="title">Builder</p>
+            <p class="sub">Builds it.</p>
+          </div>
+        </li>
+        <li class="arr-l" style="--col:4;--row:2">
+          <span class="step-badge">5</span>
+          <div class="card plum">
+            <span class="tag">Hourly team · 4</span>
+            <p class="title">Checker</p>
+            <p class="sub">Signs off <b>with screenshots</b>.</p>
+          </div>
+        </li>
+        <li class="arr-l" style="--col:3;--row:2">
+          <span class="step-badge">6</span>
+          <div class="card">
+            <span class="tag">The site</span>
+            <p class="title">One single file</p>
+            <div class="files"><span>index.html</span></div>
+            <p class="sub">The whole tool, in one file.</p>
+          </div>
+        </li>
+        <li class="arr-none" style="--col:2;--row:2">
+          <span class="step-badge">7</span>
+          <div class="card coral">
+            <span class="tag">Published</span>
+            <p class="title">GitHub Pages</p>
+            <div class="files"><span>Elhassouni/Grok-seo</span><span>docs/</span></div>
+            <p class="sub">All project files live under <b>docs/</b>.</p>
+          </div>
+        </li>
+        <li class="arr-none" style="--col:1;--row:2" aria-hidden="true">
+          <div class="note"><span>one file = <span class="hl">easy to publish</span></span></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="closing">
+    <p class="line"><span class="c1">One link in.</span><br><span class="c2">Plain English out.</span></p>
+    <p>26 checks · 7 fixes · a 7-day plan — free. Then $49 if you want the report, $299 if you want it done for you.</p>
+  </div>
+
+</main>
+
+<div class="presenter" role="group" aria-label="Presentation controls">
+  <button type="button" id="prevBtn">← Prev</button>
+  <span class="where" id="whereLabel">Start</span>
+  <button type="button" id="nextBtn" class="next">Next →</button>
+</div>
+
+<script>
+(function(){
+  var stops = Array.prototype.slice.call(document.querySelectorAll('[data-label]'));
+  var where = document.getElementById('whereLabel');
+  var prev = document.getElementById('prevBtn');
+  var next = document.getElementById('nextBtn');
+  var current = 0;
+
+  function render(){
+    where.textContent = stops[current].getAttribute('data-label');
+    prev.disabled = current === 0;
+    next.disabled = current === stops.length - 1;
+    var id = stops[current].id;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function(a){
+      a.classList.toggle('active', a.getAttribute('data-nav') === id);
+    });
+  }
+  function go(i){
+    current = Math.max(0, Math.min(stops.length - 1, i));
+    stops[current].scrollIntoView({behavior:'instant', block:'start'});
+    render();
+  }
+  prev.addEventListener('click', function(){ go(current - 1); });
+  next.addEventListener('click', function(){ go(current + 1); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === 'PageDown'){ go(current + 1); }
+    if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ go(current - 1); }
+  });
+
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          current = stops.indexOf(en.target);
+          render();
+        }
+      });
+    }, {rootMargin:'-35% 0px -55% 0px'});
+    stops.forEach(function(s){ io.observe(s); });
+  }
+  render();
+})();
+</script>
+</body>
+</html>
