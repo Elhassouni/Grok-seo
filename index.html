@@ -1276,7 +1276,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
       <div class="progress" id="progress" aria-live="polite">
         <div class="bar"><i id="progressBar"></i></div>
         <p id="progressText">Reading your page…</p>
-        <p class="sub">We read the public page's code and check what it shows. This usually takes a few seconds.</p>
+        <p class="sub">We read the public page's code and check what it shows. Usually a few seconds — slower sites can take up to a minute.</p>
       </div>
     </form>
     <p class="reassure">Just one box. Paste your link, press the button, and get your check in about a minute. No account. No email.</p>
@@ -1342,7 +1342,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
             <ul id="scoreHowList"></ul>
             <h4>What the numbers mean</h4>
             <div class="score-bands" aria-label="What the score means">
-            <p class="band" data-band="high"><b>80 or more</b> — in good shape; Google can find and understand it.</p>
+            <p class="band" data-band="high"><b>80 or more</b> — in good shape; the basics are clear and easy for Google to read.</p>
             <p class="band" data-band="mid"><b>60 to 79</b> — OK, but Google is missing you.</p>
             <p class="band" data-band="low"><b>40 to 59</b> — hard for Google to read.</p>
             <p class="band" data-band="vlow"><b>Under 40</b> — Google is struggling to understand your site at all.</p>
@@ -1356,6 +1356,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
           </div>
         </details>
         <p class="score-honesty-line" id="honestyLine">This score is our own measure of your page — 27 checks, all run on this one page. No outside tool can see how Google rates you, so we never claim to.</p>
+        <p class="score-honesty-line">Another tool will give you a different number for the same page — each tool checks different things and weights them differently. Compare the fixes they agree on, and track this score against itself.</p>
         <p class="score-honesty-line">This audit doesn't check your rankings, traffic or backlinks. A brand-new site has none of those yet — those numbers live in Search Console, free, once people start visiting.</p>
         <p class="score-honesty-line">A perfect score would still mean no visitors on day one — the score says Google can read your page, not that anyone is searching for it.</p>
         <p class="score-honesty-line" id="thinPageLine" hidden></p>
@@ -1363,6 +1364,8 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
         <p class="score-honesty-line" id="guessedTopicLine" hidden></p>
         <p class="score-honesty-line" id="lowScoreLine" hidden></p>
         <p class="score-honesty-line" id="noChangeLine" hidden></p>
+        <p class="score-honesty-line" id="gbpLine" hidden></p>
+        <p class="score-honesty-line" id="aiMentionLine" hidden></p>
       </div>
 
       <div class="what-next" aria-labelledby="what-next-h">
@@ -1455,7 +1458,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
           <span id="copyNote" style="color:var(--muted);font-size:.95rem"></span>
         </div>
         <div class="recheck-prompt">
-          <p><b>Fixed something?</b> Re-check your site to see your score move. This check updates as soon as your changes are published — Google itself typically needs 3–6 months to show the benefit in search.</p>
+          <p><b>Fixed something?</b> Re-check your site to see your score move. This check updates as soon as your changes are published — Google itself typically needs 3–6 months to show the benefit in search. That 3–6 month wait starts the day you publish a fix — not the day you read this audit — so the sooner a fix goes live, the sooner Google can start on it.</p>
           <p>Then tell the person who sent you this check your new score — it's the proof the fixes worked.</p>
           <button class="btn btn-ghost" id="btnRecheck" type="button" data-action="recheck">Re-check after fixing</button>
           <button class="btn btn-ghost" id="btnShareScore" type="button">Share my score</button>
@@ -1465,6 +1468,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
       <div class="locked-sec" id="lockedSec">
         <h3 id="lockedHeading">Your 7 fixes</h3>
         <p class="locked-count" id="lockedCount">Fix 3 to 7 of the top 7</p>
+        <p class="locked-count" id="coverageLine" hidden></p>
         <div class="fix-list" id="lockedList"></div>
       </div>
 
@@ -1484,7 +1488,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
         <div class="card" id="serpCard">
           <div class="label">What Google shows</div>
           <p class="hand serp-doodle-label">this is how Google shows you <svg class="doodle-arrow" id="serpDoodle" viewBox="0 0 40 34" width="34" height="30" aria-hidden="true"><path d="M6 4 C 14 16, 22 20, 30 26 M 24 22 L 30 28 L 34 20"/></svg></p>
-          <p style="color:var(--muted);font-size:.92rem;margin:-6px 0 12px">This is what your page asks Google to show — Google sometimes rewrites titles and descriptions.</p>
+          <p style="color:var(--muted);font-size:.92rem;margin:-6px 0 12px">This is what your page asks Google to show — Google sometimes rewrites titles and descriptions, and it may still show your old title for a few days or weeks after you change it, until it visits your page again.</p>
           <div class="serp-url"><span class="serp-favicon" id="serpFav">S</span><span id="serpUrl"></span></div>
           <div class="serp-title" id="serpTitle"></div>
           <div class="serp-desc" id="serpDesc"></div>
@@ -1513,11 +1517,15 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 
       <p class="check-another"><button type="button" class="linklike" data-action="reset">Check another website</button></p>
 
+      <p>Everything above is free and stays free — the $49 Fix-It Report is the same score, 7 fixes and 7-day plan in one file to keep.</p>
+
       <div class="order-card" id="orderCard">
         <h3>Get the full report — $49</h3>
         <p class="sub">Fix-It Report (test price)</p>
         <p class="order-price-line">For one website — your top fixes, written so you can do them this week.</p>
         <p class="order-once">$49 once. No subscription, no trial, no card stored, no auto-renewal — your free audit stays yours whether you buy or not.</p>
+        <p class="order-once">No cheaper step to buy first — $49 once is the only paid step on this page.</p>
+        <p class="order-once">Your free report above already has your score and all 7 fixes. This one adds your score over time, every check, the suggested title, description and heading, and the 7-day plan.</p>
         <p class="order-once">Yours to keep — the file downloads to your device and never expires. Re-read it any time.</p>
         <p class="you-get">You get:</p>
         <ul>
@@ -3302,9 +3310,9 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
     if(/_/.test(slug))add(G1,"Underscores in the address","warn","Google reads hyphens as word separators; underscores glue words together.","Use hyphens between words in page addresses.",3);
     if(slug.length>75)add(G1,"Very long page address","warn","Long addresses look messy when shared and can get cut off.","Shorten it to the topic plus a word or two.",3);
   }
-  add(G1,"Mobile setup (viewport)",p.viewport?"pass":"fail",p.viewport?"Your page is set up to display properly on phones, where most searches happen.":"A viewport tag is the setting that makes a page fit a phone screen. Without it, your page may look tiny on phones — and Google checks the mobile version first.",p.viewport?"":"Add the viewport meta tag, or switch to a mobile-responsive theme.",8);
+  add(G1,"Mobile setup (viewport)",p.viewport?"pass":"fail",p.viewport?"Your page has the viewport setting, so a phone can size it to the screen. This check only reads that one setting — it doesn't open the page on a phone, so check the text and buttons on a real phone.":"A viewport tag is the setting that makes a page fit a phone screen. Without it, your page may look tiny on phones — and Google checks the mobile version first.",p.viewport?"":"Add the viewport meta tag, or switch to a mobile-responsive theme.",8);
   add(G1,"Canonical tag",p.canonical?"pass":"warn",p.canonical?"You've told Google which version of this page is the main one.":"A canonical tag names the main version of a page. Without one, duplicate versions can split your ranking power.",p.canonical?"":"Most SEO plugins add this automatically — check yours is switched on.",3);
-  add(G1,"Social sharing tags (Open Graph)",p.ogTitle?"pass":"warn",p.ogTitle?"When someone shares your page, it shows a proper title and image.":"Open Graph tags control the title and image shown when a link is shared. Without them, shared links may show a random title or no image, which kills clicks.",p.ogTitle?"":"Add Open Graph tags — SEO plugins do this in one click.",3);
+  add(G1,"Social sharing tags (Open Graph)",p.ogTitle?"pass":"warn",p.ogTitle?"Your page has a sharing title. This check only reads that one tag — it doesn't check the share image, so send the link to yourself and look at the picture before sharing it widely.":"Open Graph tags control the title and image shown when a link is shared. Without them, shared links may show a random title or no image, which kills clicks.",p.ogTitle?"":"Add Open Graph tags — SEO plugins do this in one click.",3);
   var schema=schemaRow(p);
   add(G1,"Schema markup",schema.status,schema.detail,schema.fix,5).schemaState=schema.state;
 
@@ -3437,7 +3445,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   }
   setScoreNote(score);
   $("verdictSentence").textContent=score>=80
-    ?"Your site is in good shape, Google can find and understand it."
+    ?"Your site is in good shape — its basics are clear and easy for Google to read."
     :score>=60
     ?"OK, but Google is missing you. Fix the 2 things below first."
     :score>=40
@@ -3459,6 +3467,8 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   if(wc<40){$("thinPageLine").hidden=false;$("thinPageLine").textContent="This page has only "+wc+" words Google can read — write what you sell first, then re-check. The content checks below are all measuring that one missing thing.";}else{$("thinPageLine").hidden=true;$("thinPageLine").textContent="";}
   if(topicGuessed&&wc>=40){$("guessedTopicLine").hidden=false;$("guessedTopicLine").textContent=topic==="Your Service"?"We couldn't tell what this page is about, so we used 'Your Service' as a stand-in — the topic checks below are grading that guess, not your business. Write one clear sentence about what you sell, then re-check.":"We guessed your page is about '"+topic+"' from one word in your page address or title — if that's wrong, the topic checks below are grading the wrong thing. Write one clear sentence about what you sell, then re-check.";}else{$("guessedTopicLine").hidden=true;$("guessedTopicLine").textContent="";}
   if (score < 40) { $("lowScoreLine").hidden = false; $("lowScoreLine").textContent = "A score this low is normal for a brand-new site — it is a list of missing basics, not a penalty, and not a broken site. The fixes below are small jobs, not a rebuild."; } else { $("lowScoreLine").hidden = true; $("lowScoreLine").textContent = ""; }
+  if (checks.some(function(c){return /Google Business Profile/i.test(c.label);})) { $("gbpLine").hidden = false; $("gbpLine").textContent = "The Google Business Profile item below is marked as needing work — but this audit can't see your profile, so that mark is a reminder to claim it, not a grade of the profile itself."; } else { $("gbpLine").hidden = true; $("gbpLine").textContent = ""; }
+  if (checks.some(function(c){return /AI assistants can read this page/i.test(c.label) && c.status === "pass";})) { $("aiMentionLine").hidden = false; $("aiMentionLine").textContent = "This row only says AI assistants can read your page — not whether they mention your business when someone asks. That takes asking them yourself, over days; the 'Does AI name you?' section below gives you the exact questions."; } else { $("aiMentionLine").hidden = true; $("aiMentionLine").textContent = ""; }
   $("counts").innerHTML='<span class="pill fix">'+nFail+' to fix</span><span class="pill warn">'+nWarn+' to improve</span><span class="pill pass">'+nPass+' already good</span>'+(nNot>0?'<span class="pill info">'+nNot+' not checked</span>':"");
   $("checksCounts").textContent=nFail+" to fix · "+nWarn+" to improve · "+nPass+" already good"+(nNot>0?" · "+nNot+" not checked":"");
 
@@ -3983,6 +3993,10 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
     $("lockedSec").style.display="";
     $("lockedHeading").textContent="Your 7 fixes";
     $("lockedCount").textContent="Fix "+(freeIssues.length+1)+" to "+issues.length+" of the top "+(allIssues.length>7?7:issues.length);
+    var covered=issues.reduce(function(sum,c){return sum+(c.points||0)},0);
+    var lost=100-score;
+    var cov=$("coverageLine");
+    if((lost-covered)>=1&&allIssues.slice(7).some(function(t){return (t.points||0)>0})){cov.textContent="Doing all 7 fixes wins back about "+covered+" of the "+lost+" points this page lost — the rest is in the detailed checks below.";cov.hidden=false;}else{cov.textContent="";cov.hidden=true;}
     $("lockedList").className="fix-list";
     $("lockedList").innerHTML=lockedIssues.map(function(c,i){return fixCardHtml(c,i+2)}).join("");
     watchFixCards();
@@ -5014,7 +5028,8 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
 
   var ncLine=isSample?"":nextCheckLineFor(url);
   var lines=["SEO QUICK CHECK AUDIT","Page: "+(url||"(pasted code)"),"Topic detected: "+topic,"Score: "+score+"/100 (Grade "+grade+") — "+vt,"Intent: "+intent.label,"","WHAT THIS SCORE MEANS:",honestyText,"Timeline: "+honestyFixTime.toLowerCase()+" "+honestyFixText+"; Google re-reads your page over the next few weeks; the benefit typically shows in 3–6 months — check back monthly.","We can only see this one page: this audit can't see your Google rankings, backlinks from other sites, or whether Google has indexed this page.","",allIssues.length>7?"THE TOP 7 ISSUES, IN IMPACT ORDER:":"ISSUES TO FIX, IN IMPACT ORDER:"];
-  if(ncLine)lines.splice(4,0,ncLine);
+  if(isSample)lines.splice(2,0,"Sample audit — Sunrise Bakery is a made-up example site, not a real business. This file shows what a real audit looks like.");
+  if(ncLine)lines.splice(isSample?5:4,0,ncLine);
   var histAll=loadHistory();
   if(histAll!==null){
     var histList=histAll[historyKeyFor(url)]||[];
@@ -5022,7 +5037,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
       var histLines=["","YOUR SCORE OVER TIME:"];
       histList.forEach(function(p){histLines.push(fmtHistDate(p.d)+" — "+p.s+" out of 100")});
       histLines.push("Re-check after fixing and this list grows — it is the proof your fixes worked.");
-      Array.prototype.splice.apply(lines,[4,0].concat(histLines));
+      Array.prototype.splice.apply(lines,[isSample?5:4,0].concat(histLines));
     }
   }
   if(fixes.length)lines.push("","START HERE: Do fix 1 first — it wins back the most points. Then re-check your site and watch the score move.");
@@ -5048,7 +5063,8 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   /* the free downloadable report: score, how it is worked out, and all
      7 fixes in full, exactly as on the page */
   var freeLines=["SEO QUICK CHECK — YOUR FREE REPORT","Hand this to whoever fixes your website, or keep it for yourself. No signup, no email wall.","","Page: "+(url||"(pasted code)"),"Topic detected: "+topic,"Score: "+score+"/100 (Grade "+grade+") — "+vt,"","HOW YOUR SCORE IS WORKED OUT:","Your score starts at 100. Points are taken off for each check your page fails, and some points are taken off for a check that is only partly done. Each area can earn this share of the 100 points:"];
-  if(ncLine)freeLines.splice(6,0,ncLine);
+  if(isSample)freeLines.splice(4,0,"Sample audit — Sunrise Bakery is a made-up example site, not a real business. This file shows what a real audit looks like.");
+  if(ncLine)freeLines.splice(isSample?7:6,0,ncLine);
   areaRaw.forEach(function(a,i){freeLines.push("- "+a.name+": "+roundedShares[i]+" of 100 points")});
   freeLines.push("","WHAT THIS SCORE MEANS:",honestyText,"Timeline: "+honestyFixTime.toLowerCase()+" "+honestyFixText+"; Google re-reads your page over the next few weeks; the benefit typically shows in 3–6 months — check back monthly.","We can only see this one page: this audit can't see your Google rankings, backlinks from other sites, or whether Google has indexed this page.","","YOUR "+issues.length+" FIX"+(issues.length===1?"":"ES")+", IN IMPACT ORDER:");
   freeIssues.forEach(function(c,i){
@@ -5076,6 +5092,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
     freeLines.push("   How to check it worked: "+checkFor(c));
   });
   freeLines.push("","RE-CHECK AFTER FIXING: once your changes are published, paste your link into SEO Quick Check again to see your score move. Google itself typically needs 3–6 months to show the benefit in search — check back monthly.");
+  freeLines.push("","Want these fixes done for you instead of doing them yourself? Ask the person who sent you this check.");
   freeLines.push("","Note: this only covers the one page you checked. To see if Google lists you, search site:yourwebsite.com in Google Search Console, and check speed in PageSpeed Insights.");
   freeReportText=freeLines.join("\n");
   updateHandOff();
