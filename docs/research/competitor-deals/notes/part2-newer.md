@@ -1,0 +1,14 @@
+Part 2 — newer/smaller, Dec 2026
+- DidYouSEO: Product Hunt 23 Nov 2026. LIVE pricing.md read 2026-12-17: NO free plan, 7-day Starter trial no card; free tools (30 tools, 40+ checks) no account. Starter $29/mo ($290/yr, 1 site, 5,000 credits/mo, 300pp crawl), Growth $69/mo ($690/yr, 5 sites, unlimited credits). Lifetime from $59 once, batches of 20 at $59/$69/$79/$89/$99, closes after 100 licences; BF $39 ended 30 Nov. Lifetime = Starter forever, 3 sites, NO AI visibility/rank tracker/calendar/AI credits (add-on $49/mo for those). Prices rose from $19/$49 on 24 Nov to $29/$69 on 8 Dec.
+- SEO Platform (seo.workorauto.com): Product Hunt 2 Dec 2026. Free plan 1 site, 50 pages, 100+ checks, no card; Pro $29/mo, Agency $99/mo, 14-day trial. AI-drafted fixes, AEO/GEO, GSC rank tracking.
+- StitchSEO: Product Hunt 21 Nov 2026. Free, no signup, 49 checks, score + A-F grade, AI-crawler checks. No paid tier found.
+- Agentic SEO Check (RIVI): Product Hunt 12 Nov 2026. Free, open source MIT, 184 SEO + 32 AEO rules, up to 100 pages, JSON/Markdown/PDF, MCP, no paid tier.
+- ContentMas: Product Hunt 3 Dec 2026. Free, 700+ SEO/GEO KPIs claimed. No pricing found.
+- HubMir: Product Hunt 3 Dec 2026. Free technical audit no signup, uptime, GA/GSC. No pricing found.
+- Fire Horse: Product Hunt 6 Dec 2026. First 10 users free audit up to 25 pages (FIREHORSE25); up to 10,000 pages for €50 with FIREHORSE2026 through 31 Dec 2026.
+- Webeons SEO Audit: Product Hunt 8 Nov 2026. Free quick scan no signup, weekly limits, GSC-ranked fixes, AI-mention checks. No paid price found.
+- MySiteAutopilot: Product Hunt 11 Dec 2026. Free audit 30s, paid from €15/mo.
+- Outbound Autonomy: Product Hunt 31 May 2026. Free 90s scan no email, full report $97 one-time.
+- Website SEO Audit Tools: Product Hunt 2 Dec 2026. Free, 100+ rules, 0-100 SEO/AEO/GEO, PDF, no signup.
+- AppSumo live 29 Nov 2026 (8 deals): Nuwtonic $69-399 (T1 $69, 1 domain, 1,200 credits/mo, 200 audits/mo, 20 prompts; = Bronze $99/mo; ends 13 Jan 2027, 60-day refund, 4.88/203 reviews, founded 2025); Screpy $59/$118/$177 (5/10/15 projects, 5,000 crawl pages/project, 100 keywords/day, 8,000 credits/mo T1, Pro $19-60/mo equiv, v6 relaunch Jul 2026, 4.6/915, NOT covered by AppSumo guarantee — partner-managed); Labrika $68/$136/$204 (unlimited sites, 500 rankings + 10,000 crawls/mo per code, 230+ factors, 4.76/157, no AI credits in LTD); SnowSEO $79-999 (500-10,000 AI credits, 500+ page audits/mo T1, founded Oct 2024); plus NEURONwriter $119, WriterZen $79, Local Rank Tracker $149, Keywords.am $49.
+- CheckSEO.dev (older indie proof point): built in 14 days solo, 40+ checks, Firecrawl, PDF export, $0 cost on free tiers, 10,000+ audits in 3 months.
