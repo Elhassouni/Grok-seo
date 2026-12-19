@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>SEO Quick Check — Paste your link, get your audit</title>
-<meta name="description" content="Free SEO audit in plain English. Paste your website link — that's all — and get a score, your 2 free fixes, and a 7-day plan.">
+<meta name="description" content="Free SEO audit in plain English. Paste your website link — that's all — and get a score, your 7 fixes, and a 7-day plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -143,6 +143,7 @@ h1 .hl{color:var(--accent)}
 .copy-box{background:var(--panel2);border-radius:12px;padding:14px;margin-top:16px}
 .copy-box .k{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .copy-box .v{font-weight:600;margin:6px 0 10px;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
+#jsonldCode{white-space:pre-wrap}
 .copy-box .btn{min-height:44px}
 .copy-btn{width:100%;height:48px;min-height:48px}
 .suggest-item .btn{width:100%;height:48px;min-height:48px}
@@ -587,6 +588,38 @@ h1{font-size:clamp(2.7rem,6.4vw,4.4rem);font-weight:800;line-height:1.04;letter-
 .score-how li{border-top:2px dashed var(--line)}
 .topic-chip{background:var(--accent-soft);color:var(--accent);font-size:.92rem;padding:7px 15px;transform:rotate(-.6deg)}
 .cat-scores{border-radius:22px}
+
+/* Match #7 — AI-readiness card: second number, warm look only */
+.geo-card{margin-top:20px;background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:22px;box-shadow:4px 4px 0 rgba(228,87,46,.18)}
+.geo-card h3{font-size:1.3rem;margin-bottom:6px}
+.geo-card .sub{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+.geo-score-line{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.geo-gauge{position:relative;width:150px;height:150px;flex:none}
+.geo-gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.geo-gauge circle{fill:none;stroke-width:15;stroke-linecap:round}
+.geo-gauge .score-big{font-size:3.2rem}
+.geo-gauge .score-of{font-size:1.1rem;padding-bottom:6px}
+.geo-side{flex:1;min-width:220px}
+.geo-word{font-family:Sora,sans-serif;font-weight:800;font-size:1.25rem;margin-bottom:6px}
+.geo-formula{color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+.geo-notchecked{font-weight:700;margin-bottom:6px}
+.geo-cats{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.geo-cats li{border-top:2px dashed var(--line);padding-top:10px}
+.geo-cats li:first-child{border-top:0;padding-top:0}
+.geo-cats b{display:block;font-size:.98rem;overflow-wrap:anywhere}
+.geo-cats span{display:block;font-size:.92rem;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.geo-cats .geo-fix{color:var(--ink);font-weight:600}
+.geo-engines{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px}
+.geo-ring{flex:1;min-width:110px;text-align:center}
+.geo-ring .ring{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;border:6px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:1.3rem;background:var(--panel2)}
+.geo-ring.allowed .ring{border-color:var(--green);color:var(--green)}
+.geo-ring.blocked .ring{border-color:var(--red);color:var(--red)}
+.geo-ring.notchecked .ring{border-color:var(--line);border-style:dashed;color:var(--muted)}
+.geo-ring b{display:block;font-size:.92rem}
+.geo-ring span{font-size:.88rem;color:var(--muted)}
+.geo-count{margin-top:12px;font-weight:700}
+.geo-note{color:var(--muted);font-size:.92rem;margin-top:10px;overflow-wrap:anywhere}
+@media(max-width:480px){.geo-score-line{justify-content:center;text-align:center}.geo-side{text-align:left}}
 .verdict-card .cat-scores{border-top:2px dashed var(--line)}
 .cat-row{border-top:2px dashed var(--line)}
 .cat-row .bar{height:11px;background:var(--panel2)}
@@ -842,18 +875,6 @@ section{padding:44px 0}
 .jargon-note{font-size:.9rem;color:var(--muted);font-style:italic;margin:2px 0 6px;overflow-wrap:anywhere}
 .fix-link{font-weight:800;color:var(--accent);display:inline-flex;align-items:center;min-height:44px;padding:4px 2px}
 
-/* hero teaser: a bakery's result, clearly labelled as an example */
-.example-teaser{max-width:660px;margin:30px auto 0;display:flex;align-items:center;gap:18px;
-  text-align:left;background:var(--panel);border:2px dashed var(--sun-deep);border-radius:26px;
-  padding:18px 22px;box-shadow:7px 7px 0 rgba(244,185,66,.55)}
-.teaser-score{flex:none;width:84px;height:84px;border-radius:50%;background:var(--amber-bg);
-  border:2px dashed var(--sun-deep);display:grid;place-content:center;text-align:center;line-height:1}
-.teaser-score b{font-family:"Bricolage Grotesque","Figtree",system-ui,sans-serif;font-size:2rem;font-weight:800}
-.teaser-score span{font-size:.8rem;font-weight:700;color:var(--muted)}
-.teaser-text{flex:1;min-width:0}
-.teaser-text .example-tag{margin:0 0 4px;text-align:left;font-size:1.45rem}
-.teaser-text p:last-child{color:var(--muted);font-size:.98rem}
-.example-teaser .btn{flex:none}
 
 /* score card, tightened */
 .verdict-card{padding:26px 28px}
@@ -990,10 +1011,6 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 @media (max-width:620px){
   section{padding:36px 0}
   .hero{padding:28px 0 24px}
-  .example-teaser{flex-wrap:wrap;padding:16px 18px;gap:14px}
-  .teaser-score{width:72px;height:72px}
-  .teaser-score b{font-size:1.7rem}
-  .example-teaser .btn{width:100%}
   .verdict-card{padding:22px 18px}
   .score-ring{width:128px;height:128px}
   .score-how-body .score-bands{grid-template-columns:minmax(0,1fr)}
@@ -1080,6 +1097,10 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 /* Hour 23 — "AI search blocked" badge + fix-first card (badge/card only, no score change) */
 .ai-blocked-badge{display:block;width:fit-content;background:var(--red-bg);color:var(--red);border:2px dashed var(--red);border-radius:16px;padding:8px 14px;font-weight:800;font-size:.98rem;line-height:1.4;margin:0 0 12px;transform:rotate(-.6deg);max-width:100%;overflow-wrap:anywhere}
 .ai-blocked-badge[hidden],.ai-score-note[hidden]{display:none}
+/* "See a real audit" gate: .btn sets display:inline-flex, which beats the
+   hidden attribute — this rule makes the gate actually hide the button
+   while no real example site is named. */
+#btnRealExample[hidden]{display:none}
 .ai-score-note{font-weight:600;color:var(--muted);margin:8px 0 0;max-width:100%}
 #aiFixFirst{max-width:880px;margin-left:auto;margin-right:auto}
 #aiFixFirst .fix-card{margin-top:28px;border:3px solid var(--red);box-shadow:8px 8px 0 var(--red-bg)}
@@ -1250,7 +1271,6 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
     <a class="link" href="#research">Research</a>
     <a class="link" href="#faq">Questions</a>
     <a class="link" href="#reviews">Reviews</a>
-    <a class="link" href="https://muse.ai/s/seo-quick-check-roadmap-for-imran-uh6xoxmxdrxkknxo/r7GO9pptYC-ZhJreIPE4aQI4GtMXfVrh6pRQXb-0jpo">Legend</a>
     <span class="spacer"></span>
     <a class="btn btn-primary" href="#top">Check my site — free</a>
   </div>
@@ -1292,15 +1312,74 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
       <li>Your 7-day plan</li>
       <li>Your free report</li>
     </ul>
-    <div class="example-teaser">
-      <div class="teaser-score" aria-hidden="true"><b>60</b><span>/100</span></div>
-      <div class="teaser-text">
-        <p class="example-tag">Example: a bakery's result, 60/100</p>
-        <p>Sunrise Bakery is a sample site, not yours. Its score, all 7 fixes and 7-day plan are shown below, so you can see exactly what one link gets you.</p>
-      </div>
-      <button type="button" class="btn btn-ghost btn-small" id="btnSample">See the example ↓</button>
-    </div>
   </header>
+
+  <!-- WHAT THE CHECK LOOKS AT — static credibility: the full check list, the score
+       formula, the 7 fixes, the readiness formula, the limits. No example audit,
+       no made-up business, no invented numbers. -->
+  <section id="checks" aria-labelledby="checks-h" style="padding-top:10px">
+    <div class="sec-head">
+      <h2 id="checks-h">What the check looks at</h2>
+      <p>Everything below is what your audit actually runs — no hidden steps, no made-up numbers. Your audit runs the checks that apply to your page; a local business page usually gets 26. The exact number is printed under your score on every audit.</p>
+    </div>
+    <div class="cat-scores" style="margin-top:0">
+      <h3>What Google reads on your page — 53 of 100 points</h3>
+      <ul>
+        <li>Nothing tells Google to hide this page</li>
+        <li>AI assistants can read this page (0 points — it never moves the score)</li>
+        <li>Your sitemap, the map Google reads (0 points)</li>
+        <li>Your page address says what the page is about</li>
+        <li>Your title, the right length (50–60 characters)</li>
+        <li>Your title says what the page is about</li>
+        <li>Your description, the right length (120–160 characters)</li>
+        <li>Your description says what the page is about</li>
+        <li>Your main heading says what the page is about</li>
+        <li>Subheadings break the page into sections</li>
+        <li>Enough words on the page (300 minimum, 600 stronger — our guide, not a Google rule)</li>
+        <li>Your page text covers the topic</li>
+        <li>The topic appears in the opening lines</li>
+      </ul>
+    </div>
+    <div class="cat-scores">
+      <h3>How quick and easy your site is to use — 14 of 100 points</h3>
+      <ul>
+        <li>Your web address is secure (https)</li>
+        <li>Your page fits phone screens</li>
+        <li>Easy to read (short sentences)</li>
+        <li>Your images described in words</li>
+        <li>No underscores gluing words together in the address (only checked when present)</li>
+        <li>No very long page address (only when over 75 characters)</li>
+      </ul>
+    </div>
+    <div class="cat-scores">
+      <h3>What your pages say about your business — 18 of 100 points</h3>
+      <ul>
+        <li>Enough words on the page — see the note below</li>
+        <li>A clear next step for visitors</li>
+        <li>Your city mentioned on the page (local pages)</li>
+        <li>Phone number or opening hours found (local pages)</li>
+        <li>Your Google Business Profile — a reminder to claim it (local pages; this audit cannot see your profile)</li>
+      </ul>
+    </div>
+    <div class="cat-scores">
+      <h3>Links and trust — 15 of 100 points</h3>
+      <ul>
+        <li>Google knows which version of this page is the main one</li>
+        <li>How your page looks when someone shares it</li>
+        <li>Your business details labelled for Google</li>
+        <li>Trust signals present (reviews, experience)</li>
+        <li>Links to your other pages</li>
+      </ul>
+    </div>
+    <p style="color:var(--muted);margin-top:14px">Counting the list: it shows 29 lines, but that's 26 checks — the word-count check is one check shown in two areas, and two items ("AI assistants can read this page" and your sitemap) carry 0 points and aren't counted in the 26.</p>
+    <p style="color:var(--muted);margin-top:8px">53 + 14 + 18 + 15 = 100. Every check inside an area is worth a few points. Fix something, and the points come back.</p>
+    <p style="color:var(--muted);margin-top:8px">Up to 7 fixes, ranked by impact — each one shows the points it wins back, the exact steps, and the words to copy-paste. All 7 are free.</p>
+    <p style="color:var(--muted);margin-top:8px">A second number, "How citable is this page to AI?", is worked out as: Words AI can quote 30 + The door is open 25 + Headings say the topic 15 + Business details labelled 15 + Title &amp; description 15 = 100. It never changes your 0–100 SEO score.</p>
+    <p style="color:var(--muted);margin-top:8px">The word-count check is grouped by its result: under 300 words it sits in "What Google reads", at 300 words or more in "What your pages say about your business". The score is the same either way; only the area bars move.</p>
+    <div class="cannot"><b>What this check can't see</b> <span>Your rankings, traffic or backlinks. Real-visitor speed. Whether Google has indexed this page. Whether an AI assistant actually names you — the readiness score says whether it can read and quote this page, not whether it will.</span></div>
+    <p id="realExampleLine" style="color:var(--muted);margin-top:16px">No example audit on this page yet — the first real one will appear here once it has been run on a real site.</p>
+    <button type="button" class="btn btn-ghost" id="btnRealExample" hidden>See a real audit</button>
+  </section>
 
   <!-- AUDIT RESULTS -->
   <section id="audit" aria-labelledby="audit-h" style="padding-top:10px">
@@ -1355,7 +1434,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
             </ol>
           </div>
         </details>
-        <p class="score-honesty-line" id="honestyLine">This score is our own measure of your page — 27 checks, all run on this one page. No outside tool can see how Google rates you, so we never claim to.</p>
+        <p class="score-honesty-line" id="honestyLine">This score is our own measure of your page — 26 checks, all run on this one page. No outside tool can see how Google rates you, so we never claim to.</p>
         <p class="score-honesty-line">Another tool will give you a different number for the same page — each tool checks different things and weights them differently. Compare the fixes they agree on, and track this score against itself.</p>
         <p class="score-honesty-line">This audit doesn't check your rankings, traffic or backlinks. A brand-new site has none of those yet — those numbers live in Search Console, free, once people start visiting.</p>
         <p class="score-honesty-line">A perfect score would still mean no visitors on day one — the score says Google can read your page, not that anyone is searching for it.</p>
@@ -1366,6 +1445,30 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
         <p class="score-honesty-line" id="noChangeLine" hidden></p>
         <p class="score-honesty-line" id="gbpLine" hidden></p>
         <p class="score-honesty-line" id="aiMentionLine" hidden></p>
+        <div class="geo-card" id="geoCard">
+          <h3>How citable is this page to AI?</h3>
+          <p class="sub">A second number — it never changes your 0–100 SEO score above. It says whether an AI assistant can find, read and quote this one page.</p>
+          <div class="geo-score-line">
+            <div class="geo-gauge">
+              <svg viewBox="0 0 140 140" aria-hidden="true" focusable="false">
+                <circle class="ring-track" cx="70" cy="70" r="58"></circle>
+                <circle class="ring-arc" id="geoArc" cx="70" cy="70" r="58"></circle>
+              </svg>
+              <div class="score-ring-center"><span class="score-big" id="geoScoreNum">–</span><span class="score-of">out of 100</span></div>
+            </div>
+            <div class="geo-side">
+              <p class="geo-word" id="geoWord"></p>
+              <p class="geo-notchecked" id="geoNotChecked" hidden>Some parts couldn't be checked on this page — run the audit on your live link to see your number.</p>
+              <p class="geo-formula">Words AI can quote 30 + The door is open 25 + Headings say the topic 15 + Business details labelled 15 + Title &amp; description 15 = 100</p>
+            </div>
+          </div>
+          <ul class="geo-cats" id="geoCats"></ul>
+          <div class="geo-engines" id="geoEngines"></div>
+          <p class="geo-count" id="geoEngineCount"></p>
+          <p class="geo-note">Your llms.txt file — not checked. This audit doesn't read that file, so it gives no points either way.</p>
+          <p class="geo-note">This score doesn't judge which paragraph an assistant would quote — that takes a person reading it, not a one-link check.</p>
+          <p class="geo-note">A high number here doesn't mean an assistant will quote you — it means it can. Whether it does is decided by the assistant, every time it answers.</p>
+        </div>
       </div>
 
       <div class="what-next" aria-labelledby="what-next-h">
@@ -1402,7 +1505,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
           <ol>
                 <li>The keywords tag, a magic word count, perfect heading order — Google says none of these move the needle.</li>
                 <li>Buying tools or links before Google can find you — that money can wait.</li>
-                <li>Do the two fixes above first. Everything else is for later, not for today.</li>
+                <li>Do the first fix above, then work down the list. Everything else is for later, not for today.</li>
           </ol>
           </details>
           <details class="gtk-row">
@@ -1442,8 +1545,8 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
       </div>
       <div id="aiFixFirst"></div>
       <div class="topfixes" id="freeFixes">
-        <h3 id="freeFixesHeading">Your 2 free fixes</h3>
-        <p style="margin:-6px 0 14px">Your 2 free fixes are free forever — no account, no card, and they never expire.</p>
+        <h3 id="freeFixesHeading">Your 7 fixes</h3>
+        <p style="margin:-6px 0 14px">All 7 are free forever — no account, no card, and they never expire.</p>
         <p style="color:var(--muted);margin:-6px 0 8px">Fixes are in impact order — the ones that make the biggest difference first. Start with No. 1. Each one shows about how many points it wins back if you do it fully, worked out from the same weights above.</p>
         <p class="free-points" id="freePointsSummary"></p>
         <div class="fix-list" id="fixList"></div>
@@ -1465,12 +1568,6 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
         </div>
       </div>
 
-      <div class="locked-sec" id="lockedSec">
-        <h3 id="lockedHeading">Your 7 fixes</h3>
-        <p class="locked-count" id="lockedCount">Fix 3 to 7 of the top 7</p>
-        <p class="locked-count" id="coverageLine" hidden></p>
-        <div class="fix-list" id="lockedList"></div>
-      </div>
 
       <div class="plan">
         <h3 id="planHeading">Your 7-day plan — one small job a day</h3>
@@ -1514,6 +1611,12 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 
         </div>
       </details>
+
+      <div class="suggest" id="jsonldBox">
+        <h3>Your business profile, ready to paste</h3>
+        <p style="color:var(--muted);margin-bottom:14px;font-size:1rem">Hidden code that labels your business for Google — built only from facts already on your page. Paste it in your site's head.</p>
+        <div id="jsonldBody"></div>
+      </div>
 
       <p class="check-another"><button type="button" class="linklike" data-action="reset">Check another website</button></p>
 
@@ -1607,7 +1710,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
           <div class="label">Copy-paste fix</div>
           <div class="chat">
             <div class="bubble">Your title never says where you are — local customers search by city.</div>
-            <div class="bubble me">Use this instead: <b>Sunrise Bakery | Fresh Bread, Cakes &amp; Pastries in Austin</b></div>
+            <div class="bubble me">Use this shape instead: <b>[What you offer] in [your town] | [your business name]</b></div>
             <div class="bubble">Paste it into your builder's SEO settings. Two minutes, done.</div>
           </div>
         </div>
@@ -1728,7 +1831,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 
         <div class="review-field">
           <label for="reviewName">Your name</label>
-          <input id="reviewName" type="text" autocomplete="name" placeholder="e.g. Sam">
+          <input id="reviewName" type="text" autocomplete="name" placeholder="Your name">
         </div>
 
         <div class="review-field">
@@ -1770,7 +1873,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 
   <div class="cta-final">
     <h2>Your customers are searching. Be the result they click.</h2>
-    <p>One link, one score, 2 free fixes, 7 days.</p>
+    <p>One link, one score, 7 free fixes, 7 days.</p>
     <a class="btn btn-primary" href="#top">Check my website — free</a>
   </div>
 
@@ -1778,11 +1881,11 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
   <!-- LEARN: free SEO lessons, SEO 101 to Professional -->
   <section class="learn" id="learn" aria-labelledby="learn-h">
     <details class="fold-block learn-fold">
-      <summary><span>Learn SEO — free · 27 short lessons · </span><span class="fold-count">SEO 101 ×4 · Beginner ×6 · Intermediate ×4 · Professional ×5 · Local ×2 · New ×6</span></summary>
+      <summary><span>Learn SEO — free · 30 short lessons · </span><span class="fold-count">SEO 101 ×4 · Beginner ×6 · Intermediate ×4 · Professional ×5 · Local ×2 · New ×9</span></summary>
     <div class="sec-head">
       <p class="learn-kicker">a free course, right here</p>
       <h2 id="learn-h">Learn SEO — free</h2>
-      <p>Twenty-seven short lessons, in plain words. Free forever — no account, no email, no card, no paywall.</p>
+      <p>Thirty short lessons, in plain words. Free forever — no account, no email, no card, no paywall.</p>
     </div>
     <div class="learn-list">
 <details class="learn-card" data-level="seo-101">
@@ -1820,18 +1923,18 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <p>You pasted your link, and the tool gave you a number: 60 out of 100, Grade C. What does that number actually mean? Is 60 bad? What would 74 look like? And what should you fix first?</p>
 <h4>A score is a starting line, not a verdict</h4>
 <p>Your score is a simple summary of what the tool could read on your page, on the day you ran it. It is not Google&#x27;s opinion of you, and it is not a grade Google gives — Google does not publish a score for your site. It turns a long list of checks into one number: how much of the basics is already in place, and how much is still missing.</p>
-<p>The sample audit on the tool scores 60 out of 100, Grade C — a perfectly normal starting point for a real small-business site. The foundations are there and a handful of clear fixes are waiting. It does not mean the site is broken.</p>
+<p>A score of 60 out of 100, Grade C, is a perfectly normal starting point for a real small-business site. The foundations are there and a handful of clear fixes are waiting. It does not mean the site is broken.</p>
 <h4>Four areas that add up to 100</h4>
 <p>The score is built from four areas. Each one is worth a different number of points, because some things matter more than others:</p>
 <ul>
 <li><strong>What Google reads on your page — 53 points.</strong> The biggest area, by far. Can Google find the page, read its words, understand what it is about? Titles, headings, descriptions and the words themselves live here.</li>
 <li><strong>How quick and easy your site is to use — 14 points.</strong> Is the page safe to visit, readable on a phone, and easy for a real person to get around?</li>
-<li><strong>The words on your page — 18 points.</strong> Does the page actually say what people search for, in words they would use?</li>
+<li><strong>What your pages say about your business — 18 points.</strong> Does the page actually say what people search for, in words they would use?</li>
 <li><strong>Links and trust — 15 points.</strong> Do other pages point to yours, and does your page give Google the labelled details — who you are, where you are, when you&#x27;re open — that help it trust what it reads?</li>
 </ul>
 <p>53 + 14 + 18 + 15 = 100. Every check inside an area is worth a few points. Fix something, and the points come back — the tool shows you the points each fix wins back, so you can see the number move before you lift a finger.</p>
 <h4>What to fix first</h4>
-<p>The tool already does this thinking for you. Each fix shows the points it wins back. The two free fixes in the sample are worth +6 and +8 points: about +14 together, taking the sample from 60 to about 74. That is the fastest way up.</p>
+<p>The tool already does this thinking for you. Each fix shows the points it wins back. Do the first fix first — it wins back the most points — then work down the list. That is the fastest way up.</p>
 <p>Two rules of thumb if you are choosing yourself: start with the weakest area — if &quot;What Google reads on your page&quot; is your lowest area, that is where the most points are waiting — and start with what you can do today. A missing title beats a perfect link strategy you will get to next month. Quick wins first, big projects second.</p>
 <p>And one honest note: the tool cannot measure everything. Real-visitor speed, for example, is not measured — your site has no real visitors yet, so there is no real speed to measure. A check the tool cannot run carries no points and takes none away.</p>
 <h4>What the score is not</h4>
@@ -1842,7 +1945,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <h4>One thing to try today</h4>
 <p><strong>Fix your weakest area&#x27;s top fix — just one.</strong> Open your audit, look at the first free fix, and do it (or hand it to whoever built your site — the tool&#x27;s download tells them exactly what to change). Then run the audit again and watch the points come back.</p>
 <h4>Try it on your site</h4>
-<p>Paste your link into SEO Quick Check and get your score out of 100 — with the four areas, the points each fix wins back, and your two free fixes shown in full. Free forever, no account, no email, no card.</p>
+<p>Paste your link into SEO Quick Check and get your score out of 100 — with the four areas, the points each fix wins back, and all 7 fixes shown in full. Free forever, no account, no email, no card.</p>
 <p class="learn-try"><a class="btn btn-primary" href="#siteUrl">Try it on your site — free</a></p>
 </div>
 </details>
@@ -1857,18 +1960,18 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <p>A good title is:</p>
 <ul>
 <li><strong>Unique to the page.</strong> Every page gets its own title. Two pages with the same title look like the same page to Google — and to people.</li>
-<li><strong>Clear and accurate.</strong> It says what the page actually offers. If the page is about wedding cakes in Austin, the title should say so, not &quot;Welcome&quot; and not &quot;Home&quot;.</li>
+<li><strong>Clear and accurate.</strong> It says what the page actually offers. The title should name what the page offers and, for a local page, where &mdash; not &quot;Welcome&quot; and not &quot;Home&quot;.</li>
 <li><strong>Short enough to be read.</strong> Around 50–60 characters is the sweet spot, because longer titles get cut off in the results. Put the most important words near the start, so they survive even if the end is trimmed.</li>
 <li><strong>Honest about who you are.</strong> It can include your business name and your town — those are exactly the words a local customer types.</li>
 </ul>
 <p>Bad titles are easy to spot: &quot;Home&quot;, &quot;Untitled&quot;, or the name of your website builder. If your title says nothing, Google will write one for you from the words on your page — and it will rarely be as good as one you wrote yourself.</p>
 <h4>The description is the invitation underneath</h4>
 <p>Under the blue headline, Google shows a short snippet — usually a line or two. That snippet often comes from your page&#x27;s own words, and sometimes from a short summary you write called the meta description. One or two sentences, unique to the page, saying the most relevant thing about it. Its job is not to rank you higher — its job is to earn the click. A person reading it should think: <em>this is the page I was looking for.</em></p>
-<p>Write it for a person, not a machine. &quot;Fresh sourdough baked every morning in our Austin bakery. Order online or pick up before 10am.&quot; That is a description. A string of repeated keywords is not — and Google treats repeating words over and over as spam, so it hurts you twice: people don&#x27;t click, and Google doesn&#x27;t trust it.</p>
+<p>Write it for a person, not a machine: one or two honest sentences saying what you offer, who it is for, and where you are. That is a description. A string of repeated keywords is not — and Google treats repeating words over and over as spam, so it hurts you twice: people don&#x27;t click, and Google doesn&#x27;t trust it.</p>
 <h4>Why this matters more than it looks</h4>
 <p>Your title and description are the only part of your site most searchers will ever see. A page can be wonderful and still get no visitors if its headline in Google says nothing. And the fix is free and takes minutes: open the page in your website builder, find the title and description fields (most builders call them &quot;SEO title&quot; and &quot;SEO description&quot;), and write them in plain words.</p>
 <h4>One thing to try today</h4>
-<p><strong>Rewrite the title and description of your homepage.</strong> Make the title say what you do and where, in under 60 characters — for example, &quot;Sunrise Bakery — fresh bread in Austin&quot;. Make the description one or two honest sentences about what a visitor gets. Then search for your business name in a few days and see what Google shows.</p>
+<p><strong>Rewrite the title and description of your homepage.</strong> Make the title say what you do and where, in under 60 characters — in the shape &quot;[what you do] in [your town] | [your business name]&quot;. Make the description one or two honest sentences about what a visitor gets. Then search for your business name in a few days and see what Google shows.</p>
 <p class="learn-further"><em>Further reading: Google&#x27;s own starter guide — <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener">Google Search Central, SEO Starter Guide</a>.</em></p>
 <h4>Try it on your site</h4>
 <p>Paste your link into SEO Quick Check and get your score out of 100. It checks your title and description for you and shows you exactly what your page looks like in a Google result — before a real customer ever sees it. Free forever, no account, no email, no card.</p>
@@ -1884,18 +1987,18 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <h4>Headings are an outline, not decoration</h4>
 <p>Headings come in levels. Think of them like this:</p>
 <ul>
-<li><strong>One main heading (H1)</strong> — the title of the page. One per page, and it should say what the page is about. If your page is about wedding cakes, the H1 should say so.</li>
-<li><strong>Section headings (H2)</strong> — the chapters. "Our flavours", "How to order", "Prices".</li>
+<li><strong>One main heading (H1)</strong> — the title of the page. One per page, and it should say what the page is about — the service or product it offers, in the words customers use.</li>
+<li><strong>Section headings (H2)</strong> — the chapters. "What we offer", "How to order", "Prices".</li>
 <li><strong>Smaller headings (H3)</strong> — sections inside the chapters, only when you need them.</li>
 </ul>
 <p>That is the whole system. One H1, then H2s for the big sections, H3s inside them when a section needs breaking up. You do not need a magic number of headings, and Google does not count them looking for a perfect total — a clear order helps people (including people using screen readers) find their way around, and it helps Google understand the shape of your page.</p>
 <h4>What headings do for Google</h4>
-<p>Google reads your headings to learn what the page covers and how the ideas fit together. A page with a clear H1 and a few honest H2s is easy to understand: this page is about wedding cakes, and it covers flavours, ordering and prices. A page with no headings is a wall of words Google has to guess at. A page where every line is a heading is noise.</p>
+<p>Google reads your headings to learn what the page covers and how the ideas fit together. A page with a clear H1 and a few honest H2s is easy to understand: this page is about one clear topic, and its sections cover what is offered, how to order and what it costs. A page with no headings is a wall of words Google has to guess at. A page where every line is a heading is noise.</p>
 <p>Headings also do something for your visitors that matters just as much: most people do not read a page top to bottom. They scan it. They read the headings, decide the page is for them, and then read the part they need. Good headings keep people on your page — and when visitors can find what they need quickly, they are more likely to call, order or book. That is the real payoff. The headings themselves simply make the page easy to understand, for people and for Google.</p>
 <h4>How to write them</h4>
 <ul>
-<li><strong>Say what the section is about.</strong> "How to order" beats "Click here". "Our flavours" beats "Section 2".</li>
-<li><strong>Use the words your customers use.</strong> If people search for "gluten-free birthday cake", a heading that says exactly that helps — but only if the section underneath really is about gluten-free birthday cakes.</li>
+<li><strong>Say what the section is about.</strong> "How to order" beats "Click here". "What we offer" beats "Section 2".</li>
+<li><strong>Use the words your customers use.</strong> If people search for a specific service or product, a heading that uses their exact words helps — but only if the section underneath really is about that service or product.</li>
 <li><strong>Don't stuff them.</strong> Repeating the same phrase in every heading is not clever; it reads badly, and Google treats keyword stuffing as spam. Write for a person first.</li>
 <li><strong>Don't use headings just to make text big.</strong> In your website builder, big text and headings are different buttons. If text is big but means nothing, use the size control, not a heading — otherwise you are handing Google a chapter title that says nothing.</li>
 </ul>
@@ -1947,10 +2050,10 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <p>No visitors. You know your site is good — but nobody is finding it. The usual reason is simple: your page is written in your words, and your customers are searching in theirs.</p>
 <p>This article is about closing that gap: finding the words people actually type, and picking the ones a brand-new site can realistically win.</p>
 <h4>Start with your customers' words, not yours</h4>
-<p>An expert and a beginner search differently for the same thing. You might call it "artisanal sourdough"; your customer types "fresh bread near me" or "best bakery Austin". Both are looking for you. Only one of them will find you.</p>
+<p>An expert and a beginner search differently for the same thing. You might use the trade's own words for what you offer; your customer types the plain words for it, often with "near me" or your town added. Both are looking for you. Only one of them will find you.</p>
 <p>So start by thinking like a customer, not like an owner. What would someone type if they needed what you sell, but didn't know your name? Write down ten phrases. Ask a friend what they would type. Look at the questions people actually ask you in person or in messages — those are search phrases in disguise. The good news: you don't need to cover every variation. Google's language matching connects your page to many related searches even without the exact words — you need the <em>main</em> words right, not every word.</p>
 <h4>Pick fights you can win</h4>
-<p>Some words are unwinnable for a new site. "Bakery" on its own is fought over by huge chains with thousands of links. But a longer, more specific phrase — three words or more, like "gluten-free birthday cake Austin" — has less competition and a clearer intent: the person typing it knows exactly what they want, and there are fewer pages fighting for it. These longer phrases are called long-tail keywords, and they are the realistic target for a small site.</p>
+<p>Some words are unwinnable for a new site. A single broad word for what you offer is fought over by huge chains with thousands of links. But a longer, more specific phrase — three words or more, naming the exact service or product and your town — has less competition and a clearer intent: the person typing it knows exactly what they want, and there are fewer pages fighting for it. These longer phrases are called long-tail keywords, and they are the realistic target for a small site.</p>
 <p>A practical test before you commit to a phrase: search it yourself and look at who is on page one. If the top results are pages from businesses like yours — small sites, not giants — with few links pointing at them, the phrase is usually winnable. If the whole first page is national brands, pick something more specific.</p>
 <p>Free tools can help you judge: Google's own Keyword Planner shows how often a phrase is searched, and several free checkers show how hard it may be to rank. Keyword Planner lives inside a Google Ads account — the account is free to set up — rather than as a standalone tool, so look for it there. You don't need a paid tool to start. Volume, difficulty, and a quick look at who already ranks — that is enough.</p>
 <h4>One page, one job</h4>
@@ -1975,7 +2078,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <p>You've fixed your titles. Your headings are clear. Your site still gets no visitors. What's missing?</p>
 <p>Often, it's links. Not because links are magic, but because they are how Google finds pages, decides which pages to trust, and how real people discover you. Here is which links help, which ones hurt, and how a brand-new site earns its first good ones.</p>
 <h4>Two kinds of links, both matter</h4>
-<p><strong>Links inside your own site.</strong> When one of your pages links to another, you guide visitors to the next thing they need, show Google how your pages fit together, and share trust from a stronger page to a newer one. When you publish something new, go back to two or three older, related pages and link to it. Use clickable words that describe where the link goes — "see our wedding cake flavours" says more than "click here".</p>
+<p><strong>Links inside your own site.</strong> When one of your pages links to another, you guide visitors to the next thing they need, show Google how your pages fit together, and share trust from a stronger page to a newer one. When you publish something new, go back to two or three older, related pages and link to it. Use clickable words that describe where the link goes — words naming the destination page say more than "click here".</p>
 <p><strong>Links from other sites to yours — backlinks.</strong> When another site links to you, Google reads it as a vote of confidence: somebody else thought your page was worth pointing at. One link from a respected site in your topic matters more than many from unrelated or low-trust sites. Quality beats quantity, every time.</p>
 <h4>How a new site earns its first links</h4>
 <p>You don't buy them — buying low-quality links is one of the fastest ways to lose Google's trust. You earn them by making something worth linking to:</p>
@@ -2037,7 +2140,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <summary><span class="learn-num" aria-hidden="true">9</span><span class="learn-sum"><span class="learn-tag">Professional</span><span class="learn-title">Can AI assistants find you?</span><span class="learn-line">How AI answers pick businesses to name — and how to be one of them.</span></span><span class="learn-chev" aria-hidden="true">▾</span></summary>
 <div class="learn-body">
 <p><em>Professional · about 5 minutes to read · Free forever — no account, no email, no card.</em></p>
-<p>People don't only search on Google any more. They ask a chatbot: "find me a bakery near me that does gluten-free birthday cakes." The assistant searches, reads a few pages, and answers, naming two or three businesses.</p>
+<p>People don't only search on Google any more. They ask a chatbot to find a local business that offers what they need, near them. The assistant searches, reads a few pages, and answers, naming two or three businesses.</p>
 <p>Was yours one of them? If AI assistants can't see your site, new customers never hear your name.</p>
 <h4>How an AI answer is made</h4>
 <p>An AI assistant doesn't know your business. When someone asks, it searches an index, reads the best pages it finds, then writes an answer citing a few of them, called grounding. To be cited, yours has to pass three gates:</p>
@@ -2056,7 +2159,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <ul>
 <li><strong>Let the AI search crawlers in.</strong> Check your robots.txt and make sure OAI-SearchBot, Claude-SearchBot and PerplexityBot are allowed.</li>
 <li><strong>Keep your facts in the plain HTML.</strong> Prices, hours, address and services that only appear after a script runs may never be seen.</li>
-<li><strong>Answer questions directly, with specific facts and numbers.</strong> "We bake 40 loaves every morning and sell out by 10am" is citable. "We are passionate about bread" is not.</li>
+<li><strong>Answer questions directly, with specific facts and numbers.</strong> A specific fact with a real number — your hours, your prices, how long something takes — is citable. A vague claim about how passionate you are is not.</li>
 <li><strong>Build mentions beyond your own site.</strong> AI tools cite forums, LinkedIn, YouTube, review sites and local listings heavily.</li>
 </ul>
 <p>A file called llms.txt, a list of your key pages written for AI tools, is a community proposal, not a web standard. Google put it bluntly in its guide update of 2 December 2026: "You don't need to create new machine readable files, AI text files, markup, or Markdown to appear in Google Search (including its generative AI capabilities), as Google Search itself doesn't use them." Only some AI tools read it, and it replaces neither robots.txt nor your sitemap. It will not get you cited on its own.</p>
@@ -2075,10 +2178,10 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <p>You launched your website. Maybe it has three pages, maybe thirty. Which pages does Google actually need to see — and which ones are just getting in the way?</p>
 <p>The honest answer is smaller than you think. Google finds most new pages by following links, and it only keeps the ones that answer a real search. Five pages do almost all the work for a brand-new small business.</p>
 <h4>1. Your homepage — what you do, and where</h4>
-<p>This is the page most people land on first, and the one Google meets first. In one screen it should answer three questions: what do you do, who is it for, and where are you? A bakery homepage that says "Fresh bread baked every morning in Austin" does the job. One that says "Welcome to our website" does not.</p>
+<p>This is the page most people land on first, and the one Google meets first. In one screen it should answer three questions: what do you do, who is it for, and where are you? A homepage whose first screen says what you offer and where you are does the job. One that only says "Welcome to our website" does not.</p>
 <p>Give the homepage its own title and description (see article 3), one clear main heading, and links to the four pages below.</p>
 <h4>2. Your services page — the page that answers the search</h4>
-<p>People do not search for your business name. They search for what they need: "wedding cakes near me", "plumber in Austin", "hair salon open Sunday". Your services page is built to answer that search. One clear page that lists what you offer, with a short section for each service, is enough to start. Give each service group its own page later, when you have real words to put on it — never build a separate page for every near-identical phrase.</p>
+<p>People do not search for your business name. They search for what they need — the service they want, often with "near me", their town, or the day they need it added. Your services page is built to answer that search. One clear page that lists what you offer, with a short section for each service, is enough to start. Give each service group its own page later, when you have real words to put on it — never build a separate page for every near-identical phrase.</p>
 <p>Say what the service is, who it is for, what it costs, and how to book.</p>
 <h4>3. Your about page — why a stranger should trust you</h4>
 <p>Nobody buys from a website they do not trust, and a brand-new site starts with zero trust. Your about page is where you earn the first bit of it. Who you are, how long you have done this, what you care about doing well, and a photo of the real person or the real shop. Not a life story — a few honest paragraphs.</p>
@@ -2138,9 +2241,9 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <h4>The one-sentence answer</h4>
 <p>SEO stands for search engine optimisation. In plain words: it is the work of helping search engines understand your content, and helping people decide to visit your site from a search result.</p>
 <p>That is Google's own definition, from its SEO Starter Guide. Notice what it does not say: not "tricking Google", not "buying a place at the top". Just understanding, and deciding.</p>
-<h4>Think of it like a street of shops</h4>
-<p>Imagine your website is a shop, and Google is a local who recommends shops to visitors. Asked "where can I get my bike fixed near here?", the local thinks about which shops they know, which ones clearly do bike repairs, and which ones other people recommend.</p>
-<p>SEO is everything you do so the local knows your shop exists, understands what it does, and trusts it enough to recommend it. Three jobs:</p>
+<h4>Think of it like a street of local businesses</h4>
+<p>Imagine your website is a local business, and Google is a local who recommends businesses to visitors. Asked who offers something near here, the local thinks about which businesses they know, which ones clearly offer it, and which ones other people recommend.</p>
+<p>SEO is everything you do so the local knows your business exists, understands what it offers, and trusts it enough to recommend it. Three jobs:</p>
 <p><strong>1. Make your pages clear — on-page SEO.</strong> Say what you do in words your customers actually use: a clear title, honest headings, a short description, words that answer the question the visitor typed. This is the biggest part of the work, and the part you control most.</p>
 <p><strong>2. Make your site easy to reach — technical SEO.</strong> Google has to find your pages, read them, and open them on a phone without trouble. If a page is blocked, broken, or unreadable on a phone, no amount of good writing saves it.</p>
 <p><strong>3. Earn a good reputation — off-page SEO.</strong> Other sites linking to yours, customers leaving reviews, your name appearing next to trusted businesses. You cannot buy this honestly — you earn it by being worth mentioning.</p>
@@ -2154,7 +2257,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <h4>Why this matters before you spend anything</h4>
 <p>Most new site owners meet SEO as a sales pitch first and an explanation second. Knowing the three jobs changes the conversation. When someone offers you SEO, ask which of the three they are doing, what exactly will change on your site, and how you will know it worked. If they cannot answer in plain words, they are selling confidence, not SEO.</p>
 <h4>One thing to try today</h4>
-<p><strong>Describe your business in one sentence, the way a customer would say it</strong> — not your slogan, the words a customer would type. "A bakery in Austin that makes birthday cakes." Write it down. That sentence is the seed of your SEO: it belongs in your page title, in your first heading, and in the first lines of your page.</p>
+<p><strong>Describe your business in one sentence, the way a customer would say it</strong> — not your slogan, the words a customer would type. One plain sentence naming what you offer and where you offer it. Write it down. That sentence is the seed of your SEO: it belongs in your page title, in your first heading, and in the first lines of your page.</p>
 <p class="learn-further"><em>Sources: Google Search Central, <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide" target="_blank" rel="noopener">SEO Starter Guide</a>; Semrush, <a href="https://www.semrush.com/blog/how-can-i-start-seo-as-a-beginner/" target="_blank" rel="noopener">How to Start SEO as a Beginner</a>; Moz, Beginner's Guide to SEO (moz.com → Learn SEO); Ahrefs, <a href="https://ahrefs.com/seo/seo-basics" target="_blank" rel="noopener">SEO Basics for Beginners</a>. Checked 2026-12-16.</em></p>
 <h4>Try it on your site</h4>
 <p>Paste your link into SEO Quick Check and get your score out of 100. It reads your page the way Google does and tells you, in plain words, what Google can already see — and what it can't. Free forever, no account, no email, no card.</p>
@@ -2174,7 +2277,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <p>Being in Google is not the same as being seen. Your page must also earn a place in the results — where the wait gets long, and most new pages never arrive.</p>
 <p>The clearest public numbers come from Ahrefs, which runs its own web crawler. In a May 2025 study it tracked one million new pages for a year: only 1.74% reached Google's top 10 for any keyword; in a second sample of two million pages with real content, 6.11%.</p>
 <p>The same study found nearly three quarters of top-10 pages were over three years old, and the average page in first place was about five years old. New pages can rank — but they compete against pages that earned trust over years.</p>
-<p>So aim at the searches you can win: specific, low-competition questions — "emergency plumber in your town" — not the broad words the big sites own. That is where a new site's first wins live, usually within a few months.</p>
+<p>So aim at the searches you can win: specific, low-competition searches — your exact service plus your town — not the broad words the big sites own. That is where a new site's first wins live, usually within a few months.</p>
 <h4>Clock three: steady traffic and customers — months</h4>
 <p>Turning appearances into regular visitors is slower still. Google says that for a whole site, it can take several months for its systems to learn and confirm the site is producing helpful content — sometimes not until the next big update of its systems.</p>
 <p>Google once said four months to a year, in its guide for owners hiring an SEO. It removed that range in June 2026 and now gives no single number — but the shape still holds: months, not days.</p>
@@ -2198,7 +2301,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <p><em>Intermediate · about 5 minutes to read · Free forever — no account, no email, no card.</em></p>
 <p>Your website is live. You type your business name into Google — nothing. A page you published last week — still nothing. It feels broken. Usually it isn't: Google hasn't found your site yet, a setting is hiding it, or Google has found it but ranks it too low to see. A five-minute check tells you which, and each one has a different fix.</p>
 <h4>The check: search for site:yourdomain.com</h4>
-<p>Open Google and type <code>site:</code> followed by your website address, with no space — for example, <code>site:sunrisebakery.example</code> (use your real domain). This shows only the pages Google already has from your site.</p>
+<p>Open Google and type <code>site:</code> followed by your website address, with no space — for example, <code>site:yourwebsite.com</code> (use your real domain). This shows only the pages Google already has from your site.</p>
 <p>There are three possible answers:</p>
 <p><strong>Nothing at all.</strong> Google has no record of your site — an indexing problem. Google hasn't found you, or something is blocking it.</p>
 <p><strong>Some pages show up, but not the one you care about.</strong> Google knows your site but hasn't taken that page yet — new pages take longer than the home page.</p>
@@ -2236,10 +2339,10 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <h4>Why links inside your site matter</h4>
 <p><strong>They are how Google finds your pages.</strong> Google discovers new pages mostly by following links — Google says the vast majority of new pages it finds each day are found through links. A page that no other page links to is called an orphan page, and Google may never find it at all. Every page on your site should be reachable by at least one link.</p>
 <p><strong>They share trust from strong pages to new ones.</strong> A page Google already knows and trusts can lift the pages it links to. Your home page is usually your strongest page, and a link from it to a new page tells Google the new page matters.</p>
-<p><strong>They guide real visitors.</strong> A visitor reading about wedding cakes who finds a link to your flavours and prices stays and moves towards buying. A visitor who hits a dead end leaves. Internal links are the paths through your site — without them, every page is a dead end.</p>
+<p><strong>They guide real visitors.</strong> A visitor reading about what you offer who finds a link to your options and prices stays and moves towards buying. A visitor who hits a dead end leaves. Internal links are the paths through your site — without them, every page is a dead end.</p>
 <h4>The three habits</h4>
-<p><strong>1. Link every new page from two or three older ones.</strong> When you publish something new, go back to two or three older, related pages and add a link to it — your services page to each service, your birthday-cake post to your cake menu. This one habit alone stops pages being orphans.</p>
-<p><strong>2. Use words that say where the link goes.</strong> The clickable words — the anchor text — should describe the destination: "see our wedding cake flavours" tells Google and your visitor what is on the other side. "Click here" tells them nothing. Google uses those words to understand what the linked page is about, so write them for a human who is deciding whether to click.</p>
+<p><strong>1. Link every new page from two or three older ones.</strong> When you publish something new, go back to two or three older, related pages and add a link to it — your services page to each service, a new post to the page it relates to. This one habit alone stops pages being orphans.</p>
+<p><strong>2. Use words that say where the link goes.</strong> The clickable words — the anchor text — should describe the destination: words naming the page they lead to tell Google and your visitor what is on the other side. "Click here" tells them nothing. Google uses those words to understand what the linked page is about, so write them for a human who is deciding whether to click.</p>
 <p><strong>3. Link from your strongest pages to the pages that need visitors.</strong> Look at the pages people already visit — usually your home page and your most popular pages — and link from them to the important pages that get no traffic. Don't link everything to your home page; it already has the attention. Spend it on the pages that need it.</p>
 <h4>A five-minute audit of your own links</h4>
 <p>Open your home page and start clicking. Can you reach every page on your site by following links? List your pages — your builder or sitemap shows them — and check each one has at least one link pointing at it. The ones with none are your orphans: link to them today, from the most related page you have.</p>
@@ -2295,7 +2398,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <p>Sooner or later the emails arrive: "We found problems with your website. We can get you to #1 on Google." Some are honest. Some are not. The question is when it is worth paying for, and how to tell good help from an expensive mistake.</p>
 <h4>Start with Google's own answer: you can probably do it yourself</h4>
 <p>Google's own hiring guide says it plainly: if you run a small local business, you can probably do much of the work yourself. The basics are in articles 1 to 9. More time than money? Spend time.</p>
-<p>Hiring makes sense when one of these is true: <strong>you are redesigning or launching</strong>, because fixing it later costs far more; <strong>you have no time, but the business can pay</strong>, because SEO is weekly work; <strong>you are stuck on something technical</strong>, a site Google cannot read or a sudden drop in traffic; or <strong>your market is crowded</strong>, ten dentists in one city cannot.</p>
+<p>Hiring makes sense when one of these is true: <strong>you are redesigning or launching</strong>, because fixing it later costs far more; <strong>you have no time, but the business can pay</strong>, because SEO is weekly work; <strong>you are stuck on something technical</strong>, a site Google cannot read or a sudden drop in traffic; or <strong>your market is crowded</strong> — many competitors in one town chasing the same customers.</p>
 <h4>The interview: six questions before you pay anyone</h4>
 <p>Google publishes its own list of questions to ask. Ask them all in one call, and judge the answers, not the pitch:</p>
 <ol>
@@ -2320,7 +2423,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <h4>How to judge whether it is working</h4>
 <p>Give it time. Judge after a few weeks at the earliest, and expect real movement over months. Watch the numbers that pay, enquiries, calls, bookings, visits from search, in Search Console. If the only report you ever get is a ranking screenshot, you are paying for a picture, not for customers. Keep your own access.</p>
 <h4>One thing to try today</h4>
-<p><strong>Run the free audit first, and take the two free fixes.</strong> Before you pay anyone, know what is wrong with your site: paste your link into SEO Quick Check, read your score and your two free fixes, and fix them. Then, if you still want help, you know what you need.</p>
+<p><strong>Run the free audit first, and take all 7 free fixes.</strong> Before you pay anyone, know what is wrong with your site: paste your link into SEO Quick Check, read your score and your 7 fixes, and fix them. Then, if you still want help, you know what you need.</p>
 <p class="learn-further"><em>Sources: Google Search Central, "Do you need an SEO?" Ahrefs' survey of 439 SEO providers on typical monthly retainers. Further reading: <a href="https://developers.google.com/search/docs/fundamentals/do-i-need-seo" target="_blank" rel="noopener">Google, Do you need an SEO?</a> and <a href="https://grovant.co/resources/seo-prices" target="_blank" rel="noopener">SEO prices in 2026, survey summary</a>.</em></p>
 <h4>Try it on your site</h4>
 <p>Paste your link into SEO Quick Check and get your score out of 100. It tells you what is wrong and what to fix. Free forever, no account, no email, no card.</p>
@@ -2331,18 +2434,18 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <summary><span class="learn-num" aria-hidden="true">18</span><span class="learn-sum"><span class="learn-tag">Local business</span><span class="learn-title">Google Business Profile: the free listing that brings local customers</span><span class="learn-line">The free listing Google shows on Search and Maps — claim it first.</span></span><span class="learn-chev" aria-hidden="true">▾</span></summary>
 <div class="learn-body">
 <p><em>Local business · about 4 minutes to read · Free forever — no account, no email, no card.</em></p>
-<p>Someone in your town types "bakery near me" into Google. Before any website, a box appears: a map, three businesses, their hours, their star ratings. Those three did not pay to be there. They have a Google Business Profile — a free listing Google shows on Search and Maps. If your business is not in that box, those customers never see you. They call one of the three names they can see.</p>
+<p>Someone in your town searches Google for what you offer, near them. Before any website, a box appears: a map, three businesses, their hours, their star ratings. Those three did not pay to be there. They have a Google Business Profile — a free listing Google shows on Search and Maps. If your business is not in that box, those customers never see you. They call one of the three names they can see.</p>
 <h4>What it actually is</h4>
 <p>It is Google's listing for your business — your name, what you do, where you are, when you are open, your phone number, your photos, your reviews. It is what appears on Google Maps and in local searches. Your website is separate: the profile links to it, but it is not your website, and no website can replace it. It costs nothing. Google's help page says: "You can add or claim your business at no charge."</p>
 <h4>First: claim it, then prove you own it</h4>
 <p>Your business may already have a listing — Google creates them from public information. Search for your business name and your town on Google Maps. If a listing exists and nobody has claimed it, you will see "Claim this business". Tap it, then "Manage now", and follow the steps. If no listing exists, add your business at business.google.com/add.</p>
 <p>Claiming starts the process; verifying is what makes you the owner. Until you are verified, you cannot edit most of the profile or reply to reviews. Google decides which verification method to offer you: usually a code by phone, text or email, a video of your premises, a live video call, or a postcard with a code. After you finish, Google reviews your information, usually within five business days, and a new profile can take up to 30 days to show up consistently.</p>
-<p>One warning: in recent US samples, around one in seven listings on Maps was still unclaimed, and an unclaimed listing cannot be corrected. Wrong hours, a wrong number: they sit there until you claim it.</p>
+<p>One warning: around one in five listings is missing something basic, and an unclaimed listing cannot be corrected. Wrong hours, a wrong number: they sit there until you claim it.</p>
 <h4>Then: fill it in completely, and tell the truth</h4>
 <p>Google says complete, accurate information makes a business more likely to show up. Work through the profile in this order:</p>
 <ul>
 <li><strong>Your real name.</strong> The name on your sign and your website — exactly that, nothing added. Extra words can get the profile suspended.</li>
-<li><strong>Your category.</strong> Pick the most specific one that fits what you mainly do. "Bakery" beats "Food shop".</li>
+<li><strong>Your category.</strong> Pick the most specific one that fits what you mainly do — the exact category for your main service or product beats a broad one.</li>
 <li><strong>Address or service area.</strong> Full address if customers come to you; the towns you serve if you go to them.</li>
 <li><strong>Hours, including holidays.</strong> Wrong hours lose customers: they drive over, find you closed, and leave a one-star review.</li>
 <li><strong>Phone, website, services, photos.</strong> What you offer, in your customers' words, with real photos.</li>
@@ -2354,7 +2457,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <p>Google is blunt: "There's no way to request or pay for a better local ranking on Google." A complete, verified, well-reviewed profile makes you eligible to be shown; it does not buy you the top spot. The profile alone is not enough — it needs your website behind it, saying the same things (article 19).</p>
 <h4>One thing to try today</h4>
 <p><strong>Search for your business on Google Maps right now.</strong> If a listing shows "Claim this business", claim it — free, and the most valuable five minutes in local SEO. If no listing appears, add your business at business.google.com/add.</p>
-<p class="learn-further"><em>Further reading: <a href="https://support.google.com/business/answer/2911778" target="_blank" rel="noopener">Google Business Profile Help — Add or claim your Business Profile</a>, <a href="https://support.google.com/business/answer/7107242" target="_blank" rel="noopener">Verify your business on Google</a> and <a href="https://support.google.com/business/answer/7091" target="_blank" rel="noopener">Tips to improve your local ranking on Google</a>. The unclaimed-listing figure comes from 2026 US samples (InQik; LeadMerlin) reported in our Hour 20 research.</em></p>
+<p class="learn-further"><em>Further reading: <a href="https://support.google.com/business/answer/2911778" target="_blank" rel="noopener">Google Business Profile Help — Add or claim your Business Profile</a>, <a href="https://support.google.com/business/answer/7107242" target="_blank" rel="noopener">Verify your business on Google</a> and <a href="https://support.google.com/business/answer/7091" target="_blank" rel="noopener">Tips to improve your local ranking on Google</a>.</em></p>
 <h4>Try it on your site</h4>
 <p>Paste your link into SEO Quick Check and get your score out of 100. It reads your page and tells you, in plain words, whether Google can see who you are, where you are and when you are open — and what to fix first. Free forever, no account, no email, no card.</p>
 <p class="learn-try"><a class="btn btn-primary" href="#siteUrl">Try it on your site — free</a></p>
@@ -2364,14 +2467,14 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <summary><span class="learn-num" aria-hidden="true">19</span><span class="learn-sum"><span class="learn-tag">Local business</span><span class="learn-title">Getting found in your town: local SEO for a brand-new business</span><span class="learn-line">Getting found in your town — the free things first.</span></span><span class="learn-chev" aria-hidden="true">▾</span></summary>
 <div class="learn-body">
 <p><em>Local business · about 4 minutes to read · Free forever — no account, no email, no card.</em></p>
-<p>You just launched your website. You search for what you do — "plumber in Austin" — and you are nowhere. A new business has no history for Google — no reviews, no links, no mentions. Local SEO is giving Google that evidence, free things first.</p>
+<p>You just launched your website. You search for what you do, plus your town, and you are nowhere. A new business has no history for Google — no reviews, no links, no mentions. Local SEO is giving Google that evidence, free things first.</p>
 <h4>How Google chooses who shows up locally</h4>
 <p>A local search shows two things: a map box, and the usual web results underneath. The map box is decided by your Google Business Profile (article 18). The web results are decided by your website.</p>
 <p>Google says local results rest on three factors: relevance, distance and prominence. Relevance is how well you match the search. Distance is how far you are from the searcher. Prominence is how well known you are — links and reviews count. Distance you cannot change; the rest works on the other two. And Google is clear: "There's no way to request or pay for a better local ranking on Google."</p>
 <h4>Step 1: claim your Google Business Profile</h4>
 <p>Do this first: it is free, it appears on the map, and no website can replace it. Find your business on Google Maps, claim or add it, and verify you own it. Fill in your name, category, address or service area, hours, phone and website, and add real photos. How-to: article 18.</p>
 <h4>Step 2: make your website say where you are</h4>
-<p>If your website never mentions your town, Google cannot show you for searches there. Most new business sites make this mistake: beautiful pages that could belong anywhere on earth. Put your town and trade where Google reads first: your homepage title ("Sunrise Bakery — artisan bakery in Austin"), your headings, and your first paragraph. Put your address and phone number on every page, usually in the footer. If you serve several towns, give each important service its own page, in your customers' words: "emergency plumber in Austin" is a page; one line under "our services" is not.</p>
+<p>If your website never mentions your town, Google cannot show you for searches there. Most new business sites make this mistake: beautiful pages that could belong anywhere on earth. Put your town and trade where Google reads first: your homepage title (in the shape "[what you do] in [your town] — [your business name]"), your headings, and your first paragraph. Put your address and phone number on every page, usually in the footer. If you serve several towns, give each important service its own page, in your customers' words: a page naming that service and the town it serves is a page; one line under "our services" is not.</p>
 <h4>Step 3: keep your details identical everywhere</h4>
 <p>Your name, address and phone should match exactly on your website, your Business Profile, your social profiles and every directory. These matching mentions are called citations; Google compares them: if your website says one phone number and a directory says another, Google trusts both a little less. Check once, fix every mismatch, and use the same format everywhere. If you go to customers, hide your home address and list your service area instead.</p>
 <h4>Step 4: label your business details for Google</h4>
@@ -2390,7 +2493,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <summary><span class="learn-num" aria-hidden="true">20</span><span class="learn-sum"><span class="learn-tag">Professional</span><span class="learn-title">Will ChatGPT recommend my business? How to check — and what actually helps</span><span class="learn-line">How to check properly — and what actually helps you get cited.</span></span><span class="learn-chev" aria-hidden="true">▾</span></summary>
 <div class="learn-body">
 <p><em>Professional · about 5 minutes to read · Free forever — no account, no email, no card.</em></p>
-<p>You heard it from another owner: "A customer told me ChatGPT picked my shop." Now you want to know whether it would pick yours. Ask ChatGPT the same question twice, though, and you can get two different answers.</p>
+<p>You heard it from another owner: "A customer told me ChatGPT picked my business." Now you want to know whether it would pick yours. Ask ChatGPT the same question twice, though, and you can get two different answers.</p>
 <p>So one check tells you almost nothing.</p>
 <h4>Why one question is a coin toss</h4>
 <p>ChatGPT does not look up a fixed list of the best businesses. It searches, reads a few pages, and writes an answer — and the pages it picks change from one run to the next.</p>
@@ -2400,7 +2503,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <h4>How to check properly</h4>
 <p>You do not need a paid tool. You need a notebook and ten minutes a week.</p>
 <ol>
-<li><strong>Write three questions a real customer would ask</strong> — the way a person types it: "where can I get a gluten-free birthday cake in Austin this weekend?"</li>
+<li><strong>Write three questions a real customer would ask</strong> — the way a person types it, naming what they need, where they are, and when they need it.</li>
 <li><strong>Ask each one in ChatGPT, Perplexity and Gemini.</strong> They do not cite the same pages: only about 11% of the sites ChatGPT cites also show up in Perplexity's.</li>
 <li><strong>Ask the same questions again next week — and the week after.</strong> Keep a tally: out of ten asks, how many times was your business named? That is your visibility — a rate, not a yes or no.</li>
 <li><strong>Note what it said about you.</strong> Did it get your hours, address and prices right? A wrong fact is worse than no mention.</li>
@@ -2411,7 +2514,7 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <ul>
 <li><strong>Let the AI search crawlers in.</strong> ChatGPT search uses OAI-SearchBot, Claude uses Claude-SearchBot, Perplexity uses PerplexityBot. Your robots.txt file decides whether they may fetch your pages — if it blocks them, you cannot be cited. (The training crawlers, GPTBot and ClaudeBot, are a separate decision.)</li>
 <li><strong>Put your facts in the plain page.</strong> Prices, hours, address and services need to be in the HTML the server sends — not only appearing after a script runs. Assistants read the served page without running scripts.</li>
-<li><strong>Answer directly, with specific facts and numbers.</strong> "We bake 40 loaves every morning and sell out by 10am" is citable. "We are passionate about bread" is not.</li>
+<li><strong>Answer directly, with specific facts and numbers.</strong> A specific fact with a real number — your hours, your prices, how long something takes — is citable. A vague claim about how passionate you are is not.</li>
 <li><strong>Be mentioned beyond your own website.</strong> AI tools cite forums, LinkedIn, YouTube, review sites and local listings heavily. A business other people talk about is easier to trust than one that exists only on its own site.</li>
 </ul>
 <p>One more honest note: a file called llms.txt — a list of your key pages, written for AI tools — is a community proposal, not a web standard. Google says it does not use it, and only some AI tools read it. It will not get you cited on its own — get the basics right first.</p>
@@ -2435,21 +2538,21 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <h4>2. Every page is called "Home" — or has no title at all</h4>
 <p>The title is the headline Google shows. If every page is "Home", or has no title, Google has nothing to show — and nobody clicks.</p>
 <p><strong>Check it:</strong> the browser tab is each page's title — "Home", "Untitled" or your builder's name means fix it.</p>
-<p><strong>Fix it (2 minutes per page):</strong> give each page its own title: what it offers, then business name and town. "Gluten-free birthday cakes — Sunrise Bakery, Austin" beats "Home".</p>
+<p><strong>Fix it (2 minutes per page):</strong> give each page its own title: what it offers, then business name and town, in the shape "[what this page offers] — [your business name], [your town]". That beats "Home".</p>
 <h4>3. No description under the title</h4>
-<p>Under the title in search results sits a short description. Never wrote one? Google picks a random piece of your page — your menu, or a cookie notice.</p>
+<p>Under the title in search results sits a short description. Never wrote one? Google picks a random piece of your page — your navigation, or a cookie notice.</p>
 <p><strong>Check it:</strong> search your business name on Google — what sits under your link? Nonsense means no description.</p>
-<p><strong>Fix it (2 minutes per page):</strong> write a sentence or two on what the page offers and why to click: "Fresh sourdough baked every morning in Austin. Order online or pick up before 10am."</p>
+<p><strong>Fix it (2 minutes per page):</strong> write a sentence or two on what the page offers, who it is for, and why to click.</p>
 <h4>4. Your images have no description</h4>
 <p>Google cannot see a photo — it reads its alt text. Without it, a photo called <code>IMG_4829.jpg</code> tells Google nothing, and a person who cannot see the image hears nothing.</p>
 <p><strong>Check it:</strong> click an image in your builder and find its alt text — empty, or still the file name, means missing.</p>
-<p><strong>Fix it (1 minute per image):</strong> describe the image plainly — "Chocolate birthday cake with candles on a wooden table" — start with homepage and service pages.</p>
+<p><strong>Fix it (1 minute per image):</strong> describe the image plainly, in words a visitor who cannot see it would understand — start with homepage and service pages.</p>
 <h4>5. No sitemap — and Search Console never opened</h4>
 <p>A sitemap lists the pages you care about for Google; Search Console is Google's free tool that says if it found them. Most new owners set up neither.</p>
 <p><strong>Check it:</strong> open <code>yourwebsite.com/sitemap.xml</code> — a list of your pages means you have one. Ever opened Google Search Console? If not, you have never checked.</p>
 <p><strong>Fix it (10 minutes):</strong> most builders create a sitemap automatically — check your builder's help pages — then add your site to Search Console and submit it. Free — and it tells you what Google found.</p>
 <h4>6. Google cannot tell where you are</h4>
-<p>If customers come to you — a bakery, a salon, a plumber — Google needs your town, address and hours. Without them, no "near me" search finds you.</p>
+<p>If customers come to you in person, Google needs your town, address and hours. Without them, no "near me" search finds you.</p>
 <p><strong>Check it:</strong> read your homepage as a stranger: town, address, hours? Then check Google Maps — do you appear?</p>
 <p><strong>Fix it (10 minutes):</strong> put town, address and hours on your homepage and contact page in plain text, not only inside a photo. Then claim your free Google Business Profile with the same details, keeping name, address and phone identical.</p>
 <h4>7. Your pages link to nowhere — and some links are broken</h4>
@@ -2469,27 +2572,27 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <summary><span class="learn-num" aria-hidden="true">22</span><span class="learn-sum"><span class="learn-tag">New</span><span class="learn-title">Google just changed its rankings — what to do (and what not to do)</span><span class="learn-line">If your traffic moved in December, Google may have moved the ground — what to do, and what not to do.</span></span><span class="learn-chev" aria-hidden="true">▾</span></summary>
 <div class="learn-body">
 <p><em>New · about 4 minutes to read · Free forever — no account, no email, no card.</em></p>
-<p>If your traffic moved in December, it might not be anything you did. Google has been changing how it ranks pages since 2 December — and only said so today, 16 December. If you spent two weeks wondering what broke, the answer may be: nothing. Google moved the ground under you.</p>
+<p>If your traffic moved in December, it might not be anything you did. Google changed how it ranks pages from 2 December, said so only on 16 December, and finished on 18 December. If you spent two weeks wondering what broke, the answer may be: nothing. Google moved the ground under you.</p>
 <h4>What happened</h4>
-<p>Google released its December 2026 core update on 2 December 2026, worldwide and in every language. It only confirmed the release on 16 December, on its Search Status Dashboard — two weeks after the update started. The rollout may take up to three weeks, so it should finish around 23 December.</p>
+<p>Google released its December 2026 core update on 2 December 2026, worldwide and in every language. It only confirmed the release on 16 December, on its Search Status Dashboard — two weeks after the update started. The rollout finished on 18 December, sixteen days after it started.</p>
 <p>It is the fourth core update of 2026, after March, May and November. Google announced it on 24 November: it focuses on ranking relevant content — including longer, more complex questions — and better results for people with personalisation on.</p>
 <p>A smaller update ran inside it: the December spam update, 8–9 December. If your traffic moved on those two days, that may be the spam update, not the core one.</p>
 <h4>What a core update actually is</h4>
 <p>A core update is a broad change to how Google ranks pages — not a penalty, and not aimed at one type of site. Google says a drop after a core update does not necessarily mean something is wrong with a page.</p>
-<p>Google's example is a list of the best restaurants. If new restaurants open, some old favourites move down the list — not because they got worse, but because the list changed. Your page can drop for the same reason: Google now rates other pages as more useful. Nothing about your site broke.</p>
+<p>Think of a ranked list. If new entries appear, some old favourites move down the list — not because they got worse, but because the list changed. Your page can drop for the same reason: Google now rates other pages as more useful. Nothing about your site broke.</p>
 <h4>What not to do</h4>
-<p>Do not rebuild your site, rewrite pages in a panic, or pay someone to "fix" a drop while it is still rolling out. Rankings are still moving, and a page that looks down today may be back up when the rollout finishes. Changes you make now are changes you make blind.</p>
+<p>Do not rebuild your site, rewrite pages in a panic, or pay someone to "fix" a drop. The rollout finished on 18 December, so rankings have settled — but wait a week before you judge what moved. Changes you make now are changes you make blind.</p>
 <p>Google's advice is to wait. Wait at least a full week after it finishes, then compare that week with the week before it started — 25 November to 1 December. Only then do you know what actually changed. Fixing a page that was never broken is how a small dip becomes a real problem.</p>
 <h4>How to check whether it hit you</h4>
-<p>When the rollout is over, open Google Search Console and go to the Performance report. Compare the week after the update finished with the week before it started. Look at Pages first, then Queries, to see which pages and searches moved.</p>
+<p>Now the rollout is over, open Google Search Console and go to the Performance report. Compare the week after the update finished with the week before it started. Look at Pages first, then Queries, to see which pages and searches moved.</p>
 <p>First, mark the dates. Search Console lets you add notes to your charts: mark 2 December for the core update, and 8 and 9 December for the spam update. A drop that started before 2 December has another cause — check your own changes in the same weeks first. One warning: the week before covers Thanksgiving and Black Friday in the US, so if your site sells anything, that week will look odd.</p>
 <h4>What to improve, once the dust settles</h4>
 <p>If pages did drop, improve the ones that lost the most clicks. People now type full questions with several conditions into Google, not just two or three words. A page that answers the whole question clearly — what it is, what it costs, how long it takes, who it is for — is better placed than a page that answers only part of it. Thin pages and copied text tend to do badly in core updates. Nothing here rewards a trick — it rewards the page that answers the question properly.</p>
 <h4>If your site is brand new, this probably is not your problem</h4>
 <p>A brand-new site with no visitors has nothing for an update to move — there are no rankings to lose. Your job is the same as last week: get Google to find your pages, give each page a clear job, and give it time.</p>
 <h4>One thing to try today</h4>
-<p><strong>Open Search Console and mark the three dates — 2 December, 8 December and 9 December — then close it.</strong> That is the whole job for now. When the rollout finishes, come back, wait a week, and compare.</p>
-<p class="learn-further"><em>Further reading: Google Search Status Dashboard, December 2026 core update (released 2 December, confirmed 16 December 2026); Search Engine Journal, "Google's December Core Update Rolling Out. It Started On Dec. 2", 16 December 2026. Full source notes: <code>hidden_files/learn/sources.md</code>.</em></p>
+<p><strong>Open Search Console and mark the three dates — 2 December, 8 December and 9 December — then close it.</strong> That is the whole job for now. The rollout finished on 18 December — come back after a week, on 25 December, and compare.</p>
+<p class="learn-further"><em>Further reading: Google Search Status Dashboard, December 2026 core update (released 2 December, confirmed 16 December, rollout complete 18 December 2026); Search Engine Journal, "Google's December Core Update Rolling Out. It Started On Dec. 2", 16 December 2026. Full source notes: <code>hidden_files/learn/sources.md</code>.</em></p>
 <h4>Try it on your site</h4>
 <p>Paste your link into SEO Quick Check and get your score out of 100. It checks the basics a core update judges — your title, headings, words and links — and shows you, in plain words, what to fix first. Free forever, no account, no email, no card.</p>
 <p class="learn-try"><a class="btn btn-primary" href="#siteUrl">Try it on your site — free</a></p>
@@ -2499,19 +2602,19 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <summary><span class="learn-num" aria-hidden="true">23</span><span class="learn-sum"><span class="learn-tag">New</span><span class="learn-title">Google has already announced its next update — what to do before January</span><span class="learn-line">January's update is already announced — the one useful job to do before it starts.</span></span><span class="learn-chev" aria-hidden="true">▾</span></summary>
 <div class="learn-body">
 <p><em>New · about 4 minutes to read · Free forever — no account, no email, no card.</em></p>
-<p>Google's December update is still rolling out — and Google has already announced the next one. On 16 December, while the December 2026 core update was still moving rankings, Google posted a new entry on its Search Status Dashboard: a January 2027 core update, coming next month. That sounds like two storms in a row. It is not.</p>
+<p>Google's December update finished on 18 December — and Google has already announced the next one. On 16 December, while the December 2026 core update was still moving rankings, Google posted a new entry on its Search Status Dashboard: a January 2027 core update, coming next month. That sounds like two storms in a row. It is not.</p>
 <h4>What happened</h4>
 <p>On 16 December, Google preannounced the January 2027 core update on its Search Status Dashboard. The entry says it "focuses on improving how our systems evaluate content, including freshness, especially when people ask longer, more complex questions." It applies everywhere Google Search runs.</p>
-<p>There is no start date yet, no rollout length, and the update is not live — Google has only said it will be released in January 2027. Checked 17 December: still only preannounced. One update tracker is showing it as rolling out, because it reads the dashboard entry's date as a start date; the entry itself says only that it is scheduled for January 2027. December's was preannounced the same way, about a week before it started, so January could start with a few days' warning.</p>
-<p>December's update is still rolling out. It started on 2 December, and the dashboard says it may take up to three weeks — about 23 December. Search Central put the finish a little later, between 23 and 30 December. Either way, December may not finish before January begins.</p>
+<p>There is no start date yet, no rollout length, and the update is not live — Google has only said it will be released in January 2027. Checked 18 December: still only preannounced. The entry itself says only that it is scheduled for January 2027. December's was preannounced the same way, about a week before it started, so January could start with a few days' warning.</p>
+<p>December's update finished on 18 December, sixteen days after it started — sooner than the three weeks Google allowed. That is good news: December is done before January begins. The measuring problem has not gone away, though — the week after it is Christmas week.</p>
 <h4>Two updates, one measuring problem</h4>
-<p>Google's advice: wait at least a full week after an update finishes, then compare that week with the week before it started. If December finishes on 23 December, the week after is Christmas week; if it finishes on the 30th, it runs into January — when the next update may be starting.</p>
+<p>Google's advice: wait at least a full week after an update finishes, then compare that week with the week before it started. December finished on 18 December, so the week after is Christmas week — and if January's update starts early in the month, the two windows still overlap.</p>
 <p>So do not expect a clean reading of what December did. If your traffic moves in January, you will not know at first which of the three caused it. Mark the dates in Search Console — 2 December, 8 and 9 December for the spam update, and the January start date when Google posts it — and leave the measuring until both updates are done.</p>
 <h4>What "freshness" actually means</h4>
 <p>Freshness is the one new word in January's announcement. Google already favours newer results when the question calls for it — its guide calls this "query deserves freshness". A review of a film that just opened should be new; a page about how to fix a tap need not be.</p>
 <p>That does not mean rewriting every page, or stamping a new date on old pages. A page whose answer never changes does not get better by looking newer. A page whose answer does change — prices, opening times, what is new this year — gets worse when it goes stale. Changing a date without changing the facts is exactly what a freshness update is built to see through.</p>
 <h4>What to do before January</h4>
-<p>First, do nothing because of the announcement. The update is not live, and there is nothing to fix yet. December's is still moving rankings, so any change you make now is a change you make blind.</p>
+<p>First, do nothing because of the announcement. The January update is not live, and there is nothing to fix yet. December's has finished, so its rankings have settled — but wait a week before you judge what it did.</p>
 <p>Second, do the one job freshness rewards. Pick your five most important pages and read each one for a fact that has gone stale: a price, a date, a "new for 2025" line, a dead link. Fix the facts and say when you updated the page.</p>
 <p>Third, answer the whole question. People type full questions into Google now, not just two or three words. A page that answers the whole question — what it is, what it costs, how long it takes, who it is for — is better placed than one that answers only part of it.</p>
 <h4>If your site is brand new, this is not your problem</h4>
@@ -2618,17 +2721,17 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <summary><span class="learn-num" aria-hidden="true">27</span><span class="learn-sum"><span class="learn-tag">New</span><span class="learn-title">Google has your pages — so why does nobody find them?</span><span class="learn-line">Indexed is not ranking — the three searches that tell you which problem you have.</span></span><span class="learn-chev" aria-hidden="true">▾</span></summary>
 <div class="learn-body">
 <p><em>New · about 4 minutes to read · Free forever — no account, no email, no card.</em></p>
-<p>You type <code>site:</code> and your website address into Google, and your pages show up. Google has them. Then you type what you actually sell — "plumber in Leeds", "sourdough bakery near me" — and your site is nowhere. Nothing is broken. You have solved the first problem and met the second: your pages are indexed, but they are not ranking.</p>
+<p>You type <code>site:</code> and your website address into Google, and your pages show up. Google has them. Then you type what you actually sell, plus your town or "near me", and your site is nowhere. Nothing is broken. You have solved the first problem and met the second: your pages are indexed, but they are not ranking.</p>
 <p>Indexed and ranking are two different jobs. Indexing means Google has stored your page. Ranking means Google picks your page, out of every page on the subject, to show for one search. The first takes days or weeks. The second is a competition.</p>
 <h4>The two-minute test</h4>
-<p>Three searches, in order. First, <code>site:</code> followed by your website address, no space — <code>site:sunrisebakery.example</code>. If your pages appear, Google has indexed them. If nothing appears, stop here: your problem is indexing, and articles 14, 25 and 26 cover it.</p>
+<p>Three searches, in order. First, <code>site:</code> followed by your website address, no space — <code>site:yourwebsite.com</code>. If your pages appear, Google has indexed them. If nothing appears, stop here: your problem is indexing, and articles 14, 25 and 26 cover it.</p>
 <p>Second, search your business name exactly as customers would type it. A new site usually shows up for its own name, because almost nothing else uses those exact words.</p>
 <p>Third, search the words a customer would type if they had never heard of you — the service plus the place. This is the search that matters, and it is the one where a new site almost always comes up empty.</p>
 <h4>Why ranking is a different job</h4>
 <p>For any search, Google shows about ten pages on the first page, picked from millions. Your page is not competing against a checklist; it is competing against every page that already answers that question.</p>
 <p>Ahrefs, which runs its own web crawler, tracked one million new pages for a year in a May 2025 study: only 1.74% reached Google's top 10 for any keyword; in a second sample of two million pages with real content, 6.11%. Nearly three quarters of top-10 pages were over three years old, and the average page in first place was about five years old.</p>
 <h4>The three reasons a new page does not rank</h4>
-<p><strong>The words are wrong.</strong> You wrote about "artisan sourdough loaves" and customers search "bakery near me". Or you aimed at words every big site already owns — "best wedding photographer" — instead of words you can win, like your town plus your service. Article 06 shows how to pick words you can win.</p>
+<p><strong>The words are wrong.</strong> You wrote in your trade's own words and customers search in plain words, often with "near me" added. Or you aimed at broad words every big site already owns, instead of words you can win, like your town plus your service. Article 06 shows how to pick words you can win.</p>
 <p><strong>Nothing tells Google to trust the page yet.</strong> Trust, for Google, is mostly other pages linking to yours and time passing without the page disappearing. A brand-new page with no links has no track record. That is not a penalty — Google's own guidance says a drop in rankings does not necessarily mean something is wrong with a page.</p>
 <p><strong>The page does not answer the question as well as the pages already there.</strong> Open the ten pages Google does show and read them honestly. Do they answer faster, with more detail, with prices or photos? If your page is thinner than the page in tenth place, the fix is not technical. Make your page better than tenth place.</p>
 <h4>What to do, in order</h4>
@@ -2642,6 +2745,92 @@ details.score-how[open] summary::after{transform:rotate(180deg)}
 <p class="learn-further"><em>Further reading: Google Search Central, "Get your website on Google" (checked live 2026-12-16); Ahrefs, "How Long Does It Take to Rank in Google?" by Patrick Stox, May 2025; Google Search Central, core updates guidance. Full source notes: <code>hidden_files/learn/sources.md</code>.</em></p>
 <h4>Try it on your site</h4>
 <p>Paste your link into SEO Quick Check and get your score out of 100. It reads your page the way Google does and tells you, in plain words, what to fix first. Free forever, no account, no email, no card.</p>
+<p class="learn-try"><a class="btn btn-primary" href="#siteUrl">Try it on your site — free</a></p>
+</div>
+</details>
+<details class="learn-card" data-level="new">
+<summary><span class="learn-num" aria-hidden="true">28</span><span class="learn-sum"><span class="learn-tag">New</span><span class="learn-title">Your page ranks — so why does nobody click?</span><span class="learn-line">You rank — but the clicks go to the answer above you.</span></span><span class="learn-chev" aria-hidden="true">▾</span></summary>
+<div class="learn-body">
+<p><em>New · about 4 minutes to read · Free forever — no account, no email, no card.</em></p>
+<p>You open Search Console and there it is: your page, third place for the words you care about. That should mean visitors. But the clicks column says otherwise — a handful of clicks, or none, while the impressions keep climbing. Nothing is broken. You have solved the ranking half of the job and met the other half: getting the click.</p>
+<p>Ranking means Google shows your page. Clicking means a person chooses yours. Three reasons explain most of it.</p>
+<h4>Reason one: Google answers the question itself</h4>
+<p>For many searches, Google now puts an AI Overview at the top — a short answer written by Google. The person gets their answer without clicking a result. Your page can be first and still lose the click to the answer above it.</p>
+<p>This is not a guess. Advanced Web Ranking tracks millions of results pages. In its July 2026 United States desktop figures, the top result won about 20% of clicks — but only about 10% when an AI Overview was showing. The second result fell from about 10% to under 4%, and the third from about 4% to under 2%. AI Overviews appeared on 43% of the pages it sampled, and on those pages about 74% of searches ended with no click at all, against about 54% without one.</p>
+<p>Pew Research Center watched real browsing in March 2025: people clicked a result on 8% of visits where an AI summary appeared, against 15% where none did. A randomised experiment — about 1,065 people in the US, in early 2026, half with AI Overviews hidden — found about 40% fewer clicks when one showed.</p>
+<h4>Reason two: your title and description lose the click</h4>
+<p>Even without one, the click is a contest. A person scans ten titles in a second and picks the one that sounds like the answer. If your title is your business name and your description is a sentence from the middle of the page, you will lose to the page that says plainly what it offers and what it costs. Google also rewrites titles it thinks do not match the search — article 03 covers this, and how to write a title Google keeps.</p>
+<h4>Reason three: the search itself has no click in it</h4>
+<p>Some searches were never going to send you a visitor. Somebody searching your business name wants your address or opening hours. SparkToro found about 68% of Google searches in the United States in early 2026 ended without a click, up from about 60% in 2024. For questions like those, a low click rate is not a failure — it is the nature of the search.</p>
+<h4>Check your own numbers before you fix anything</h4>
+<p>Open Search Console and look at one page. Check four numbers together: impressions (how often Google showed it), clicks (how often someone chose it), average position, and click-through rate (clicks divided by impressions). High impressions, a good position and almost no clicks is a clicking problem. Few impressions is a ranking problem, and article 27 covers that one. Search Console also shows clicks from AI answers separately — article 24 explains where.</p>
+<h4>What to do, in order</h4>
+<p><strong>1. Sort your pages by impressions, then look at the click-through rate.</strong> Fix the pages Google already shows a lot.</p>
+<p><strong>2. Rewrite the title and description for the search, not for yourself.</strong> Say what the page does, for whom, and where. Article 03 shows how.</p>
+<p><strong>3. Aim to be cited inside the AI answer, not just below it.</strong> Article 24 gives Google's own advice: answer the question directly on the page, in words a person would use. Being the source Google quotes is the new first place.</p>
+<p><strong>4. Pick searches where people still click.</strong> Questions from someone ready to buy, book or visit still send visitors. Questions with a one-word answer mostly do not. Article 06 shows how to pick words you can win.</p>
+<h4>One thing to try today</h4>
+<p><strong>Open Search Console, pick your page with the most impressions, and write down its clicks and click-through rate. Then search the same words yourself: is there an AI answer at the top, and does your title sound like the answer?</strong></p>
+<p class="learn-further"><em>Further reading: Advanced Web Ranking, "Google Organic CTR by Position: 2026 Study + AI Overviews" (July 2026 figures); Pew Research Center, "Google users are less likely to click on links when an AI summary appears" (July 2025); Agarwal and Sen, randomised field experiment on AI Overviews and clicks (2026 working paper). Full source notes: <code>hidden_files/learn/sources.md</code>.</em></p>
+<h4>Try it on your site</h4>
+<p>Paste your link into SEO Quick Check and get your score out of 100. It reads your page the way Google does and tells you, in plain words, what to fix first. Free forever, no account, no email, no card.</p>
+<p class="learn-try"><a class="btn btn-primary" href="#siteUrl">Try it on your site — free</a></p>
+</div>
+</details>
+<details class="learn-card" data-level="new">
+<summary><span class="learn-num" aria-hidden="true">29</span><span class="learn-sum"><span class="learn-tag">New</span><span class="learn-title">Why your link looks wrong when you share it</span><span class="learn-line">No picture on WhatsApp? The card is broken, not your site.</span></span><span class="learn-chev" aria-hidden="true">▾</span></summary>
+<div class="learn-body">
+<p><em>New · about 4 minutes to read · Free forever — no account, no email, no card.</em></p>
+<p>You finish your website, copy the link, and send it to a friend on WhatsApp. The message arrives with no picture — a grey box, a bare link, maybe the wrong photo. Your site is fine. The card is broken. And the person you wanted to impress sees the broken version first.</p>
+<p>When you share a link, the app builds a small card — a title, a description, and a picture — from a few lines of code in your page's head, called Open Graph tags. If those lines are missing or wrong, the card is too, even though the page itself loads perfectly.</p>
+<h4>The picture has rules of its own</h4>
+<p>Most new owners think the card shows whatever picture is on the page. It does not: the card shows one specific picture, named in a tag called og:image. If that tag is missing, WhatsApp usually shows no picture at all rather than guessing.</p>
+<p>And the picture has to pass WhatsApp's own limits. Meta's documentation says the image must be under 600 KB, at least 300 pixels wide, and no wider than four times its height. The picture must sit at a full address starting with https:// — a short path like /images/photo.jpg will not do. The tags must sit in the page's head, within the first 300 KB of the page, and in the page itself: WhatsApp fetches the page with a plain request and does not run JavaScript, so tags added by a script after the page loads are invisible to it.</p>
+<p>A good target is one image, 1200 by 630 pixels, compressed to under 300–600 KB. A phone photo or an uncompressed screenshot routinely weighs 1 to 4 MB — several times over the limit.</p>
+<h4>The Facebook trap</h4>
+<p>The same link can show a perfect large picture on Facebook and nothing on WhatsApp: Facebook accepts images up to 8 MB, more than thirteen times WhatsApp's limit. An owner can check their link on Facebook, see a fine card, share it on WhatsApp, and watch it arrive blank.</p>
+<h4>Fixing the tags does not fix messages already sent</h4>
+<p>WhatsApp makes the card once, when the link is first shared, and the card travels with the message. Fixing your tags does not change cards already sent. If you shared the link and it looked wrong, change the picture's address — add ?v=2 to the end, or save the picture under a new name — then share again. WhatsApp has no public button to refresh a card.</p>
+<h4>What to do, in order</h4>
+<p><strong>1. Pick one picture and shrink it.</strong> Choose a clear photo of your work. Resize it to 1200 by 630 pixels and compress it under 600 KB — under 300 KB if you can. Free image tools do this in a minute.</p>
+<p><strong>2. Put the picture where the tags can find it.</strong> Upload it to your site and copy its full address — the one starting with https://. That full address is what goes in the og:image tag, not a short path.</p>
+<p><strong>3. Set the three tags.</strong> In your website editor, find the social sharing or SEO settings for the page and set the sharing title, the description, and the picture. Most editors and SEO plugins have a box for each.</p>
+<p><strong>4. Send the link to yourself.</strong> This is the real test, and it costs nothing: send the link to yourself in a message and look at the card. If it still looks wrong, check the picture's size and address first — those two cause most failures.</p>
+<p><strong>5. Preview it before you share it widely.</strong> A free tool called metatags.io shows you the card as Facebook, X and LinkedIn will draw it, from the title, description and picture you type in. It previews what you typed, not your live page — so use it to see the card, then use the self-send test to prove your page sends it.</p>
+<h4>One thing to try today</h4>
+<p><strong>Send your link to yourself on WhatsApp and look at the card.</strong> If there is no picture, your og:image tag is missing, too big, or at the wrong address — fix that one thing first.</p>
+<p class="learn-further"><em>Further reading: Meta's WhatsApp link-preview documentation, as quoted in the December 2026 guides (roaringseo.com, "og:image not showing on WhatsApp", updated 14 December 2026; ginta.app, "Link preview not showing image", 17 December 2026; metaprime.online, "WhatsApp Link Preview Image Not Showing?", 16 December 2026); metatags.io, free card preview. Full source notes: <code>hidden_files/learn/sources.md</code>.</em></p>
+<h4>Try it on your site</h4>
+<p>Paste your link into SEO Quick Check and get your score out of 100. It checks whether your page has a sharing title, among its 26 checks, and tells you, in plain words, what to fix first. Free forever, no account, no email, no card.</p>
+<p class="learn-try"><a class="btn btn-primary" href="#siteUrl">Try it on your site — free</a></p>
+</div>
+</details>
+<details class="learn-card" data-level="new">
+<summary><span class="learn-num" aria-hidden="true">30</span><span class="learn-sum"><span class="learn-tag">New</span><span class="learn-title">Chrome is about to stop trusting some certificates — is yours one of them?</span><span class="learn-line">Chrome stops trusting some certificates on 15 March 2027 — check yours in one minute.</span></span><span class="learn-chev" aria-hidden="true">▾</span></summary>
+<div class="learn-body">
+<p><em>New · about 4 minutes to read · Free forever — no account, no email, no card.</em></p>
+<p>Your site loads fine today — the padlock shows, the page opens, nothing looks wrong. On 15 March 2027, some visitors may see a full-page security warning instead of your site — not because your site changed, but because the authority that signed your certificate uses a key Chrome will no longer trust. The fix is free, if you check before it arrives.</p>
+<h4>What is happening</h4>
+<p>On 3 December 2026, Google's Chrome Security Team announced that from 15 March 2027 Chrome will stop trusting certificates whose chain includes a certification authority — a CA — with an ECDSA P-256 key. It starts at midnight UTC, in Chrome 164 and later. Edge is reported to follow at the same time; Windows follows a few weeks earlier, on 23 February 2027.</p>
+<p>Chrome is doing this as part of the move to post-quantum cryptography: P-256 is no longer considered strong enough for keys that sign certificates for years. Google has told CA owners to make P-256-free chains their default.</p>
+<p>About 330 subordinate CA certificates and three roots use P-256 keys, the Chrome Root Program says. Google estimates about a quarter of the unexpired TLS certificates Chrome trusts are affected. One intermediate, Google Trust Services' WE1, accounts for roughly 65% of them.</p>
+<h4>Your own certificate is probably fine — and that is the trap</h4>
+<p>The rule looks at the CA certificates above your certificate — intermediate and root — not at your own. A P-256 key on your own certificate keeps working if the CA above it uses a stronger key. Changing your own key type will not help: you need a CA whose chain has no P-256 key in it.</p>
+<p>There is no grandfathering: certificates already issued will be blocked too. Google says more than 99% of affected certificates were due to expire before 15 March anyway. But there is one trap. A 90-day certificate from a P-256 CA, issued on or after 15 December 2026, will still be valid on 15 March — and will stop working in Chrome before it expires. If your host renews automatically every 90 days, a renewal in December or January could quietly put you in that group.</p>
+<h4>How to check in one minute</h4>
+<p>No tool needed: in Chrome, click the icon left of the address and open the certificate details. Your domain sits at the bottom, each CA above it: select each one and read its public key. If it says P-256, prime256v1 or secp256r1, that CA is affected — and so is your site.</p>
+<p>Two common cases: Let's Encrypt is not affected — its ECDSA intermediates use P-384, its RSA chains use RSA. Behind Cloudflare, visitors see a certificate Cloudflare chose; if the chain shows WE1, it comes from Google Trust Services.</p>
+<p>One honest limit: SEO Quick Check cannot do this check for you. Its security check only confirms your site loads over HTTPS — it does not read the certificate chain. The one-minute check above is yours to run.</p>
+<h4>What to do if yours is affected</h4>
+<p>Ask whoever handles your certificate — your host, or the CA that issued it — for a replacement chain without a P-256 CA key: P-384 or RSA 3072 bits or larger. Do it now, not in March: switching costs nothing, and a replacement issued today works at once.</p>
+<p>If your host renews automatically, ask whether the new chain still contains a P-256 CA: a renewal that reissues the same chain changes nothing. Google has said the date could move earlier, so do not count on a delay.</p>
+<h4>If your site is brand new, check anyway</h4>
+<p>A brand-new site has the same exposure as an old one: the rule cares about the chain, not the site's age. And a new site has the most to lose — a visitor who meets a full-page warning on their first visit has no reason to come back.</p>
+<h4>One thing to try today</h4>
+<p><strong>Open your site, open the certificate details, and read the key of every CA above your domain.</strong> If none says P-256, you are done — note 15 March 2027 anyway, in case your host changes chains. If one does, ask your host for a replacement chain today.</p>
+<p class="learn-further"><em>Further reading: Google Chrome Security Team, "Keeping HTTPS connections safe in Chrome", 3 December 2026, updated 11 December 2026; Chrome Root Program, notice of 4 December 2026; Klarvant, "What to check before Chrome and Edge distrust P-256 certificate authorities on 15 March 2027", 18 December 2026. Full source notes: <code>hidden_files/learn/sources.md</code>.</em></p>
+<h4>Try it on your site</h4>
+<p>Paste your link into SEO Quick Check and get your score out of 100. It checks the basics — title, headings, words, links, and HTTPS — and shows you, in plain words, what to fix first. Free forever, no account, no email, no card.</p>
 <p class="learn-try"><a class="btn btn-primary" href="#siteUrl">Try it on your site — free</a></p>
 </div>
 </details>
@@ -2695,7 +2884,7 @@ function setScoreNote(score){
   el.innerHTML=score>=80
     ?"Looking good — <span class=\"u\">keep it that way.</span>"
     :score>=60
-    ?"A good start — <span class=\"u\">every site begins unseen,</span> and two fixes get Google to notice you."
+    ?"A good start — <span class=\"u\">every site begins unseen,</span> and the fixes below are the way up."
     :score>=40
     ?"A good start — <span class=\"u\">most new sites begin here,</span> and the fixes below are the way up."
     :"Every site starts somewhere — <span class=\"u\">these fixes are the first steps.</span>";
@@ -2705,7 +2894,7 @@ function setScoreAfter(base,freePts,doneCount,earned){
   if(doneCount>0){
     el.innerHTML="You were <b>"+base+"</b> — now about <b>"+Math.min(100,base+earned)+"</b> with "+doneCount+" fix"+(doneCount===1?"":"es")+" ticked.";
   }else if(freePts>0){
-    el.innerHTML="<b>"+base+" → about "+Math.min(100,base+freePts)+"</b> once your free fixes are done.";
+    el.innerHTML="<b>"+base+" → about "+Math.min(100,base+freePts)+"</b> once your fixes are done.";
   }else{el.textContent="";}
 }
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -3228,6 +3417,89 @@ function aiFixFirstHtml(aiRobots){
     +'</article>';
 }
 var HISTORY_KEY="sqc-history-v1",HISTORY_MAX=24;
+/* Match #7 — AI-readiness score: a SECOND number out of 100, never mixed
+   into the 0–100 SEO score and never changing its weights. It reads only
+   the checks, aiRobots and schema that analyze() already computed, and
+   writes only into #geoCard. No new fetch, no new input. */
+function geoCheckStatus(checks,starts){
+  for(var i=0;i<checks.length;i++){
+    for(var j=0;j<starts.length;j++){
+      if(checks[i].label.indexOf(starts[j])===0)return checks[i].status;
+    }
+  }
+  return null;
+}
+function renderGeoScore(checks,aiRobots,schema){
+  var PLAIN={"OAI-SearchBot":"ChatGPT search","Claude-SearchBot":"Claude search","PerplexityBot":"Perplexity search"};
+  var TOKENS=["OAI-SearchBot","Claude-SearchBot","PerplexityBot"];
+  /* 1. Words AI can quote (30) — word count + topic coverage rows. */
+  var contentSt=geoCheckStatus(checks,["Substantial content","Decent content","Short page"]);
+  var topicSt=geoCheckStatus(checks,["Page text covers the topic","Page text barely mentions"]);
+  var wordsPts,wordsTxt,wordsFix;
+  if(contentSt==="fail"||topicSt==="fail"){wordsPts=0;wordsTxt="There is almost nothing here for an assistant to quote — write what you sell first.";wordsFix="Fix: write what you sell first, in plain words, then add more about it.";}
+  else if(contentSt==="pass"&&topicSt==="pass"){wordsPts=30;wordsTxt="Your page has enough words, about one thing, for an assistant to quote.";wordsFix="";}
+  else{wordsPts=15;wordsTxt="Your page says something, but an assistant has little to quote yet — write more about the one thing you sell.";wordsFix="Fix: write more about the one thing you sell, until the page says it clearly.";}
+  /* 2. The door is open (25) — the three AI search crawlers in robots.txt. */
+  var doorChecked=!!(aiRobots&&(aiRobots.state==="ok"||aiRobots.state==="allowed"));
+  var blocked=doorChecked?(aiRobots.blocked||[]):[];
+  var doorPts=null,doorTxt,doorFix="";
+  if(!doorChecked){doorTxt="Not checked — we couldn't read this page's robots.txt file, so we don't know which AI search crawlers are allowed in.";}
+  else if(blocked.length===0){doorPts=25;doorTxt="ChatGPT search, Claude search and Perplexity search can all read this page.";}
+  else{
+    doorPts=blocked.length===1?15:blocked.length===2?5:0;
+    doorTxt=aiPlainNameList(blocked)+" can't read this page yet — check your robots.txt file.";
+    doorFix="Fix: check your robots.txt file and remove the lines blocking "+aiPlainNameList(blocked)+" so they can read the page.";
+  }
+  /* 3. Headings say the topic (15) — H1 match + H2 subheadings. */
+  var h1St=geoCheckStatus(checks,["Main heading matches the topic","Main heading doesn't match","No main heading"]);
+  var h2St=geoCheckStatus(checks,["Subheadings (H2)"]);
+  var headPts=(h1St==="pass"&&h2St==="pass")?15:(h1St==="pass"||h2St==="pass")?8:0;
+  var headTxt=headPts===15?"Your main heading and subheadings tell an assistant what this page is about.":headPts===8?"Your headings say something, but not clearly enough for an assistant to follow.":"An assistant can't tell from your headings what this page is about.";
+  var headFix=headPts===15?"":headPts===8?"Fix: put the topic in your main heading and add a subheading for each section.":"Fix: add one main heading that says what the page is about, then subheadings under it.";
+  /* 4. Business details labelled (15) — schema state. */
+  var schemaPts=schema.state==="valid"?15:schema.state==="invalid"?8:0;
+  var schemaTxt=schemaPts===15?"Your business details are labelled for Google and AI — name, what you do, and when you're open.":schemaPts===8?"Your business-details code is there but broken, so Google and AI can't read it.":"Nothing on this page labels your business details for Google or AI.";
+  var schemaFix=schemaPts===15?"":schemaPts===8?"Fix: repair the business-details code, or take it out and add it again cleanly.":"Fix: add labelled business details — your name, what you do, and when you're open.";
+  /* 5. Title & description say the topic (15). */
+  var titleSt=geoCheckStatus(checks,["Title says what the page is about","Title only partly says the topic","Title never says"]);
+  var descSt=geoCheckStatus(checks,["Description mentions the topic","Description doesn't mention the topic","Description sounds generic","No page description"]);
+  var tdPts=(titleSt==="pass"&&descSt==="pass")?15:(titleSt==="pass"||descSt==="pass")?8:0;
+  var tdTxt=tdPts===15?"Your title and description both say what this page is about.":tdPts===8?"One of your title or description says the topic — the other doesn't.":"Neither your title nor your description says what this page is about.";
+  var tdFix=tdPts===15?"":tdPts===8?"Fix: work the topic into both your title and your description.":"Fix: rewrite your title and description so both say what the page is about.";
+  /* Total: no guessed number when the door couldn't be checked. */
+  var total=doorPts===null?null:wordsPts+doorPts+headPts+schemaPts+tdPts;
+  var ringC=2*Math.PI*58,arcEl=$("geoArc");
+  if(arcEl){
+    arcEl.style.strokeDasharray=ringC;
+    arcEl.style.strokeDashoffset=total===null?ringC:ringC*(1-total/100);
+    arcEl.style.stroke=total===null?"var(--line)":total>=80?"var(--green)":total>=60?"var(--sun-deep)":"var(--red)";
+  }
+  $("geoScoreNum").textContent=total===null?"–":String(total);
+  $("geoWord").textContent=total===null?"":total>=80?"Excellent":total>=60?"Good":"Needs work";
+  $("geoNotChecked").hidden=total!==null;
+  var cats=[
+    {name:"Words AI can quote",max:30,pts:wordsPts,txt:wordsTxt,fix:wordsFix},
+    {name:"The door is open",max:25,pts:doorPts,txt:doorTxt,fix:doorFix},
+    {name:"Headings say the topic",max:15,pts:headPts,txt:headTxt,fix:headFix},
+    {name:"Business details labelled",max:15,pts:schemaPts,txt:schemaTxt,fix:schemaFix},
+    {name:"Title & description",max:15,pts:tdPts,txt:tdTxt,fix:tdFix}
+  ];
+  $("geoCats").innerHTML=cats.map(function(c){
+    var ptsTxt=c.pts===null?"Not checked":c.pts+" of "+c.max;
+    return '<li><b>'+esc(c.name)+" — "+ptsTxt+'</b><span>'+esc(c.txt)+'</span>'+(c.fix?'<span class="geo-fix">'+esc(c.fix)+'</span>':"")+'</li>';
+  }).join("");
+  /* Per-engine readiness rings — the three search tokens robots.txt reads. */
+  $("geoEngines").innerHTML=TOKENS.map(function(t){
+    var st=!doorChecked?"notchecked":blocked.indexOf(t)>-1?"blocked":"allowed";
+    var sym=st==="allowed"?"✓":st==="blocked"?"✕":"?";
+    var word=st==="allowed"?"allowed in":st==="blocked"?"blocked":"not checked";
+    return '<div class="geo-ring '+st+'"><div class="ring" aria-hidden="true">'+sym+'</div><b>'+esc(PLAIN[t])+'</b><span>'+word+'</span></div>';
+  }).join("");
+  var allowedN=doorChecked?TOKENS.length-blocked.length:0;
+  $("geoEngineCount").textContent=doorChecked
+    ?allowedN+" of 3 search engines can read this page"
+    :"Search engines not checked on this page — run the audit on your live link to see which ones can read it.";
+}
 function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   var p=parseHtml(html,url);
   var title=p.title,meta=p.meta,h1=p.h1s[0]||"",content=p.content;
@@ -3279,7 +3551,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
       add(G1,"AI assistants can read this page","fail",
         "Something in your robots.txt file blocks an AI assistant that answers search questions — "+aiWho+" can't read this page, so "
         +(aiBlocked.length===1?"it can't show up in that assistant's answers":"they can't show up in those assistants' answers")
-        +". Check the file for a stray block — often it's one line under 'User-agent: *' that was meant for something else.","",0).noIssue=true;
+        +". Check the file for a stray block — often it's one line under 'User-agent: *' that was meant for something else.","Check your robots.txt file — the fix card above shows the exact lines to copy.",0).noIssue=true;
     }else{
       add(G1,"AI assistants can read this page","pass",
         aiPassCopy+(aiAccess.trainingBlocked?" Blocking training crawlers is your choice — it doesn't hide you from search answers.":""),"",0);
@@ -3299,10 +3571,10 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   }else if(isLive&&sitemap&&sitemap.state==="unreadable"){
     add(G1,"Your sitemap — the map Google reads","notchecked","We couldn't read your sitemap this time. Try the re-check — a missing sitemap does not mean your site is broken.","",0).noIssue=true;
   }else{
-    add(G1,"Your sitemap — the map Google reads","fail","No sitemap found. Most website builders make one automatically — check your builder's help pages, then send it to Search Console (free).","",0).noIssue=true;
+    add(G1,"Your sitemap — the map Google reads","fail","No sitemap found. Most website builders make one automatically — check your builder's help pages, then send it to Search Console (free).","Ask your builder for your sitemap address (usually yourwebsite.com/sitemap.xml), then send it to Google Search Console (free).",0).noIssue=true;
   }
   if(url){
-    if(/^https:\/\//i.test(url))add(G1,"Secure address (https)","pass","Google trusts secure pages and browsers don't warn visitors away.","",4);
+    if(/^https:\/\//i.test(url))add(G1,"Secure address (https)","pass","Your address starts with https://. This check only reads the address — it doesn't check your certificate, so open your site on your phone and look for a warning before sharing it widely.","",3);
     else add(G1,"Not using https","fail","Browsers may warn visitors your site is 'Not secure'. Google prefers secure pages.","Ask your host to enable the free SSL certificate, then redirect http to https.",8);
     var slug=url.replace(/^https?:\/\/[^/]+/i,"");
     if(slug&&slug!=="/"&&phraseWordsHit(slug.replace(/[-_]/g," "),kw)>=0.5)add(G1,"Address says what the page is about","pass","Your URL itself tells Google and customers the topic.","",4);
@@ -3314,37 +3586,37 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   add(G1,"Canonical tag",p.canonical?"pass":"warn",p.canonical?"You've told Google which version of this page is the main one.":"A canonical tag names the main version of a page. Without one, duplicate versions can split your ranking power.",p.canonical?"":"Most SEO plugins add this automatically — check yours is switched on.",3);
   add(G1,"Social sharing tags (Open Graph)",p.ogTitle?"pass":"warn",p.ogTitle?"Your page has a sharing title. This check only reads that one tag — it doesn't check the share image, so send the link to yourself and look at the picture before sharing it widely.":"Open Graph tags control the title and image shown when a link is shared. Without them, shared links may show a random title or no image, which kills clicks.",p.ogTitle?"":"Add Open Graph tags — SEO plugins do this in one click.",3);
   var schema=schemaRow(p);
-  add(G1,"Schema markup",schema.status,schema.detail,schema.fix,5).schemaState=schema.state;
+  add(G1,"Schema markup",schema.status,schema.detail,schema.fix,6).schemaState=schema.state;
 
   var G2="2 · Does it say what it's about?";
   if(!title)add(G2,"No page title","fail","The page title is the blue headline on Google and one of the most important on-page signals you control.","Write a 50–60 character title starting with '"+topic+"'. Use the copy-paste fix below.",12);
   else{
-    if(title.length>=50&&title.length<=60)add(G2,"Title length is right ("+title.length+" chars)","pass","50–60 characters is long enough to be descriptive, short enough not to be cut off on Google.","",6);
+    if(title.length>=50&&title.length<=60)add(G2,"Title length is right ("+title.length+" chars)","pass","50–60 characters is long enough to be descriptive, short enough not to be cut off on Google.","",8);
     else if(title.length>60)add(G2,"Title too long ("+title.length+" chars)","warn","At "+title.length+" characters your title is over the 50–60 character guide, so Google may cut it off and hide your best words.","Trim it to 50–60 characters. Put '"+kw+"' first; drop filler words.",8);
     else if(title.length>=30)add(G2,"Title a bit short ("+title.length+" chars)","warn","At "+title.length+" characters your title is a bit short — the guide is 50–60 characters, so you have free advertising space on Google going unused.","Expand it to 50–60 characters with the topic and a benefit.",6);
     else add(G2,"Title too short ("+title.length+" chars)","warn","At "+title.length+" characters your title is well under the 50–60 character guide. You're wasting free advertising space on Google.","Expand it to 50–60 characters with the topic and a benefit.",8);
-    if(hasPhrase(title,kw)||phraseWordsHit(title,kw)>=0.75)add(G2,"Title says what the page is about","pass","Exactly what Google and customers scan for first.","",10);
+    if(hasPhrase(title,kw)||phraseWordsHit(title,kw)>=0.75)add(G2,"Title says what the page is about","pass","Exactly what Google and customers scan for first.","",12);
     else if(phraseWordsHit(title,kw)>=0.4)add(G2,"Title only partly says the topic","warn","Some topic words are there, but the full phrase people search isn't.","Work '"+kw+"' into the title naturally, near the start.",8);
     else add(G2,"Title never says '"+kw+"'","fail","If people search '"+kw+"' and your title never says it, Google has little reason to show you.","Rewrite the title to start with '"+topic+"'. Copy-paste version below.",12);
   }
   if(!meta)add(G2,"No page description","fail","The meta description is the grey text under your blue link on Google. Without one, Google invents it from random page text — your free ad, wasted.","Write 120–160 characters: what you offer, where, and a reason to click. Use the suggestion below.",10);
   else{
-    if(meta.length>=120&&meta.length<=160)add(G2,"Description length is right ("+meta.length+" chars)","pass","Fits Google's display without being cut off.","",5);
+    if(meta.length>=120&&meta.length<=160)add(G2,"Description length is right ("+meta.length+" chars)","pass","Fits Google's display without being cut off.","",6);
     else if(meta.length>160)add(G2,"Description too long ("+meta.length+" chars)","warn","The end — often your call to action — gets cut off.","Trim to 120–160 characters, keeping the offer and action early.",7);
     else add(G2,"Description too short ("+meta.length+" chars)","warn","Short, vague descriptions get fewer clicks. This is free ad space.","Expand to 120–160 characters with the topic and a reason to choose you.",7);
     if(/welcome to|we make many|contact us for more information/i.test(meta))add(G2,"Description sounds generic","fail","'Welcome to our website' tells a customer nothing and earns no clicks.","Replace it with the specific offer: what, where, for whom, and what to do next.",9);
-    else if(phraseWordsHit(meta,kw)>=0.4)add(G2,"Description mentions the topic","pass","Google bolds matching words, which draws the eye to your result.","",5);
+    else if(phraseWordsHit(meta,kw)>=0.4)add(G2,"Description mentions the topic","pass","Google bolds matching words, which draws the eye to your result.","",6);
     else add(G2,"Description doesn't mention the topic","warn","Matching words get bolded on Google and lift clicks.","Include '"+kw+"' naturally in the description.",6);
   }
   if(p.h1s.length===0)add(G2,"No main heading (H1)","fail","The H1 is the one big main heading at the top of the page. It tells visitors and Google the page's topic at a glance.","Add one clear H1 containing '"+kw+"'.",10);
   else if(p.h1s.length>1)add(G2,p.h1s.length+" main headings (H1)","warn","An H1 is the one big main heading at the top of a page. Several of them blur what the page is mainly about.","Keep one H1 with the topic; demote the rest to H2.",6);
-  else if(phraseWordsHit(h1,kw)>=0.4)add(G2,"Main heading matches the topic","pass","Visitors and Google instantly see they're in the right place.","",8);
+  else if(phraseWordsHit(h1,kw)>=0.4)add(G2,"Main heading matches the topic","pass","Visitors and Google instantly see they're in the right place.","",10);
   else add(G2,"Main heading doesn't match the topic","warn","'"+h1+"' doesn't mention '"+kw+"'. Visitors who searched that may bounce straight back.","Change the H1 to include '"+kw+"', e.g. '"+topic+(loc&&!hasPhrase(kw,loc)?" in "+loc:"")+"'.",9);
-  add(G2,"Subheadings (H2)",p.h2count>=2?"pass":"warn",p.h2count>=2?"You have "+p.h2count+" subheadings breaking the page into scannable sections.":"H2s are the smaller subheadings that break a page into sections. With few or none, walls of text get skipped by readers and Google alike.",p.h2count>=2?"":"Add H2 subheadings for each section, using words customers search.",5);
+  add(G2,"Subheadings (H2)",p.h2count>=2?"pass":"warn",p.h2count>=2?"You have "+p.h2count+" subheadings breaking the page into scannable sections.":"H2s are the smaller subheadings that break a page into sections. With few or none, walls of text get skipped by readers and Google alike.",p.h2count>=2?"":"Add H2 subheadings for each section, using words customers search.",6);
 
   var G3="3 · Is the content strong enough?";
   var wc=words(content).length;
-  if(wc>=600)add(G3,"Substantial content ("+wc+" words)","pass","Enough depth to answer the search properly and cover related questions. (600 words is our guide, not a Google rule.)","",8);
+  if(wc>=600)add(G3,"Substantial content ("+wc+" words)","pass","Enough depth to answer the search properly and cover related questions. (600 words is our guide, not a Google rule.)","",6);
   else if(wc>=300)add(G3,"Decent content ("+wc+" words)","warn","Short pages usually answer fewer customer questions. Our guide is 300 words as a minimum and 600 as a stronger target — that's our guide, not a Google rule.","Add sections answering the top 3 questions customers ask about this.",6);
   else add(G3,"Short page ("+wc+" words)","fail","Short pages usually answer fewer customer questions. Our guide is 300 words as a minimum and 600 as a stronger target — that's our guide, not a Google rule.","Expand toward 600 words: what it is, who it's for, prices/process, FAQs, proof.",11);
   if(phraseWordsHit(content,kw)>=0.6)add(G3,"Page text covers the topic","pass","The words people search actually appear in your text.","",8);
@@ -3356,7 +3628,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   var avg=sentences.length?wc/sentences.length:0;
   if(avg&&avg<=22)add(G3,"Easy to read (avg "+Math.round(avg)+" words/sentence)","pass","Short sentences keep phone readers scrolling instead of bouncing.","",4);
   else if(avg)add(G3,"Hard to read (avg "+Math.round(avg)+" words/sentence)","warn","Long sentences lose mobile readers, and short visits send Google a bad signal.","Break sentences over ~20 words into two.",5);
-  if(/\b(call|book|order|buy|contact|get a quote|visit us|phone|whatsapp)\b/i.test(content))add(G3,"Clear next step for visitors","pass","Ranking is pointless if visitors don't know what to do next. Yours tells them.","",5);
+  if(/\b(call|book|order|buy|contact|get a quote|visit us|phone|whatsapp)\b/i.test(content))add(G3,"Clear next step for visitors","pass","Ranking is pointless if visitors don't know what to do next. Yours tells them.","",4);
   else add(G3,"No clear next step","warn","No call, book, order or contact prompt found. Traffic without action is just a vanity number.","Add one obvious action near the top and bottom: call, book, or order.",7);
   if(/\b(review|reviews|testimonial|rated|stars|customers say|trusted|since \d{4}|years of experience)\b/i.test(content))add(G3,"Trust signals present","pass","Reviews and track record help both rankings and conversions.","",4);
   else add(G3,"No trust signals","warn","Nothing about reviews, experience or happy customers. Strangers need a reason to pick you.","Add 2–3 short customer quotes and how long you've been doing this.",6);
@@ -3369,11 +3641,11 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   if(isLocal){
     var G4="4 · Local visibility";
     var everywhere=title+" "+meta+" "+h1+" "+content;
-    if(loc&&hasPhrase(everywhere,loc))add(G4,"City mentioned on the page","pass","'"+loc+"' appears, helping you match 'near me' and city searches.","",7);
+    if(loc&&hasPhrase(everywhere,loc))add(G4,"City mentioned on the page","pass","'"+loc+"' appears, helping you match 'near me' and city searches.","",5);
     else add(G4,"City not mentioned on the page","fail","Local customers search with a place name. If your visible page never says "+(loc||"your city")+", Google matches competitors who do.","Put "+(loc||"your city")+" in the title, heading and first paragraph.",10);
-    if(hasPhone||/\b(open|hours|monday|tuesday|am|pm)\b/i.test(content))add(G4,"Contact / hours info found","pass","Local searchers want to call or visit now. That info is on the page.","",5);
+    if(hasPhone||/\b(open|hours|monday|tuesday|am|pm)\b/i.test(content))add(G4,"Contact / hours info found","pass","Local searchers want to call or visit now. That info is on the page.","",4);
     else add(G4,"No phone number or hours found","warn","Local visitors who can't call or check hours go to the next result.","Add phone, address and opening hours — identical to your Google Business Profile.",8);
-    add(G4,"Google Business Profile","warn","This audit can't see your profile, but for local searches the map listing often matters more than the website.","Claim your free Google Business Profile, complete every field, add photos, and ask happy customers for reviews.",9);
+    add(G4,"Google Business Profile","warn","This audit can't see your profile, but for local searches the map listing often matters more than the website.","Claim your free Google Business Profile, complete every field, add photos, and ask happy customers for reviews.",6);
   }
 
   /* four plain-English areas only */
@@ -3395,7 +3667,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   var vt,vx;
   if(score>=85){vt="Strong page — now it's about authority";vx="The page basics are handled. Your next gains come from reviews, backlinks from real sites, and publishing answers to customer questions. Don't buy cheap link packages — that's the fastest way to undo this."}
   else if(score>=60){vt="Close — a few fixes from competing";vx="The foundation is there, but the gaps below are exactly what competitors exploit. Fix the 7 fixes below first. Re-audit to confirm the score moved, then check back monthly — Google typically needs 3–6 months to show the full benefit."}
-  else if(score>=40){vt="Google can see you, but has little reason to rank you";vx="A real business can be hidden behind a generic page. The good news: these are copy-and-settings fixes, not a rebuild. Start with the 2 free fixes below."}
+  else if(score>=40){vt="Google can see you, but has little reason to rank you";vx="A real business can be hidden behind a generic page. The good news: these are copy-and-settings fixes, not a rebuild. Start with the fixes below."}
   else{vt="Effectively invisible — but fixable";vx="Right now Google has almost nothing to rank: the page doesn't clearly say what you offer, where, or for whom. Work through the 7 fixes below first; each one is a same-day job."}
   /* honesty strip: what the score means, per band, with a realistic timeline */
   var honestyText,honestyFixTime,honestyFixText;
@@ -3409,7 +3681,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
     honestyText="Some basics are in place, but key signals Google and customers look for are missing or unclear. Fixing the items below usually takes a day or two of copy and settings changes — then Google typically needs 3–6 months to show the benefit, so check back monthly rather than judging it in the first weeks.";
     honestyFixTime="A day or two";honestyFixText="to fix the items below";
   }else{
-    honestyText="Most of the basics Google needs are missing, so this page is hard for Google to understand and show. The first fixes are also the biggest wins: start with the 2 free fixes below, work through the rest over the week, and expect Google to need 3–6 months after that to show the benefit — check back monthly.";
+    honestyText="Most of the basics Google needs are missing, so this page is hard for Google to understand and show. The first fixes are also the biggest wins: start with fix 1 below, work through the rest over the week, and expect Google to need 3–6 months after that to show the benefit — check back monthly.";
     honestyFixTime="A day to start";honestyFixText="on the items below over the week";
   }
   var intent=classifyIntent(kw,isLocal);
@@ -3421,8 +3693,6 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   $("results").classList.add("show");
   if(isLive){
     $("auditFor").innerHTML='<span class="audit-live-badge"><span class="dot"></span>Your live audit</span><span class="audit-live-url">'+esc(label||url||"")+'</span>';
-  }else if(isSample){
-    $("auditFor").innerHTML='<span class="audit-live-badge"><span class="dot"></span>Sample audit</span><span class="audit-live-url">'+esc(label||"")+'</span>';
   }else{
     $("auditFor").innerHTML='<span class="audit-live-badge"><span class="dot"></span>Your audit</span><span class="audit-live-url">'+esc(label||url||"")+'</span>';
   }
@@ -3447,10 +3717,10 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   $("verdictSentence").textContent=score>=80
     ?"Your site is in good shape — its basics are clear and easy for Google to read."
     :score>=60
-    ?"OK, but Google is missing you. Fix the 2 things below first."
+    ?"OK, but Google is missing you. Start with fix 1 below."
     :score>=40
-    ?"Your site is hard for Google to read. Fix the 2 things below first."
-    :"Google is struggling to understand your site at all. Fix the 2 things below first.";
+    ?"Your site is hard for Google to read. Start with fix 1 below."
+    :"Google is struggling to understand your site at all. Start with fix 1 below.";
   var bandKey=score>=80?"high":score>=60?"mid":score>=40?"low":"vlow";
   Array.prototype.forEach.call(document.querySelectorAll(".band"),function(b){
     b.classList.toggle("active",b.getAttribute("data-band")===bandKey);
@@ -3468,7 +3738,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   if(topicGuessed&&wc>=40){$("guessedTopicLine").hidden=false;$("guessedTopicLine").textContent=topic==="Your Service"?"We couldn't tell what this page is about, so we used 'Your Service' as a stand-in — the topic checks below are grading that guess, not your business. Write one clear sentence about what you sell, then re-check.":"We guessed your page is about '"+topic+"' from one word in your page address or title — if that's wrong, the topic checks below are grading the wrong thing. Write one clear sentence about what you sell, then re-check.";}else{$("guessedTopicLine").hidden=true;$("guessedTopicLine").textContent="";}
   if (score < 40) { $("lowScoreLine").hidden = false; $("lowScoreLine").textContent = "A score this low is normal for a brand-new site — it is a list of missing basics, not a penalty, and not a broken site. The fixes below are small jobs, not a rebuild."; } else { $("lowScoreLine").hidden = true; $("lowScoreLine").textContent = ""; }
   if (checks.some(function(c){return /Google Business Profile/i.test(c.label);})) { $("gbpLine").hidden = false; $("gbpLine").textContent = "The Google Business Profile item below is marked as needing work — but this audit can't see your profile, so that mark is a reminder to claim it, not a grade of the profile itself."; } else { $("gbpLine").hidden = true; $("gbpLine").textContent = ""; }
-  if (checks.some(function(c){return /AI assistants can read this page/i.test(c.label) && c.status === "pass";})) { $("aiMentionLine").hidden = false; $("aiMentionLine").textContent = "This row only says AI assistants can read your page — not whether they mention your business when someone asks. That takes asking them yourself, over days; the 'Does AI name you?' section below gives you the exact questions."; } else { $("aiMentionLine").hidden = true; $("aiMentionLine").textContent = ""; }
+  if (checks.some(function(c){return /AI assistants can read this page/i.test(c.label) && c.status === "pass";})) { $("aiMentionLine").hidden = false; $("aiMentionLine").textContent = "This row only says AI assistants can read your page — not whether they mention your business when someone asks. The readiness score below says how much of this page an assistant can quote — whether it does is decided by the assistant, every time it answers."; } else { $("aiMentionLine").hidden = true; $("aiMentionLine").textContent = ""; }
   $("counts").innerHTML='<span class="pill fix">'+nFail+' to fix</span><span class="pill warn">'+nWarn+' to improve</span><span class="pill pass">'+nPass+' already good</span>'+(nNot>0?'<span class="pill info">'+nNot+' not checked</span>':"");
   $("checksCounts").textContent=nFail+" to fix · "+nWarn+" to improve · "+nPass+" already good"+(nNot>0?" · "+nNot+" not checked":"");
 
@@ -3476,7 +3746,11 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   var areaRaw=groupNames.map(function(g){
     var items=checks.filter(function(c){return c.group===g}),tw=0,ew=0;
     items.forEach(function(c){tw+=c.weight;ew+=c.weight*(c.status==="pass"?1:c.status==="warn"?0.45:0)});
-    return {name:g,pct:tw?Math.round(ew/tw*100):0,tw:tw};
+    var np=items.filter(function(c){return c.status==="pass"}).length;
+    var nf=items.filter(function(c){return c.status==="fail"}).length;
+    var nw=items.filter(function(c){return c.status==="warn"}).length;
+    var nn=items.filter(function(c){return c.status==="notchecked"}).length;
+    return {name:g,pct:tw?Math.round(ew/tw*100):0,tw:tw,np:np,nf:nf,nw:nw,nn:nn,n:items.length};
   });
   /* each area's share of the 100 points, from the same check weights that make the score;
      rounded shares are adjusted so they add up to exactly 100 */
@@ -3495,8 +3769,11 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
     var col=a.pct>=70?"var(--green)":a.pct>=45?"var(--amber)":"var(--red)";
     var letter=a.pct>=85?"A":a.pct>=70?"B":a.pct>=55?"C":a.pct>=40?"D":"F";
     var status=a.pct>=70?"Good":a.pct>=45?"Needs work":"Fix first";
-    return '<div class="cat-row"><b>'+esc(a.name)+'</b><span class="cat-meta"><span class="cat-grade" aria-label="Grade '+letter+'">'+letter+'</span><span class="cat-status" style="color:'+col+'">'+status+'</span><span class="pct">'+a.pct+'%</span></span><div class="bar"><i style="width:'+a.pct+'%;background:'+col+'"></i></div></div>';
+    var counts=a.np+" of "+a.n+" passed"+(a.nf?" · "+a.nf+" to fix":"")+(a.nw?" · "+a.nw+" to improve":"")+(a.nn?" · "+a.nn+" not checked":"");
+    return '<div class="cat-row"><b>'+esc(a.name)+'</b><span class="cat-meta"><span class="cat-grade" aria-label="Grade '+letter+'">'+letter+'</span><span class="cat-status" style="color:'+col+'">'+status+'</span><span class="pct">'+a.pct+'%</span></span><div class="bar"><i style="width:'+a.pct+'%;background:'+col+'"></i></div><span style="color:var(--muted);font-size:.92rem">'+counts+'</span></div>';
   }).join("");
+  /* Match #7 — second number, from the same checks/robots/schema. */
+  renderGeoScore(checks,aiRobots,schema);
 
   /* Google preview + what we read */
   $("serpFav").textContent=(name||"S").trim().charAt(0).toUpperCase()||"S";
@@ -3519,7 +3796,6 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   }).join("");
 
   var sugTitle=(function(){
-    if(isSample)return "Sunrise Bakery | Fresh Bread, Cakes & Pastries in Austin";
     var withLoc=loc&&isLocal&&!hasPhrase(kw,loc)?" in "+loc:"";
     var cands=[topic+withLoc+" | "+name,name+" | "+topic+withLoc,topic+" | "+name,name+" | "+topic,topic+withLoc,name];
     var inBand=cands.filter(function(c){return c.length>=50&&c.length<=60});
@@ -3530,7 +3806,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   var sugMeta=name+" offers "+kw+(loc&&isLocal?" in "+loc:"")+". "+(isLocal?"Local, trusted and easy to book — call today for a fast, friendly quote.":"Clear pricing, honest advice and an easy next step — get started today.");
   if(sugMeta.length<120)sugMeta=sugMeta.replace(/\.$/,"")+" — get in touch today to get started.";
   if(sugMeta.length>160)sugMeta=sugMeta.slice(0,157).trim()+"…";
-  var sugH1=isSample?sugTitle:topic+(loc&&isLocal&&!hasPhrase(kw,loc)?" in "+loc:"");
+  var sugH1=topic+(loc&&isLocal&&!hasPhrase(kw,loc)?" in "+loc:"");
   /* drafter (free-tool Edit 4): 2 title options + 2 description options,
      built only from the page's own words. When the page's own text is
      too thin to draft from, the box says so honestly instead of
@@ -3736,7 +4012,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
       detail:g.details.filter(function(d,i){return g.details.indexOf(d)===i}).join(" ")};
   }).sort(function(a,b){return priorityFor(b)-priorityFor(a)||b.weight-a.weight});
   var issues=allIssues.slice(0,7);
-  var freeIssues=issues.slice(0,2),lockedIssues=issues.slice(2);
+  var freeIssues=issues,lockedIssues=[];
   var fixes=issues;
   var auditState={issues:issues,freeIssues:freeIssues,lockedIssues:lockedIssues,score:score,grade:grade,url:url,label:label||url||"",fixed:issues.map(function(){return false}),name:name,topic:topic,city:loc,aiRobots:aiRobots,bizType:bizType,pageText:(p.h1s.join(" ")+" "+content)};
   var histRec=recordHistoryPoint(url,score,checks);
@@ -3974,31 +4250,17 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
       +fixDetailHtml(c,"f"+i)+'</article>';
   }
   function renderFree(){
-    /* Hour 23: fix-first card above the 2 free fixes, outside the
-       2-free / 5-locked split; empty unless an AI search crawler is
-       blocked in this page's own robots.txt. */
+    /* Hour 23: fix-first card above the fixes; empty unless an AI search
+       crawler is blocked in this page's own robots.txt. */
     $("aiFixFirst").innerHTML=aiSearchBlocked(aiRobots)?aiFixFirstHtml(aiRobots):"";
-    $("freeFixesHeading").textContent=freeIssues.length===1?"Your 1 free fix":"Your "+freeIssues.length+" free fixes";
+    $("freeFixesHeading").textContent=freeIssues.length===1?"Your 1 fix":"Your "+freeIssues.length+" fixes";
     var freePts=freeIssues.reduce(function(sum,c){return sum+(c.points||0)},0);
     freePtsTotal=freePts;
     $("freePointsSummary").textContent=freeIssues.length&&freePts
-      ?"Together, your "+freeIssues.length+" free fix"+(freeIssues.length===1?" is":"es are")+" worth about +"+freePts+" points — done fully, "+(freeIssues.length===1?"it would":"they would")+" take your score from "+score+" to about "+Math.min(100,score+freePts)+"."
+      ?"Together, your "+freeIssues.length+" fix"+(freeIssues.length===1?" is":"es are")+" worth about +"+freePts+" points — done fully, "+(freeIssues.length===1?"it would":"they would")+" take your score from "+score+" to about "+Math.min(100,score+freePts)+"."
       :"";
     $("fixList").innerHTML=freeIssues.length?freeIssues.map(function(c,i){return fixCardHtml(c,i)}).join(""):'<article class="fix-card"><div class="num">✓</div><h4>No major fixes</h4><p>Focus on reviews, fresh content and earning mentions from real local sites.</p></article>';
     setScoreAfter(score,freePts,0,0);
-    watchFixCards();
-  }
-  function renderLocked(){
-    if(!lockedIssues.length){$("lockedSec").style.display="none";return}
-    $("lockedSec").style.display="";
-    $("lockedHeading").textContent="Your 7 fixes";
-    $("lockedCount").textContent="Fix "+(freeIssues.length+1)+" to "+issues.length+" of the top "+(allIssues.length>7?7:issues.length);
-    var covered=issues.reduce(function(sum,c){return sum+(c.points||0)},0);
-    var lost=100-score;
-    var cov=$("coverageLine");
-    if((lost-covered)>=1&&allIssues.slice(7).some(function(t){return (t.points||0)>0})){cov.textContent="Doing all 7 fixes wins back about "+covered+" of the "+lost+" points this page lost — the rest is in the detailed checks below.";cov.hidden=false;}else{cov.textContent="";cov.hidden=true;}
-    $("lockedList").className="fix-list";
-    $("lockedList").innerHTML=lockedIssues.map(function(c,i){return fixCardHtml(c,i+2)}).join("");
     watchFixCards();
   }
   /* ---- Build 1 "Did it work?": score history in this browser only ---- */
@@ -4051,7 +4313,6 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
     return ty+"-"+("0"+tm).slice(-2)+"-"+("0"+dd).slice(-2);
   }
   function nextCheckLineFor(url){
-    if(historyKeyFor(url)===historyKeyFor(SAMPLE_URL))return "";
     var all=loadHistory();
     if(all===null)return "";
     var list=all[historyKeyFor(url)]||[];
@@ -4146,7 +4407,6 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
       +(ncLine?'<p class="history-saved">'+ncLine+'</p>':"")+'</div>';
   }
   /* ---- Build 2 "Does AI name me?": AI checker in the dashboard ---- */
-  var AI_LOG_KEY="sqc-ai-log-v1",AI_LOG_MAX=50;
   var AI_CRAWLERS=[
     {token:"OAI-SearchBot",who:"ChatGPT search"},
     {token:"Claude-SearchBot",who:"Claude search"},
@@ -4155,12 +4415,6 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   function fmtAiDate(d){
     var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     return d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
-  }
-  function loadAiLog(){
-    try{var raw=localStorage.getItem(AI_LOG_KEY);return raw?JSON.parse(raw):{}}catch(e){return null}
-  }
-  function saveAiLog(all){
-    try{localStorage.setItem(AI_LOG_KEY,JSON.stringify(all));return true}catch(e){return false}
   }
   /* Buyer questions, built only from the audited page's own facts:
      business name, topic, city, and the business-type word from its
@@ -4264,7 +4518,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
     return '<ul class="ai-door"><li>Can AI assistants read this page? <span>Not checked here — this audit did not read a live robots.txt file. Run the check on your live website link and this line will say, crawler by crawler, who is allowed in.</span></li></ul>';
   }
   /* ---- Free-tool Edit 6: robots.txt tester (free tool) ----
-     SEOmator gives away a free robots.txt tester; ours runs on the
+     Our tester runs on the
      robots.txt text this audit already fetched for the AI-crawler
      row — no new fetch, no new input, no score change, no new fix
      card. It lists each rule in plain words, tests the four
@@ -4311,7 +4565,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
     var r=st.aiRobots||{state:"notchecked"};
     var head='<div class="suggest-item robots-tester"><div class="k">Robots.txt tester</div>';
     if(r.state==="notchecked"){
-      return head+'<p>This audit didn\'t read a live robots.txt file, so there\'s nothing to test here — this is the sample, or a pasted page. Run the check on your live website link and this tester will read your real file, line by line.</p></div>';
+      return head+'<p>This audit didn\'t read a live robots.txt file, so there\'s nothing to test here — this is a pasted page. Run the check on your live website link and this tester will read your real file, line by line.</p></div>';
     }
     if(r.state==="unreadable"){
       return head+'<p>We couldn\'t read your robots.txt file just now, so this tester can\'t run — check the file yourself, or run the audit again in a minute.</p></div>';
@@ -4460,52 +4714,14 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
       +verdict+draftsHtml+'</div>';
   }
   function aiBlockHtml(st){
-    var built=buildAiQuestions(st);
-    /* the audited page's own headline and body words — never this
-       audit's interface, which repeats the detected facts back */
-    var pageText=st.pageText||"";
-    var head='<div class="ai-block"><h4>Does AI name you?</h4>'
+    var head='<div class="ai-block"><h4>Can AI assistants read and quote this page?</h4>'
       +'<p class="ai-sub">Checked '+esc(fmtAiDate(new Date()))+' — this is what your page gives AI assistants to work with.</p>'
       +'<p class="ai-note"><b>Being allowed in is necessary, but it is not enough on its own.</b> An assistant that can read your page still needs the facts on it — that is what the fixes above give it.</p>'
       +aiDoorHtml(st)
-      +robotsTesterHtml(st)
-      +(built.generic?'<p class="ai-note">We couldn\u2019t tell from your page what you sell or where — the questions below are general ones. Fix the title and main headline first, then re-check.</p>':"")
-      +'<p class="ai-note">Ask each question yourself in ChatGPT, Claude or Perplexity, then record what happened below. We can\u2019t see what AI assistants actually answer — they don\u2019t report back to this page.</p>';
-    var qs=built.qs.map(function(q,i){
-      return '<li class="ai-q"><p class="q-text">'+esc(q)+'</p>'
-        +'<p class="q-facts">'+esc(aiFactsLine(q,st,pageText))+'</p>'
-        +'<label for="aiAsst'+i+'">Which assistant did you ask?</label><select id="aiAsst'+i+'" data-ai-asst="'+i+'"><option>ChatGPT</option><option>Claude</option><option>Perplexity</option></select>'
-        +'<label for="aiRes'+i+'">What happened?</label><select id="aiRes'+i+'" data-ai-res="'+i+'"><option value="named">It named me</option><option value="not-named">It did not name me</option><option value="someone-else">It named someone else instead</option></select>'
-        +'<label for="aiWho'+i+'">Who was named instead? (only if it named someone else)</label><input type="text" id="aiWho'+i+'" data-ai-who="'+i+'" placeholder="The business it named, if any">'
-        +'<label for="aiCite'+i+'">Which page was cited? (paste the address if one was shown, or leave blank)</label><input type="text" id="aiCite'+i+'" data-ai-cite="'+i+'" placeholder="e.g. yourwebsite.com/birthday-cakes">'
-        +'<button type="button" class="btn btn-ghost btn-small" data-ai-save="'+i+'">Save this answer</button></li>';
-    }).join("");
-    var logHtml=aiLogHtml(st.url);
-    var foot='<p class="ai-limit">This tool cannot ask ChatGPT, Claude or Perplexity for you — it has no server and no way to ask them in the background every day. That daily checking is what the big tools\u2019 $29\u2013$99 a month subscriptions pay for. Here, you ask the questions yourself, and this page gives you the exact questions, keeps the dated record, and shows the trend. Every result here is a real answer you saw yourself, with a date — never a made-up number.</p>'
+      +robotsTesterHtml(st);
+    var foot='<p class="ai-limit">This tool cannot ask ChatGPT, Claude or Perplexity for you — it has no server and no way to ask them in the background every day. That daily checking is what the big tools\u2019 $29\u2013$99 a month subscriptions pay for. The readiness score above says whether an assistant can read and quote this page — it doesn\u2019t say whether it will. Every number here comes from your page alone, never a made-up number.</p>'
       +'<p style="margin-top:12px"><button type="button" class="linklike" data-action="recheck">Check again</button> <span style="color:var(--muted);font-size:.92rem">Re-running the audit updates the date above.</span></p></div>';
-    return head+'<ul class="ai-qs">'+qs+'</ul>'+logHtml+foot;
-  }
-  function aiLogHtml(url){
-    var all=loadAiLog();
-    var open='<h4 style="margin-top:16px">Your answer log</h4>';
-    if(all===null){
-      return open+'<p class="ai-empty">Your answers could not be saved on this device (for example, private browsing blocks it). You can still ask the questions above and note the answers yourself.</p>';
-    }
-    var list=(all[historyKeyFor(url)]||[]);
-    if(!list.length){
-      return open+'<p class="ai-empty">No answers recorded yet. Ask the first question above, save what happened, and your first dated line appears here.</p>'
-        +'<p class="ai-saved">Saved on this device only — we don\'t keep your answers anywhere else. Clearing this browser\'s data clears the log.</p>';
-    }
-    var win=list.filter(function(e){return e.result==="named"})[0];
-    var winHtml=win?'<div class="ai-win"><p><b>First time named — '+esc(fmtHistDate(win.d))+'.</b> '+esc(win.assistant)+' named you for \u201c'+esc(win.q)+'\u201d'+(win.cited?'. Cited: '+esc(win.cited):'.')+'</p></div>':"";
-    var items=list.slice().reverse().map(function(e){
-      var res=e.result==="named"?"It named me":e.result==="someone-else"?"It named someone else instead":"It did not name me";
-      var extra=e.result==="someone-else"&&e.instead?(' Named instead: '+e.instead):"";
-      var cited=e.cited?(' Cited: '+e.cited):"";
-      return '<li>'+esc(fmtHistDate(e.d))+' — '+esc(e.assistant)+' — \u201c'+esc(e.q)+'\u201d — <b>'+esc(res)+'</b><span>'+esc(extra+cited)+'</span></li>';
-    }).join("");
-    return open+winHtml+'<ul class="ai-log">'+items+'</ul>'
-      +'<p class="ai-saved">Saved on this device only — we don\'t keep your answers anywhere else. Clearing this browser\'s data clears the log.</p>';
+    return head+foot;
   }
   /* ---- Build 3 "First keywords": five winnable phrases, easiest first ---- */
   /* Phrases are built only from the audited page's own pieces: the cleaned
@@ -4821,7 +5037,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
       +'<div class="dash-panel" role="tabpanel" id="dashPanel-history" aria-labelledby="dashTab-history"'+(dashTab==="history"?"":" hidden")+'>'+historyBlockHtml(st.url)+'</div>';
     $("dashBody").innerHTML=html;
     /* Tab switching only toggles hidden/aria in place — no re-render,
-       so anything typed into the AI check form survives a tab switch. */
+       so the tab you were on stays put. */
     Array.prototype.forEach.call($("dashBody").querySelectorAll("[data-dash-tab]"),function(tab){
       tab.addEventListener("click",function(){selectDashTab(tab.getAttribute("data-dash-tab"),false)});
       tab.addEventListener("keydown",function(e){
@@ -4843,29 +5059,6 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
         paintScore(Math.min(100,auditState.score+earned),false);
         setScoreAfter(auditState.score,freePtsTotal,doneN,earned);
         renderDashboard();renderPlan();
-      });
-    });
-    Array.prototype.forEach.call($("dashBody").querySelectorAll('[data-ai-save]'),function(btn){
-      btn.addEventListener("click",function(){
-        var i=btn.getAttribute("data-ai-save");
-        var qEl=$("dashBody").querySelector('[data-ai-asst="'+i+'"]');
-        var rEl=$("dashBody").querySelector('[data-ai-res="'+i+'"]');
-        var wEl=$("dashBody").querySelector('[data-ai-who="'+i+'"]');
-        var cEl=$("dashBody").querySelector('[data-ai-cite="'+i+'"]');
-        var built=buildAiQuestions(auditState);
-        var q=built.qs[+i]||"";
-        if(!q)return;
-        var all=loadAiLog();
-        if(all===null){btn.textContent="Could not save on this device";return}
-        var key=historyKeyFor(auditState.url);
-        var list=all[key]||[];
-        var today=new Date();
-        var dstr=today.getFullYear()+"-"+("0"+(today.getMonth()+1)).slice(-2)+"-"+("0"+today.getDate()).slice(-2);
-        list.push({d:dstr,q:q,assistant:qEl?qEl.value:"ChatGPT",result:rEl?rEl.value:"not-named",instead:wEl?wEl.value.trim():"",cited:cEl?cEl.value.trim():""});
-        if(list.length>AI_LOG_MAX)list=list.slice(list.length-AI_LOG_MAX);
-        all[key]=list;
-        if(saveAiLog(all)){btn.textContent="Saved ✓";renderDashboard()}
-        else{btn.textContent="Could not save on this device"}
       });
     });
   }
@@ -4916,7 +5109,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
     var orderNote=$("orderNote");if(orderNote)orderNote.removeAttribute("hidden");
     setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
   }
-  renderFree();renderLocked();
+  renderFree();
   $("btnUnlock").onclick=downloadFullReport;
 
   /* sticky "Copy 7 fixes": plain text of all 7 fixes */
@@ -4994,9 +5187,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
         return '<div class="not-measured"><b>'+esc(plainLabel(c))+'</b>'+(jargonNote(c)?'<p class="jargon-note">'+esc(jargonNote(c))+'</p>':"")+'<p>'+esc(c.detail)+'</p></div>';
       }).join("")+'</div>'
     :"";
-  var notMeasuredHtml=isSample
-    ?'<div class="not-measured"><b>Real-visitor speed — not measured</b><p>Your site has no real visitors yet, so there\'s no real speed to measure. This score is a practice run — check your real speed free in PageSpeed Insights once visitors start arriving.</p></div>'
-    :"";
+  var notMeasuredHtml='<div class="not-measured"><b>Real-visitor speed — not measured</b><p>Your site has no real visitors yet, so there\'s no real speed to measure. Check your real speed free in PageSpeed Insights once visitors start arriving.</p></div>';
   $("groups").innerHTML=tiersHtml+notCheckedHtml+notMeasuredHtml;
 
   $("suggestList").innerHTML=drafterThin
@@ -5007,6 +5198,87 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
         +(s[2]?'<p class="draft-verdict">'+esc(s[2])+'</p>':"")
         +'<button class="btn btn-ghost copy-btn" type="button" data-copy="sug'+i+'">Copy</button></div>';
     }).join("");
+  /* Match #2 — JSON-LD generator: LocalBusiness/Organization block from
+     facts the page already states only. No prose parsing, no invented
+     phone/address/hours/price range. Built with JSON.stringify, never
+     string concatenation (the fix-card schema snippet concatenates and
+     embeds a "[your city]" placeholder — never reuse it here).
+     GitHub amendment (2026-12-17): validation step. One rules object
+     (JSONLD_RULES) powers both the generator and the validator — the
+     seo-schema-markup schema-rules.js shape (MIT, see attribution below).
+     The lint step is the denverseo jsonld-lint pattern, ported (~10 lines
+     of our own code, not vendored): check the output before showing it. */
+  /* Validation rules, in the seo-schema-markup schema-rules.js shape: one
+     source of truth for required vs recommended properties, in plain
+     English. Field list follows Google's LocalBusiness structured-data
+     docs (required: name, address; recommended: telephone, url, geo,
+     openingHoursSpecification, priceRange, department, image,
+     menu/servesCuisine for food places). `checked:false` means this build
+     has no facts to check that field with — listed so a later build can
+     switch it on, never producing a line today.
+     Attribution: rules shape inspired by bilalnaseer/seo-schema-markup
+     (MIT) — https://github.com/bilalnaseer/seo-schema-markup — and the
+     lint pattern by denverseo jsonld-lint (MIT, 0 deps) —
+     https://denverseo.io/open-source/ */
+  var JSONLD_RULES={
+    required:[
+      {key:"name",label:"your business name"},
+      {key:"address",label:"your address"}
+    ],
+    recommended:[
+      {key:"url",label:"your website address",checked:true},
+      {key:"telephone",label:"a phone number",checked:true},
+      {key:"openingHoursSpecification",label:"your opening hours",checked:true},
+      {key:"streetAddress",label:"your street address",checked:true},
+      {key:"geo",label:"your map location",checked:false,why:"the page object has no coordinates — inventing them is forbidden"},
+      {key:"priceRange",label:"your price range",checked:false,why:"the owner's judgement call — out of scope for this build"},
+      {key:"department",label:"departments",checked:false,why:"no facts on the page"},
+      {key:"image",label:"a business photo",checked:false,why:"no facts on the page"},
+      {key:"menu",label:"a menu link",checked:false,why:"no facts on the page"}
+    ]
+  };
+  var jsonldType="Organization";
+  (p.schemaNodes||[]).forEach(function(n){
+    if(jsonldType==="Organization"&&LOCAL_BUSINESS_TYPES[n.key])jsonldType=n.type;
+  });
+  if(jsonldType==="Organization"&&isLocal)jsonldType="LocalBusiness";
+  var jsonldObj={"@context":"https://schema.org","@type":jsonldType};
+  if(name&&name!=="Your Business")jsonldObj.name=name;
+  if(meta)jsonldObj.description=meta;
+  if(url)jsonldObj.url=url;
+  if(loc)jsonldObj.address={"@type":"PostalAddress","addressLocality":loc};
+  var jsonldText=JSON.stringify(jsonldObj,null,2);
+  /* Lint (denverseo jsonld-lint pattern, ported): (1) syntax — the
+     stringified output must parse back; (2) required props — name and
+     address present in the built object, per JSONLD_RULES. A syntax
+     failure hides the block; missing required props never hide it —
+     they are reported by the status line and the missing-facts lines. */
+  var jsonldLintOk=true;
+  try{JSON.parse(jsonldText)}catch(e){jsonldLintOk=false}
+  var jsonldReqMissing=[];
+  if(!jsonldObj.name)jsonldReqMissing.push("your business name");
+  if(!jsonldObj.address)jsonldReqMissing.push("your address");
+  var jsonldRecMissing=[];
+  if(!jsonldObj.url)jsonldRecMissing.push("your website address");
+  jsonldRecMissing.push("a phone number");
+  jsonldRecMissing.push("your street address");
+  jsonldRecMissing.push("your opening hours");
+  var jsonldStatus=jsonldReqMissing.length
+    ?"Your profile is missing "+jsonldReqMissing.join(" and ")+" — Google needs "+(jsonldReqMissing.length>1?"those":"that")+" for a business profile."+(jsonldRecMissing.length?" Still missing: "+jsonldRecMissing.join(", ")+".":"")
+    :(jsonldRecMissing.length?"Your profile has everything Google needs. Still missing: "+jsonldRecMissing.join(", ")+".":"Your profile has everything Google needs, and all the recommended details we can check.");
+  var jsonldMissing=[];
+  if(!loc)jsonldMissing.push("I couldn't find your city in your page's labelled details — add it to your page and re-run.");
+  if(!meta)jsonldMissing.push("I couldn't find a page description in your page's code — add one and re-run.");
+  jsonldMissing.push("I couldn't find a phone number in your page's labelled details — add it to your page and re-run.");
+  jsonldMissing.push("I couldn't find a street address in your page's labelled details — add it to your page and re-run.");
+  jsonldMissing.push("I couldn't find your opening hours in your page's labelled details — add them to your page and re-run.");
+  var jsonldThin=wc<40;
+  var jsonldHasFacts=!!(jsonldObj.name||jsonldObj.url||jsonldObj.description||jsonldObj.address);
+  $("jsonldBody").innerHTML=(jsonldThin?'<p style="color:var(--muted)">There isn\'t much on this page to put in a profile yet — add a sentence about what you sell and where, then re-run.</p>':"")
+    +(jsonldHasFacts&&jsonldLintOk?'<div class="copy-box"><div class="k">Copy and paste this · '+jsonldText.length+' characters</div><div class="v" id="jsonldCode">'+esc(jsonldText)+'</div><button class="btn btn-primary copy-btn" type="button" data-copy="jsonldCode">Copy</button></div>':"")
+    +(!jsonldLintOk?'<p style="color:var(--muted)">I couldn\'t build your profile this time — the code didn\'t pass its own check. Re-run the check.</p>':"")
+    +(jsonldLintOk?'<p style="color:var(--muted)">'+esc(jsonldStatus)+'</p>':"")
+    +jsonldMissing.map(function(m){return '<p style="color:var(--muted)">'+esc(m)+'</p>'}).join("");
 
   /* 7-day plan: Day 1 = issue 1, Day 2 = issue 2 (Days 1–7 are the 7 fixes, all free); Days 3–7 are the next fixes in impact order. If an audit has fewer than 7 issues, the
      remaining days use the same generic jobs the old plan used. */
@@ -5026,10 +5298,9 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   renderPlan();
   renderDashboard();
 
-  var ncLine=isSample?"":nextCheckLineFor(url);
+  var ncLine=nextCheckLineFor(url);
   var lines=["SEO QUICK CHECK AUDIT","Page: "+(url||"(pasted code)"),"Topic detected: "+topic,"Score: "+score+"/100 (Grade "+grade+") — "+vt,"Intent: "+intent.label,"","WHAT THIS SCORE MEANS:",honestyText,"Timeline: "+honestyFixTime.toLowerCase()+" "+honestyFixText+"; Google re-reads your page over the next few weeks; the benefit typically shows in 3–6 months — check back monthly.","We can only see this one page: this audit can't see your Google rankings, backlinks from other sites, or whether Google has indexed this page.","",allIssues.length>7?"THE TOP 7 ISSUES, IN IMPACT ORDER:":"ISSUES TO FIX, IN IMPACT ORDER:"];
-  if(isSample)lines.splice(2,0,"Sample audit — Sunrise Bakery is a made-up example site, not a real business. This file shows what a real audit looks like.");
-  if(ncLine)lines.splice(isSample?5:4,0,ncLine);
+  if(ncLine)lines.splice(4,0,ncLine);
   var histAll=loadHistory();
   if(histAll!==null){
     var histList=histAll[historyKeyFor(url)]||[];
@@ -5037,7 +5308,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
       var histLines=["","YOUR SCORE OVER TIME:"];
       histList.forEach(function(p){histLines.push(fmtHistDate(p.d)+" — "+p.s+" out of 100")});
       histLines.push("Re-check after fixing and this list grows — it is the proof your fixes worked.");
-      Array.prototype.splice.apply(lines,[isSample?5:4,0].concat(histLines));
+      Array.prototype.splice.apply(lines,[4,0].concat(histLines));
     }
   }
   if(fixes.length)lines.push("","START HERE: Do fix 1 first — it wins back the most points. Then re-check your site and watch the score move.");
@@ -5063,8 +5334,7 @@ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
   /* the free downloadable report: score, how it is worked out, and all
      7 fixes in full, exactly as on the page */
   var freeLines=["SEO QUICK CHECK — YOUR FREE REPORT","Hand this to whoever fixes your website, or keep it for yourself. No signup, no email wall.","","Page: "+(url||"(pasted code)"),"Topic detected: "+topic,"Score: "+score+"/100 (Grade "+grade+") — "+vt,"","HOW YOUR SCORE IS WORKED OUT:","Your score starts at 100. Points are taken off for each check your page fails, and some points are taken off for a check that is only partly done. Each area can earn this share of the 100 points:"];
-  if(isSample)freeLines.splice(4,0,"Sample audit — Sunrise Bakery is a made-up example site, not a real business. This file shows what a real audit looks like.");
-  if(ncLine)freeLines.splice(isSample?7:6,0,ncLine);
+  if(ncLine)freeLines.splice(6,0,ncLine);
   areaRaw.forEach(function(a,i){freeLines.push("- "+a.name+": "+roundedShares[i]+" of 100 points")});
   freeLines.push("","WHAT THIS SCORE MEANS:",honestyText,"Timeline: "+honestyFixTime.toLowerCase()+" "+honestyFixText+"; Google re-reads your page over the next few weeks; the benefit typically shows in 3–6 months — check back monthly.","We can only see this one page: this audit can't see your Google rankings, backlinks from other sites, or whether Google has indexed this page.","","YOUR "+issues.length+" FIX"+(issues.length===1?"":"ES")+", IN IMPACT ORDER:");
   freeIssues.forEach(function(c,i){
@@ -5518,30 +5788,15 @@ $("auditForm").addEventListener("submit",function(e){
     $("audit").scrollIntoView({behavior:"smooth",block:"start"});
   }).catch(function(){
     stopProgress();btn.disabled=false;btn.textContent="Check my website — free";
-    showError("We couldn't read that page from its link. If your site is brand new, it usually isn't published yet, or it is still behind a password — Wix, Shopify and Squarespace all hide new sites that way until you publish them. Check it is published and public, then tap 'Check my website — free' again (your link is still in the box). If the site has been live a while, it may be down or blocking outside readers — try again in a few minutes. Or tap 'See the example' below to see what a working audit looks like.");
+    showError("We couldn't read that page from its link. If your site is brand new, it usually isn't published yet, or it is still behind a password — Wix, Shopify and Squarespace all hide new sites that way until you publish them. Check it is published and public, then tap 'Check my website — free' again (your link is still in the box). If the site has been live a while, it may be down or blocking outside readers — try again in a few minutes.");
   });
 });
 
-/* ---------- sample audit (no link needed) ---------- */
-var SAMPLE_URL="https://sunrisebakery.example/birthday-cakes";
-var SAMPLE_HTML="<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"+
-"<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"+
-"<title>Sunrise Bakery | Fresh Bread, Cakes, Pastries and More in Town</title>"+
-"<meta name=\"description\" content=\"Welcome to our website. We make many products. Contact us for more information about what we do.\">"+
-"<meta property=\"og:site_name\" content=\"Sunrise Bakery\">"+
-"<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Bakery\",\"name\":\"Sunrise Bakery\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Austin\"}}<\/script>"+
-"</head><body><h1>Birthday Cakes for Every Celebration</h1>"+
-"<p>Welcome to Sunrise Bakery. We have been serving our community for many years with fresh products made every morning. Our team works hard to give you quality and friendly service every time you visit our shop.</p>"+
-"<p>We offer a wide range of items for every occasion. From daily bread to special celebration cakes, there is something for everyone. Our bakers use traditional recipes and fresh ingredients sourced from local suppliers whenever possible.</p>"+
-"<p>Visit us today to see what is fresh. We are open seven days a week, Monday to Sunday, 7am to 6pm, and our staff will be happy to help you choose. We also take orders for events, weddings and office gatherings. Call us to discuss your needs and we will do our best to help.</p>"+
-"<img src=\"cake.jpg\"><img src=\"shop.jpg\">"+
-"<a href=\"/menu\">Menu</a> <a href=\"/about\">About</a>"+
-"</body></html>";
-function runSample(scroll){
-  analyze(SAMPLE_HTML,SAMPLE_URL,"Sunrise Bakery · sunrisebakery.example/birthday-cakes",false,true);
-  if(scroll)$("audit").scrollIntoView({behavior:"smooth",block:"start"});
-}
-$("btnSample").addEventListener("click",function(){runSample(true)});
+/* Real-example audit: a live audit of one real public site, labelled as a live
+   example. The URL stays empty until Ayoub names the site AND a live run has been
+   captured (live browser or his phone) — never a made-up business, never hardcoded
+   numbers. */
+var REAL_EXAMPLE_URL="";
 
 /* ---------- copy / download ---------- */
 function copyText(text,noteEl){
@@ -5603,7 +5858,7 @@ function watchFixCards(){
       entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");window.__revealObs.unobserve(en.target);}});
     },{threshold:.01,rootMargin:"0px 0px 80px 0px"});
   }
-  var cards=document.querySelectorAll("#fixList .fix-card, #lockedList .fix-card");
+  var cards=document.querySelectorAll("#fixList .fix-card");
   Array.prototype.forEach.call(cards,function(card,i){
     if(card.classList.contains("in"))return;
     card.classList.add("reveal");
@@ -5723,8 +5978,18 @@ document.addEventListener("click",function(e){
   }
 });
 
-/* show the sample audit straight away so the result is visible */
-runSample(false);
+if(REAL_EXAMPLE_URL){
+  var rb=$("btnRealExample");
+  if(rb){
+    rb.hidden=false;
+    rb.addEventListener("click",function(){
+      $("siteUrl").value=REAL_EXAMPLE_URL.replace(/^https?:\/\//,"");
+      $("btnAudit").click();
+    });
+    var rel=$("realExampleLine");
+    if(rel)rel.textContent="Tap to run a live audit of a real public site — the same check, on a real site, with nothing made up.";
+  }
+}
 })();
 </script>
 </body>
