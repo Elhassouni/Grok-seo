@@ -1,0 +1,81 @@
+--- weights-pre-change/index.html	2026-12-19 02:32:55.292434310 +0000
++++ /home/hatch/workspace/ts-spaces/seo-quick-check/index.html	2026-12-19 02:38:28.031237052 +0000
+@@ -3574,7 +3574,7 @@
+     add(G1,"Your sitemap — the map Google reads","fail","No sitemap found. Most website builders make one automatically — check your builder's help pages, then send it to Search Console (free).","Ask your builder for your sitemap address (usually yourwebsite.com/sitemap.xml), then send it to Google Search Console (free).",0).noIssue=true;
+   }
+   if(url){
+-    if(/^https:\/\//i.test(url))add(G1,"Secure address (https)","pass","Your address starts with https://. This check only reads the address — it doesn't check your certificate, so open your site on your phone and look for a warning before sharing it widely.","",4);
++    if(/^https:\/\//i.test(url))add(G1,"Secure address (https)","pass","Your address starts with https://. This check only reads the address — it doesn't check your certificate, so open your site on your phone and look for a warning before sharing it widely.","",3);
+     else add(G1,"Not using https","fail","Browsers may warn visitors your site is 'Not secure'. Google prefers secure pages.","Ask your host to enable the free SSL certificate, then redirect http to https.",8);
+     var slug=url.replace(/^https?:\/\/[^/]+/i,"");
+     if(slug&&slug!=="/"&&phraseWordsHit(slug.replace(/[-_]/g," "),kw)>=0.5)add(G1,"Address says what the page is about","pass","Your URL itself tells Google and customers the topic.","",4);
+@@ -3586,37 +3586,37 @@
+   add(G1,"Canonical tag",p.canonical?"pass":"warn",p.canonical?"You've told Google which version of this page is the main one.":"A canonical tag names the main version of a page. Without one, duplicate versions can split your ranking power.",p.canonical?"":"Most SEO plugins add this automatically — check yours is switched on.",3);
+   add(G1,"Social sharing tags (Open Graph)",p.ogTitle?"pass":"warn",p.ogTitle?"Your page has a sharing title. This check only reads that one tag — it doesn't check the share image, so send the link to yourself and look at the picture before sharing it widely.":"Open Graph tags control the title and image shown when a link is shared. Without them, shared links may show a random title or no image, which kills clicks.",p.ogTitle?"":"Add Open Graph tags — SEO plugins do this in one click.",3);
+   var schema=schemaRow(p);
+-  add(G1,"Schema markup",schema.status,schema.detail,schema.fix,5).schemaState=schema.state;
++  add(G1,"Schema markup",schema.status,schema.detail,schema.fix,6).schemaState=schema.state;
+ 
+   var G2="2 · Does it say what it's about?";
+   if(!title)add(G2,"No page title","fail","The page title is the blue headline on Google and one of the most important on-page signals you control.","Write a 50–60 character title starting with '"+topic+"'. Use the copy-paste fix below.",12);
+   else{
+-    if(title.length>=50&&title.length<=60)add(G2,"Title length is right ("+title.length+" chars)","pass","50–60 characters is long enough to be descriptive, short enough not to be cut off on Google.","",6);
++    if(title.length>=50&&title.length<=60)add(G2,"Title length is right ("+title.length+" chars)","pass","50–60 characters is long enough to be descriptive, short enough not to be cut off on Google.","",8);
+     else if(title.length>60)add(G2,"Title too long ("+title.length+" chars)","warn","At "+title.length+" characters your title is over the 50–60 character guide, so Google may cut it off and hide your best words.","Trim it to 50–60 characters. Put '"+kw+"' first; drop filler words.",8);
+     else if(title.length>=30)add(G2,"Title a bit short ("+title.length+" chars)","warn","At "+title.length+" characters your title is a bit short — the guide is 50–60 characters, so you have free advertising space on Google going unused.","Expand it to 50–60 characters with the topic and a benefit.",6);
+     else add(G2,"Title too short ("+title.length+" chars)","warn","At "+title.length+" characters your title is well under the 50–60 character guide. You're wasting free advertising space on Google.","Expand it to 50–60 characters with the topic and a benefit.",8);
+-    if(hasPhrase(title,kw)||phraseWordsHit(title,kw)>=0.75)add(G2,"Title says what the page is about","pass","Exactly what Google and customers scan for first.","",10);
++    if(hasPhrase(title,kw)||phraseWordsHit(title,kw)>=0.75)add(G2,"Title says what the page is about","pass","Exactly what Google and customers scan for first.","",12);
+     else if(phraseWordsHit(title,kw)>=0.4)add(G2,"Title only partly says the topic","warn","Some topic words are there, but the full phrase people search isn't.","Work '"+kw+"' into the title naturally, near the start.",8);
+     else add(G2,"Title never says '"+kw+"'","fail","If people search '"+kw+"' and your title never says it, Google has little reason to show you.","Rewrite the title to start with '"+topic+"'. Copy-paste version below.",12);
+   }
+   if(!meta)add(G2,"No page description","fail","The meta description is the grey text under your blue link on Google. Without one, Google invents it from random page text — your free ad, wasted.","Write 120–160 characters: what you offer, where, and a reason to click. Use the suggestion below.",10);
+   else{
+-    if(meta.length>=120&&meta.length<=160)add(G2,"Description length is right ("+meta.length+" chars)","pass","Fits Google's display without being cut off.","",5);
++    if(meta.length>=120&&meta.length<=160)add(G2,"Description length is right ("+meta.length+" chars)","pass","Fits Google's display without being cut off.","",6);
+     else if(meta.length>160)add(G2,"Description too long ("+meta.length+" chars)","warn","The end — often your call to action — gets cut off.","Trim to 120–160 characters, keeping the offer and action early.",7);
+     else add(G2,"Description too short ("+meta.length+" chars)","warn","Short, vague descriptions get fewer clicks. This is free ad space.","Expand to 120–160 characters with the topic and a reason to choose you.",7);
+     if(/welcome to|we make many|contact us for more information/i.test(meta))add(G2,"Description sounds generic","fail","'Welcome to our website' tells a customer nothing and earns no clicks.","Replace it with the specific offer: what, where, for whom, and what to do next.",9);
+-    else if(phraseWordsHit(meta,kw)>=0.4)add(G2,"Description mentions the topic","pass","Google bolds matching words, which draws the eye to your result.","",5);
++    else if(phraseWordsHit(meta,kw)>=0.4)add(G2,"Description mentions the topic","pass","Google bolds matching words, which draws the eye to your result.","",6);
+     else add(G2,"Description doesn't mention the topic","warn","Matching words get bolded on Google and lift clicks.","Include '"+kw+"' naturally in the description.",6);
+   }
+   if(p.h1s.length===0)add(G2,"No main heading (H1)","fail","The H1 is the one big main heading at the top of the page. It tells visitors and Google the page's topic at a glance.","Add one clear H1 containing '"+kw+"'.",10);
+   else if(p.h1s.length>1)add(G2,p.h1s.length+" main headings (H1)","warn","An H1 is the one big main heading at the top of a page. Several of them blur what the page is mainly about.","Keep one H1 with the topic; demote the rest to H2.",6);
+-  else if(phraseWordsHit(h1,kw)>=0.4)add(G2,"Main heading matches the topic","pass","Visitors and Google instantly see they're in the right place.","",8);
++  else if(phraseWordsHit(h1,kw)>=0.4)add(G2,"Main heading matches the topic","pass","Visitors and Google instantly see they're in the right place.","",10);
+   else add(G2,"Main heading doesn't match the topic","warn","'"+h1+"' doesn't mention '"+kw+"'. Visitors who searched that may bounce straight back.","Change the H1 to include '"+kw+"', e.g. '"+topic+(loc&&!hasPhrase(kw,loc)?" in "+loc:"")+"'.",9);
+-  add(G2,"Subheadings (H2)",p.h2count>=2?"pass":"warn",p.h2count>=2?"You have "+p.h2count+" subheadings breaking the page into scannable sections.":"H2s are the smaller subheadings that break a page into sections. With few or none, walls of text get skipped by readers and Google alike.",p.h2count>=2?"":"Add H2 subheadings for each section, using words customers search.",5);
++  add(G2,"Subheadings (H2)",p.h2count>=2?"pass":"warn",p.h2count>=2?"You have "+p.h2count+" subheadings breaking the page into scannable sections.":"H2s are the smaller subheadings that break a page into sections. With few or none, walls of text get skipped by readers and Google alike.",p.h2count>=2?"":"Add H2 subheadings for each section, using words customers search.",6);
+ 
+   var G3="3 · Is the content strong enough?";
+   var wc=words(content).length;
+-  if(wc>=600)add(G3,"Substantial content ("+wc+" words)","pass","Enough depth to answer the search properly and cover related questions. (600 words is our guide, not a Google rule.)","",8);
++  if(wc>=600)add(G3,"Substantial content ("+wc+" words)","pass","Enough depth to answer the search properly and cover related questions. (600 words is our guide, not a Google rule.)","",6);
+   else if(wc>=300)add(G3,"Decent content ("+wc+" words)","warn","Short pages usually answer fewer customer questions. Our guide is 300 words as a minimum and 600 as a stronger target — that's our guide, not a Google rule.","Add sections answering the top 3 questions customers ask about this.",6);
+   else add(G3,"Short page ("+wc+" words)","fail","Short pages usually answer fewer customer questions. Our guide is 300 words as a minimum and 600 as a stronger target — that's our guide, not a Google rule.","Expand toward 600 words: what it is, who it's for, prices/process, FAQs, proof.",11);
+   if(phraseWordsHit(content,kw)>=0.6)add(G3,"Page text covers the topic","pass","The words people search actually appear in your text.","",8);
+@@ -3628,7 +3628,7 @@
+   var avg=sentences.length?wc/sentences.length:0;
+   if(avg&&avg<=22)add(G3,"Easy to read (avg "+Math.round(avg)+" words/sentence)","pass","Short sentences keep phone readers scrolling instead of bouncing.","",4);
+   else if(avg)add(G3,"Hard to read (avg "+Math.round(avg)+" words/sentence)","warn","Long sentences lose mobile readers, and short visits send Google a bad signal.","Break sentences over ~20 words into two.",5);
+-  if(/\b(call|book|order|buy|contact|get a quote|visit us|phone|whatsapp)\b/i.test(content))add(G3,"Clear next step for visitors","pass","Ranking is pointless if visitors don't know what to do next. Yours tells them.","",5);
++  if(/\b(call|book|order|buy|contact|get a quote|visit us|phone|whatsapp)\b/i.test(content))add(G3,"Clear next step for visitors","pass","Ranking is pointless if visitors don't know what to do next. Yours tells them.","",4);
+   else add(G3,"No clear next step","warn","No call, book, order or contact prompt found. Traffic without action is just a vanity number.","Add one obvious action near the top and bottom: call, book, or order.",7);
+   if(/\b(review|reviews|testimonial|rated|stars|customers say|trusted|since \d{4}|years of experience)\b/i.test(content))add(G3,"Trust signals present","pass","Reviews and track record help both rankings and conversions.","",4);
+   else add(G3,"No trust signals","warn","Nothing about reviews, experience or happy customers. Strangers need a reason to pick you.","Add 2–3 short customer quotes and how long you've been doing this.",6);
+@@ -3641,11 +3641,11 @@
+   if(isLocal){
+     var G4="4 · Local visibility";
+     var everywhere=title+" "+meta+" "+h1+" "+content;
+-    if(loc&&hasPhrase(everywhere,loc))add(G4,"City mentioned on the page","pass","'"+loc+"' appears, helping you match 'near me' and city searches.","",7);
++    if(loc&&hasPhrase(everywhere,loc))add(G4,"City mentioned on the page","pass","'"+loc+"' appears, helping you match 'near me' and city searches.","",5);
+     else add(G4,"City not mentioned on the page","fail","Local customers search with a place name. If your visible page never says "+(loc||"your city")+", Google matches competitors who do.","Put "+(loc||"your city")+" in the title, heading and first paragraph.",10);
+-    if(hasPhone||/\b(open|hours|monday|tuesday|am|pm)\b/i.test(content))add(G4,"Contact / hours info found","pass","Local searchers want to call or visit now. That info is on the page.","",5);
++    if(hasPhone||/\b(open|hours|monday|tuesday|am|pm)\b/i.test(content))add(G4,"Contact / hours info found","pass","Local searchers want to call or visit now. That info is on the page.","",4);
+     else add(G4,"No phone number or hours found","warn","Local visitors who can't call or check hours go to the next result.","Add phone, address and opening hours — identical to your Google Business Profile.",8);
+-    add(G4,"Google Business Profile","warn","This audit can't see your profile, but for local searches the map listing often matters more than the website.","Claim your free Google Business Profile, complete every field, add photos, and ask happy customers for reviews.",9);
++    add(G4,"Google Business Profile","warn","This audit can't see your profile, but for local searches the map listing often matters more than the website.","Claim your free Google Business Profile, complete every field, add photos, and ask happy customers for reviews.",6);
+   }
+ 
+   /* four plain-English areas only */

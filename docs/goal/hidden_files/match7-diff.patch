@@ -1,0 +1,288 @@
+--- /home/hatch/workspace/goals/first-1-from-seo-saas/hidden_files/match7-pre-change/index.html	2026-12-18 20:06:04.507081527 +0000
++++ /home/hatch/workspace/ts-spaces/seo-quick-check/index.html	2026-12-18 20:07:17.184092017 +0000
+@@ -588,6 +588,38 @@
+ .score-how li{border-top:2px dashed var(--line)}
+ .topic-chip{background:var(--accent-soft);color:var(--accent);font-size:.92rem;padding:7px 15px;transform:rotate(-.6deg)}
+ .cat-scores{border-radius:22px}
++
++/* Match #7 — AI-readiness card: second number, warm look only */
++.geo-card{margin-top:20px;background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:22px;box-shadow:4px 4px 0 rgba(228,87,46,.18)}
++.geo-card h3{font-size:1.3rem;margin-bottom:6px}
++.geo-card .sub{color:var(--muted);font-size:.95rem;margin-bottom:16px}
++.geo-score-line{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
++.geo-gauge{position:relative;width:150px;height:150px;flex:none}
++.geo-gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
++.geo-gauge circle{fill:none;stroke-width:15;stroke-linecap:round}
++.geo-gauge .score-big{font-size:3.2rem}
++.geo-gauge .score-of{font-size:1.1rem;padding-bottom:6px}
++.geo-side{flex:1;min-width:220px}
++.geo-word{font-family:Sora,sans-serif;font-weight:800;font-size:1.25rem;margin-bottom:6px}
++.geo-formula{color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
++.geo-notchecked{font-weight:700;margin-bottom:6px}
++.geo-cats{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
++.geo-cats li{border-top:2px dashed var(--line);padding-top:10px}
++.geo-cats li:first-child{border-top:0;padding-top:0}
++.geo-cats b{display:block;font-size:.98rem;overflow-wrap:anywhere}
++.geo-cats span{display:block;font-size:.92rem;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
++.geo-cats .geo-fix{color:var(--ink);font-weight:600}
++.geo-engines{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px}
++.geo-ring{flex:1;min-width:110px;text-align:center}
++.geo-ring .ring{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;border:6px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:1.3rem;background:var(--panel2)}
++.geo-ring.allowed .ring{border-color:var(--green);color:var(--green)}
++.geo-ring.blocked .ring{border-color:var(--red);color:var(--red)}
++.geo-ring.notchecked .ring{border-color:var(--line);border-style:dashed;color:var(--muted)}
++.geo-ring b{display:block;font-size:.92rem}
++.geo-ring span{font-size:.88rem;color:var(--muted)}
++.geo-count{margin-top:12px;font-weight:700}
++.geo-note{color:var(--muted);font-size:.92rem;margin-top:10px;overflow-wrap:anywhere}
++@media(max-width:480px){.geo-score-line{justify-content:center;text-align:center}.geo-side{text-align:left}}
+ .verdict-card .cat-scores{border-top:2px dashed var(--line)}
+ .cat-row{border-top:2px dashed var(--line)}
+ .cat-row .bar{height:11px;background:var(--panel2)}
+@@ -1367,6 +1399,30 @@
+         <p class="score-honesty-line" id="noChangeLine" hidden></p>
+         <p class="score-honesty-line" id="gbpLine" hidden></p>
+         <p class="score-honesty-line" id="aiMentionLine" hidden></p>
++        <div class="geo-card" id="geoCard">
++          <h3>How citable is this page to AI?</h3>
++          <p class="sub">A second number — it never changes your 0–100 SEO score above. It says whether an AI assistant can find, read and quote this one page.</p>
++          <div class="geo-score-line">
++            <div class="geo-gauge">
++              <svg viewBox="0 0 140 140" aria-hidden="true" focusable="false">
++                <circle class="ring-track" cx="70" cy="70" r="58"></circle>
++                <circle class="ring-arc" id="geoArc" cx="70" cy="70" r="58"></circle>
++              </svg>
++              <div class="score-ring-center"><span class="score-big" id="geoScoreNum">–</span><span class="score-of">out of 100</span></div>
++            </div>
++            <div class="geo-side">
++              <p class="geo-word" id="geoWord"></p>
++              <p class="geo-notchecked" id="geoNotChecked" hidden>Some parts couldn't be checked on this page — run the audit on your live link to see your number.</p>
++              <p class="geo-formula">Words AI can quote 30 + The door is open 25 + Headings say the topic 15 + Business details labelled 15 + Title &amp; description 15 = 100</p>
++            </div>
++          </div>
++          <ul class="geo-cats" id="geoCats"></ul>
++          <div class="geo-engines" id="geoEngines"></div>
++          <p class="geo-count" id="geoEngineCount"></p>
++          <p class="geo-note">Your llms.txt file — not checked. This audit doesn't read that file, so it gives no points either way.</p>
++          <p class="geo-note">This score doesn't judge which paragraph an assistant would quote — that takes a person reading it, not a one-link check.</p>
++          <p class="geo-note">A high number here doesn't mean an assistant will quote you — it means it can. Whether it does is decided by the assistant, every time it answers.</p>
++        </div>
+       </div>
+ 
+       <div class="what-next" aria-labelledby="what-next-h">
+@@ -3235,6 +3291,89 @@
+     +'</article>';
+ }
+ var HISTORY_KEY="sqc-history-v1",HISTORY_MAX=24;
++/* Match #7 — AI-readiness score: a SECOND number out of 100, never mixed
++   into the 0–100 SEO score and never changing its weights. It reads only
++   the checks, aiRobots and schema that analyze() already computed, and
++   writes only into #geoCard. No new fetch, no new input. */
++function geoCheckStatus(checks,starts){
++  for(var i=0;i<checks.length;i++){
++    for(var j=0;j<starts.length;j++){
++      if(checks[i].label.indexOf(starts[j])===0)return checks[i].status;
++    }
++  }
++  return null;
++}
++function renderGeoScore(checks,aiRobots,schema){
++  var PLAIN={"OAI-SearchBot":"ChatGPT search","Claude-SearchBot":"Claude search","PerplexityBot":"Perplexity search"};
++  var TOKENS=["OAI-SearchBot","Claude-SearchBot","PerplexityBot"];
++  /* 1. Words AI can quote (30) — word count + topic coverage rows. */
++  var contentSt=geoCheckStatus(checks,["Substantial content","Decent content","Short page"]);
++  var topicSt=geoCheckStatus(checks,["Page text covers the topic","Page text barely mentions"]);
++  var wordsPts,wordsTxt,wordsFix;
++  if(contentSt==="fail"||topicSt==="fail"){wordsPts=0;wordsTxt="There is almost nothing here for an assistant to quote — write what you sell first.";wordsFix="Fix: write what you sell first, in plain words, then add more about it.";}
++  else if(contentSt==="pass"&&topicSt==="pass"){wordsPts=30;wordsTxt="Your page has enough words, about one thing, for an assistant to quote.";wordsFix="";}
++  else{wordsPts=15;wordsTxt="Your page says something, but an assistant has little to quote yet — write more about the one thing you sell.";wordsFix="Fix: write more about the one thing you sell, until the page says it clearly.";}
++  /* 2. The door is open (25) — the three AI search crawlers in robots.txt. */
++  var doorChecked=!!(aiRobots&&(aiRobots.state==="ok"||aiRobots.state==="allowed"));
++  var blocked=doorChecked?(aiRobots.blocked||[]):[];
++  var doorPts=null,doorTxt,doorFix="";
++  if(!doorChecked){doorTxt="Not checked — we couldn't read this page's robots.txt file, so we don't know which AI search crawlers are allowed in.";}
++  else if(blocked.length===0){doorPts=25;doorTxt="ChatGPT search, Claude search and Perplexity search can all read this page.";}
++  else{
++    doorPts=blocked.length===1?15:blocked.length===2?5:0;
++    doorTxt=aiPlainNameList(blocked)+" can't read this page yet — check your robots.txt file.";
++    doorFix="Fix: check your robots.txt file and remove the lines blocking "+aiPlainNameList(blocked)+" so they can read the page.";
++  }
++  /* 3. Headings say the topic (15) — H1 match + H2 subheadings. */
++  var h1St=geoCheckStatus(checks,["Main heading matches the topic","Main heading doesn't match","No main heading"]);
++  var h2St=geoCheckStatus(checks,["Subheadings (H2)"]);
++  var headPts=(h1St==="pass"&&h2St==="pass")?15:(h1St==="pass"||h2St==="pass")?8:0;
++  var headTxt=headPts===15?"Your main heading and subheadings tell an assistant what this page is about.":headPts===8?"Your headings say something, but not clearly enough for an assistant to follow.":"An assistant can't tell from your headings what this page is about.";
++  var headFix=headPts===15?"":headPts===8?"Fix: put the topic in your main heading and add a subheading for each section.":"Fix: add one main heading that says what the page is about, then subheadings under it.";
++  /* 4. Business details labelled (15) — schema state. */
++  var schemaPts=schema.state==="valid"?15:schema.state==="invalid"?8:0;
++  var schemaTxt=schemaPts===15?"Your business details are labelled for Google and AI — name, what you do, and when you're open.":schemaPts===8?"Your business-details code is there but broken, so Google and AI can't read it.":"Nothing on this page labels your business details for Google or AI.";
++  var schemaFix=schemaPts===15?"":schemaPts===8?"Fix: repair the business-details code, or take it out and add it again cleanly.":"Fix: add labelled business details — your name, what you do, and when you're open.";
++  /* 5. Title & description say the topic (15). */
++  var titleSt=geoCheckStatus(checks,["Title says what the page is about","Title only partly says the topic","Title never says"]);
++  var descSt=geoCheckStatus(checks,["Description mentions the topic","Description doesn't mention the topic","Description sounds generic","No page description"]);
++  var tdPts=(titleSt==="pass"&&descSt==="pass")?15:(titleSt==="pass"||descSt==="pass")?8:0;
++  var tdTxt=tdPts===15?"Your title and description both say what this page is about.":tdPts===8?"One of your title or description says the topic — the other doesn't.":"Neither your title nor your description says what this page is about.";
++  var tdFix=tdPts===15?"":tdPts===8?"Fix: work the topic into both your title and your description.":"Fix: rewrite your title and description so both say what the page is about.";
++  /* Total: no guessed number when the door couldn't be checked. */
++  var total=doorPts===null?null:wordsPts+doorPts+headPts+schemaPts+tdPts;
++  var ringC=2*Math.PI*58,arcEl=$("geoArc");
++  if(arcEl){
++    arcEl.style.strokeDasharray=ringC;
++    arcEl.style.strokeDashoffset=total===null?ringC:ringC*(1-total/100);
++    arcEl.style.stroke=total===null?"var(--line)":total>=80?"var(--green)":total>=60?"var(--sun-deep)":"var(--red)";
++  }
++  $("geoScoreNum").textContent=total===null?"–":String(total);
++  $("geoWord").textContent=total===null?"":total>=80?"Excellent":total>=60?"Good":"Needs work";
++  $("geoNotChecked").hidden=total!==null;
++  var cats=[
++    {name:"Words AI can quote",max:30,pts:wordsPts,txt:wordsTxt,fix:wordsFix},
++    {name:"The door is open",max:25,pts:doorPts,txt:doorTxt,fix:doorFix},
++    {name:"Headings say the topic",max:15,pts:headPts,txt:headTxt,fix:headFix},
++    {name:"Business details labelled",max:15,pts:schemaPts,txt:schemaTxt,fix:schemaFix},
++    {name:"Title & description",max:15,pts:tdPts,txt:tdTxt,fix:tdFix}
++  ];
++  $("geoCats").innerHTML=cats.map(function(c){
++    var ptsTxt=c.pts===null?"Not checked":c.pts+" of "+c.max;
++    return '<li><b>'+esc(c.name)+" — "+ptsTxt+'</b><span>'+esc(c.txt)+'</span>'+(c.fix?'<span class="geo-fix">'+esc(c.fix)+'</span>':"")+'</li>';
++  }).join("");
++  /* Per-engine readiness rings — the three search tokens robots.txt reads. */
++  $("geoEngines").innerHTML=TOKENS.map(function(t){
++    var st=!doorChecked?"notchecked":blocked.indexOf(t)>-1?"blocked":"allowed";
++    var sym=st==="allowed"?"✓":st==="blocked"?"✕":"?";
++    var word=st==="allowed"?"allowed in":st==="blocked"?"blocked":"not checked";
++    return '<div class="geo-ring '+st+'"><div class="ring" aria-hidden="true">'+sym+'</div><b>'+esc(PLAIN[t])+'</b><span>'+word+'</span></div>';
++  }).join("");
++  var allowedN=doorChecked?TOKENS.length-blocked.length:0;
++  $("geoEngineCount").textContent=doorChecked
++    ?allowedN+" of 3 search engines can read this page"
++    :"Search engines not checked on this page — run the audit on your live link to see which ones can read it.";
++}
+ function analyze(html,url,label,isLive,isSample,robots,sitemap,pageHeaders){
+   var p=parseHtml(html,url);
+   var title=p.title,meta=p.meta,h1=p.h1s[0]||"",content=p.content;
+@@ -3475,7 +3614,7 @@
+   if(topicGuessed&&wc>=40){$("guessedTopicLine").hidden=false;$("guessedTopicLine").textContent=topic==="Your Service"?"We couldn't tell what this page is about, so we used 'Your Service' as a stand-in — the topic checks below are grading that guess, not your business. Write one clear sentence about what you sell, then re-check.":"We guessed your page is about '"+topic+"' from one word in your page address or title — if that's wrong, the topic checks below are grading the wrong thing. Write one clear sentence about what you sell, then re-check.";}else{$("guessedTopicLine").hidden=true;$("guessedTopicLine").textContent="";}
+   if (score < 40) { $("lowScoreLine").hidden = false; $("lowScoreLine").textContent = "A score this low is normal for a brand-new site — it is a list of missing basics, not a penalty, and not a broken site. The fixes below are small jobs, not a rebuild."; } else { $("lowScoreLine").hidden = true; $("lowScoreLine").textContent = ""; }
+   if (checks.some(function(c){return /Google Business Profile/i.test(c.label);})) { $("gbpLine").hidden = false; $("gbpLine").textContent = "The Google Business Profile item below is marked as needing work — but this audit can't see your profile, so that mark is a reminder to claim it, not a grade of the profile itself."; } else { $("gbpLine").hidden = true; $("gbpLine").textContent = ""; }
+-  if (checks.some(function(c){return /AI assistants can read this page/i.test(c.label) && c.status === "pass";})) { $("aiMentionLine").hidden = false; $("aiMentionLine").textContent = "This row only says AI assistants can read your page — not whether they mention your business when someone asks. That takes asking them yourself, over days; the 'Does AI name you?' section below gives you the exact questions."; } else { $("aiMentionLine").hidden = true; $("aiMentionLine").textContent = ""; }
++  if (checks.some(function(c){return /AI assistants can read this page/i.test(c.label) && c.status === "pass";})) { $("aiMentionLine").hidden = false; $("aiMentionLine").textContent = "This row only says AI assistants can read your page — not whether they mention your business when someone asks. The readiness score below says how much of this page an assistant can quote — whether it does is decided by the assistant, every time it answers."; } else { $("aiMentionLine").hidden = true; $("aiMentionLine").textContent = ""; }
+   $("counts").innerHTML='<span class="pill fix">'+nFail+' to fix</span><span class="pill warn">'+nWarn+' to improve</span><span class="pill pass">'+nPass+' already good</span>'+(nNot>0?'<span class="pill info">'+nNot+' not checked</span>':"");
+   $("checksCounts").textContent=nFail+" to fix · "+nWarn+" to improve · "+nPass+" already good"+(nNot>0?" · "+nNot+" not checked":"");
+ 
+@@ -3504,6 +3643,8 @@
+     var status=a.pct>=70?"Good":a.pct>=45?"Needs work":"Fix first";
+     return '<div class="cat-row"><b>'+esc(a.name)+'</b><span class="cat-meta"><span class="cat-grade" aria-label="Grade '+letter+'">'+letter+'</span><span class="cat-status" style="color:'+col+'">'+status+'</span><span class="pct">'+a.pct+'%</span></span><div class="bar"><i style="width:'+a.pct+'%;background:'+col+'"></i></div></div>';
+   }).join("");
++  /* Match #7 — second number, from the same checks/robots/schema. */
++  renderGeoScore(checks,aiRobots,schema);
+ 
+   /* Google preview + what we read */
+   $("serpFav").textContent=(name||"S").trim().charAt(0).toUpperCase()||"S";
+@@ -4153,7 +4294,6 @@
+       +(ncLine?'<p class="history-saved">'+ncLine+'</p>':"")+'</div>';
+   }
+   /* ---- Build 2 "Does AI name me?": AI checker in the dashboard ---- */
+-  var AI_LOG_KEY="sqc-ai-log-v1",AI_LOG_MAX=50;
+   var AI_CRAWLERS=[
+     {token:"OAI-SearchBot",who:"ChatGPT search"},
+     {token:"Claude-SearchBot",who:"Claude search"},
+@@ -4163,12 +4303,6 @@
+     var months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+     return d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
+   }
+-  function loadAiLog(){
+-    try{var raw=localStorage.getItem(AI_LOG_KEY);return raw?JSON.parse(raw):{}}catch(e){return null}
+-  }
+-  function saveAiLog(all){
+-    try{localStorage.setItem(AI_LOG_KEY,JSON.stringify(all));return true}catch(e){return false}
+-  }
+   /* Buyer questions, built only from the audited page's own facts:
+      business name, topic, city, and the business-type word from its
+      schema (e.g. Bakery). Never invented, never a search volume. */
+@@ -4467,52 +4601,14 @@
+       +verdict+draftsHtml+'</div>';
+   }
+   function aiBlockHtml(st){
+-    var built=buildAiQuestions(st);
+-    /* the audited page's own headline and body words — never this
+-       audit's interface, which repeats the detected facts back */
+-    var pageText=st.pageText||"";
+-    var head='<div class="ai-block"><h4>Does AI name you?</h4>'
++    var head='<div class="ai-block"><h4>Can AI assistants read and quote this page?</h4>'
+       +'<p class="ai-sub">Checked '+esc(fmtAiDate(new Date()))+' — this is what your page gives AI assistants to work with.</p>'
+       +'<p class="ai-note"><b>Being allowed in is necessary, but it is not enough on its own.</b> An assistant that can read your page still needs the facts on it — that is what the fixes above give it.</p>'
+       +aiDoorHtml(st)
+-      +robotsTesterHtml(st)
+-      +(built.generic?'<p class="ai-note">We couldn\u2019t tell from your page what you sell or where — the questions below are general ones. Fix the title and main headline first, then re-check.</p>':"")
+-      +'<p class="ai-note">Ask each question yourself in ChatGPT, Claude or Perplexity, then record what happened below. We can\u2019t see what AI assistants actually answer — they don\u2019t report back to this page.</p>';
+-    var qs=built.qs.map(function(q,i){
+-      return '<li class="ai-q"><p class="q-text">'+esc(q)+'</p>'
+-        +'<p class="q-facts">'+esc(aiFactsLine(q,st,pageText))+'</p>'
+-        +'<label for="aiAsst'+i+'">Which assistant did you ask?</label><select id="aiAsst'+i+'" data-ai-asst="'+i+'"><option>ChatGPT</option><option>Claude</option><option>Perplexity</option></select>'
+-        +'<label for="aiRes'+i+'">What happened?</label><select id="aiRes'+i+'" data-ai-res="'+i+'"><option value="named">It named me</option><option value="not-named">It did not name me</option><option value="someone-else">It named someone else instead</option></select>'
+-        +'<label for="aiWho'+i+'">Who was named instead? (only if it named someone else)</label><input type="text" id="aiWho'+i+'" data-ai-who="'+i+'" placeholder="The business it named, if any">'
+-        +'<label for="aiCite'+i+'">Which page was cited? (paste the address if one was shown, or leave blank)</label><input type="text" id="aiCite'+i+'" data-ai-cite="'+i+'" placeholder="e.g. yourwebsite.com/birthday-cakes">'
+-        +'<button type="button" class="btn btn-ghost btn-small" data-ai-save="'+i+'">Save this answer</button></li>';
+-    }).join("");
+-    var logHtml=aiLogHtml(st.url);
+-    var foot='<p class="ai-limit">This tool cannot ask ChatGPT, Claude or Perplexity for you — it has no server and no way to ask them in the background every day. That daily checking is what the big tools\u2019 $29\u2013$99 a month subscriptions pay for. Here, you ask the questions yourself, and this page gives you the exact questions, keeps the dated record, and shows the trend. Every result here is a real answer you saw yourself, with a date — never a made-up number.</p>'
++      +robotsTesterHtml(st);
++    var foot='<p class="ai-limit">This tool cannot ask ChatGPT, Claude or Perplexity for you — it has no server and no way to ask them in the background every day. That daily checking is what the big tools\u2019 $29\u2013$99 a month subscriptions pay for. The readiness score above says whether an assistant can read and quote this page — it doesn\u2019t say whether it will. Every number here comes from your page alone, never a made-up number.</p>'
+       +'<p style="margin-top:12px"><button type="button" class="linklike" data-action="recheck">Check again</button> <span style="color:var(--muted);font-size:.92rem">Re-running the audit updates the date above.</span></p></div>';
+-    return head+'<ul class="ai-qs">'+qs+'</ul>'+logHtml+foot;
+-  }
+-  function aiLogHtml(url){
+-    var all=loadAiLog();
+-    var open='<h4 style="margin-top:16px">Your answer log</h4>';
+-    if(all===null){
+-      return open+'<p class="ai-empty">Your answers could not be saved on this device (for example, private browsing blocks it). You can still ask the questions above and note the answers yourself.</p>';
+-    }
+-    var list=(all[historyKeyFor(url)]||[]);
+-    if(!list.length){
+-      return open+'<p class="ai-empty">No answers recorded yet. Ask the first question above, save what happened, and your first dated line appears here.</p>'
+-        +'<p class="ai-saved">Saved on this device only — we don\'t keep your answers anywhere else. Clearing this browser\'s data clears the log.</p>';
+-    }
+-    var win=list.filter(function(e){return e.result==="named"})[0];
+-    var winHtml=win?'<div class="ai-win"><p><b>First time named — '+esc(fmtHistDate(win.d))+'.</b> '+esc(win.assistant)+' named you for \u201c'+esc(win.q)+'\u201d'+(win.cited?'. Cited: '+esc(win.cited):'.')+'</p></div>':"";
+-    var items=list.slice().reverse().map(function(e){
+-      var res=e.result==="named"?"It named me":e.result==="someone-else"?"It named someone else instead":"It did not name me";
+-      var extra=e.result==="someone-else"&&e.instead?(' Named instead: '+e.instead):"";
+-      var cited=e.cited?(' Cited: '+e.cited):"";
+-      return '<li>'+esc(fmtHistDate(e.d))+' — '+esc(e.assistant)+' — \u201c'+esc(e.q)+'\u201d — <b>'+esc(res)+'</b><span>'+esc(extra+cited)+'</span></li>';
+-    }).join("");
+-    return open+winHtml+'<ul class="ai-log">'+items+'</ul>'
+-      +'<p class="ai-saved">Saved on this device only — we don\'t keep your answers anywhere else. Clearing this browser\'s data clears the log.</p>';
++    return head+foot;
+   }
+   /* ---- Build 3 "First keywords": five winnable phrases, easiest first ---- */
+   /* Phrases are built only from the audited page's own pieces: the cleaned
+@@ -4852,29 +4948,6 @@
+         renderDashboard();renderPlan();
+       });
+     });
+-    Array.prototype.forEach.call($("dashBody").querySelectorAll('[data-ai-save]'),function(btn){
+-      btn.addEventListener("click",function(){
+-        var i=btn.getAttribute("data-ai-save");
+-        var qEl=$("dashBody").querySelector('[data-ai-asst="'+i+'"]');
+-        var rEl=$("dashBody").querySelector('[data-ai-res="'+i+'"]');
+-        var wEl=$("dashBody").querySelector('[data-ai-who="'+i+'"]');
+-        var cEl=$("dashBody").querySelector('[data-ai-cite="'+i+'"]');
+-        var built=buildAiQuestions(auditState);
+-        var q=built.qs[+i]||"";
+-        if(!q)return;
+-        var all=loadAiLog();
+-        if(all===null){btn.textContent="Could not save on this device";return}
+-        var key=historyKeyFor(auditState.url);
+-        var list=all[key]||[];
+-        var today=new Date();
+-        var dstr=today.getFullYear()+"-"+("0"+(today.getMonth()+1)).slice(-2)+"-"+("0"+today.getDate()).slice(-2);
+-        list.push({d:dstr,q:q,assistant:qEl?qEl.value:"ChatGPT",result:rEl?rEl.value:"not-named",instead:wEl?wEl.value.trim():"",cited:cEl?cEl.value.trim():""});
+-        if(list.length>AI_LOG_MAX)list=list.slice(list.length-AI_LOG_MAX);
+-        all[key]=list;
+-        if(saveAiLog(all)){btn.textContent="Saved ✓";renderDashboard()}
+-        else{btn.textContent="Could not save on this device"}
+-      });
+-    });
+   }
+   function renderPlan(){
+     $("planHeading").textContent=planDays.length===7?"Your 7-day plan — one small job a day":"Your plan — one small job a day";

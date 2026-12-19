@@ -1,0 +1,230 @@
+{
+  "kind": "allpass",
+  "file": "/home/hatch/workspace/ts-spaces/seo-quick-check/index.html",
+  "prefix": "chk1-allpass",
+  "load": {
+    "scoreNum": "–",
+    "scoreHowLine": "How your score is worked out",
+    "scoreHowListItems": 0,
+    "geoScoreNum": "–",
+    "geoWord": "",
+    "resultsHidden": false,
+    "siteUrlVisible": true,
+    "countingRule": true,
+    "wordCountNote": true,
+    "always26": false,
+    "sampleOnLoad": false,
+    "scrollWidth1440": 1440,
+    "orderCardText": "Get the full report — $49\n        Fix-It Report (test price)\n        For one website — your top fixes, written so you can do them this week.\n        $49 once. No subscription, no trial, no card stored, no auto-renewal — your free audit stays yours whether you buy or not.\n        No cheaper step to buy first — $49 once is the only paid step on this page.\n        Your free report above already has your score and all 7 fixes. This one adds your score over time, every check, the suggested title, description and heading, and the 7-day plan.\n        Yours to keep — the file downloads to your device and never expires. Re-read it any time.\n        You get:\n        \n          Your score over time — every check you've run, dated, in one file. It's the proof the fixes worked.\n          All 7 fixes with the copy-paste steps, in the same file\n          Every check, pass or fail, plus the suggested title, description and heading\n          Your 7-day plan, one small task a day, in the same file\n        \n        No signup. No email. No password. No payment now — this demo just unlocks your report.\n        Get the full report — $49\n        Your report is downloading — it's a .txt file called seo-quick-check-audit.txt. If nothing appears, tap the button again.\n        Test price. Demo only — no payment is taken.",
+    "orderCardSha": "2c13a291a88ca31108001419db17ded5c7023941fe03404cd9cd7e3b81941bea"
+  },
+  "audit": {
+    "score": "98",
+    "grade": "Grade A",
+    "scoreHowLine": "How your score is worked out: 53 + 14 + 18 + 15 = 100",
+    "scoreHowList": [
+      "What Google reads on your page —53 of 100 points",
+      "How quick and easy your site is to use —14 of 100 points",
+      "What your pages say about your business —18 of 100 points",
+      "Links and trust —15 of 100 points"
+    ],
+    "countsPills": "0 to fix1 to improve25 already good",
+    "catRows": [
+      {
+        "area": "What your pages say about your business",
+        "pct": "87%",
+        "counts": "4 of 5 passed · 1 to improve"
+      },
+      {
+        "area": "What Google reads on your page",
+        "pct": "100%",
+        "counts": "12 of 12 passed"
+      },
+      {
+        "area": "How quick and easy your site is to use",
+        "pct": "100%",
+        "counts": "4 of 4 passed"
+      },
+      {
+        "area": "Links and trust",
+        "pct": "100%",
+        "counts": "5 of 5 passed"
+      }
+    ],
+    "totalCheckRows": 26,
+    "badgeCounts": {
+      "pass": 25,
+      "fail": 0,
+      "warn": 1,
+      "notchecked": 0
+    },
+    "checks": [
+      {
+        "label": "Google Business Profile",
+        "badge": "warn"
+      },
+      {
+        "label": "Nothing tells Google to hide this page",
+        "badge": "pass"
+      },
+      {
+        "label": "AI assistants can read this page",
+        "badge": "pass"
+      },
+      {
+        "label": "Your sitemap — the map Google reads",
+        "badge": "pass"
+      },
+      {
+        "label": "Your web address is secure",
+        "badge": "pass"
+      },
+      {
+        "label": "Address says what the page is about",
+        "badge": "pass"
+      },
+      {
+        "label": "Your page fits phone screens",
+        "badge": "pass"
+      },
+      {
+        "label": "Google knows which version of this page is the main one",
+        "badge": "pass"
+      },
+      {
+        "label": "How your page looks when someone shares it",
+        "badge": "pass"
+      },
+      {
+        "label": "Your business details are labelled for Google",
+        "badge": "pass"
+      },
+      {
+        "label": "Title length is right (56 chars)",
+        "badge": "pass"
+      },
+      {
+        "label": "Title says what the page is about",
+        "badge": "pass"
+      },
+      {
+        "label": "Description length is right (138 chars)",
+        "badge": "pass"
+      },
+      {
+        "label": "Description mentions the topic",
+        "badge": "pass"
+      },
+      {
+        "label": "Main heading matches the topic",
+        "badge": "pass"
+      },
+      {
+        "label": "Subheadings",
+        "badge": "pass"
+      },
+      {
+        "label": "Substantial content (672 words)",
+        "badge": "pass"
+      },
+      {
+        "label": "Page text covers the topic",
+        "badge": "pass"
+      },
+      {
+        "label": "Topic appears early",
+        "badge": "pass"
+      },
+      {
+        "label": "Easy to read (avg 10 words/sentence)",
+        "badge": "pass"
+      },
+      {
+        "label": "Clear next step for visitors",
+        "badge": "pass"
+      },
+      {
+        "label": "Trust signals present",
+        "badge": "pass"
+      },
+      {
+        "label": "All 2 images described in words",
+        "badge": "pass"
+      },
+      {
+        "label": "Links to your other pages (3)",
+        "badge": "pass"
+      },
+      {
+        "label": "City mentioned on the page",
+        "badge": "pass"
+      },
+      {
+        "label": "Contact / hours info found",
+        "badge": "pass"
+      }
+    ],
+    "contentRow": {
+      "label": "Substantial content (672 words)",
+      "badge": "pass"
+    },
+    "wordsOnPage": "Words on the page2 (0 without alt text)Images3Links to yo",
+    "geo": {
+      "num": "100",
+      "word": "Excellent",
+      "engines": "3 of 3 search engines can read this page",
+      "cats": [
+        "Words AI can quote — 30 of 30Your page has enough words, about one thing, for an assistant to quote.",
+        "The door is open — 25 of 25ChatGPT search, Claude search and Perplexity search can all read this page.",
+        "Headings say the topic — 15 of 15Your main heading and subheadings tell an assistant what this page is about.",
+        "Business details labelled — 15 of 15Your business details are labelled for Google and AI — name, what you do, and when you're open.",
+        "Title & description — 15 of 15Your title and description both say what this page is about."
+      ]
+    },
+    "jsonldLen": 391,
+    "jsonldText": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Bakery\",\n  \"name\": \"Austin Cake Co\",\n  \"description\": \"Order the best birthday cakes in Austin, baked fresh every morning with cream, chocolate and fruit fillings. Call today to book your cake.\",\n  \"url\": \"https://austincakeco.example/birthday-cakes-austin\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"addressLocality\": \"Austin\"\n  }\n}",
+    "orderCardText": "Get the full report — $49\n        Fix-It Report (test price)\n        For one website — your top fixes, written so you can do them this week.\n        $49 once. No subscription, no trial, no card stored, no auto-renewal — your free audit stays yours whether you buy or not.\n        No cheaper step to buy first — $49 once is the only paid step on this page.\n        Your free report above already has your score and all 7 fixes. This one adds your score over time, every check, the suggested title, description and heading, and the 7-day plan.\n        Yours to keep — the file downloads to your device and never expires. Re-read it any time.\n        You get:\n        \n          Your score over time — every check you've run, dated, in one file. It's the proof the fixes worked.\n          All 7 fixes with the copy-paste steps, in the same file\n          Every check, pass or fail, plus the suggested title, description and heading\n          Your 7-day plan, one small task a day, in the same file\n        \n        No signup. No email. No password. No payment now — this demo just unlocks your report.\n        Get the full report — $49\n        Your report is downloading — it's a .txt file called seo-quick-check-audit.txt. If nothing appears, tap the button again.\n        Test price. Demo only — no payment is taken.",
+    "formError": "",
+    "scrollWidth1440": 1440,
+    "jsonldSha": "8bb3fd6bce2d8410c368d38ed27ab6f365b9f10fb4f15d08218779d2268153b3",
+    "orderCardSha": "2c13a291a88ca31108001419db17ded5c7023941fe03404cd9cd7e3b81941bea"
+  },
+  "copy": {
+    "btnTextAfterClick": "Copied",
+    "clipboard": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Bakery\",\n  \"name\": \"Austin Cake Co\",\n  \"description\": \"Order the best birthday cakes in Austin, baked fresh every morning with cream, chocolate and fruit fillings. Call today to book your cake.\",\n  \"url\": \"https://austincakeco.example/birthday-cakes-austin\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"addressLocality\": \"Austin\"\n  }\n}",
+    "clipboardLen": 391,
+    "clipboardSha": "8bb3fd6bce2d8410c368d38ed27ab6f365b9f10fb4f15d08218779d2268153b3",
+    "byteEqual": true,
+    "btnTextAfter2s": "Copy"
+  },
+  "shots": {
+    "checks1440": true,
+    "strip": true,
+    "geo": true,
+    "jsonld": true
+  },
+  "mobile": {
+    "scrollWidth390": 390,
+    "innerWidth390": 390,
+    "siteUrlVisible": true,
+    "checksPresent": true
+  },
+  "errors": [
+    "CONSOLE-ERROR: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "CONSOLE-ERROR: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "CONSOLE-ERROR: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "CONSOLE-ERROR: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "CONSOLE-ERROR: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "CONSOLE-ERROR: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "CONSOLE-ERROR: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "requestFailures": [
+    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:w :: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@700&fami :: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "https://austincakeco.example/birthday-cakes-austin :: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "https://austincakeco.example/robots.txt :: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "https://austincakeco.example/sitemap.xml :: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:w :: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@700&fami :: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ]
+}
